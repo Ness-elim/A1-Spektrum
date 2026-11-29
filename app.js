@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.4';
+const APP_VERSION='v2.11.1';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -26,61 +26,9 @@ const CORRECTION_KEYS=window.SPEKTRUM_BANKS.CORRECTION_KEYS;
 const MODEL_ANSWERS=window.SPEKTRUM_BANKS.MODEL_ANSWERS;
 function correctionSpec(a){return CORRECTION_KEYS[a?.id]||null}
 function modelAnswer(a){return MODEL_ANSWERS[a?.id]||''}
-function correctionNorm(value){
-  const text=String(value??'').toLocaleLowerCase('de-DE').normalize('NFC')
-    .replace(/\b(0?\d|1\d|2[0-3])[:.]([0-5]\d)\s*uhr\b/g,(_,hour,minute)=>Number(hour)+':'+minute+' uhr')
-    .replace(/[„“”"'’]/g,'').replace(/[.,!?;:()\[\]{}]/g,' ').replace(/ß/g,'ss').replace(/\s+/g,' ').trim();
-  return text.replace(/(^| )gerne(?= |$)/g,'$1gern');
-}
-function correctionMatchText(value){
-  const spelling=String(value??'').replace(/[\u2010\u2011]/g,'-')
-    .replace(/(\d)\s*(?:%|Prozent\b)/gi,'$1 Prozent')
-    .replace(/(\d)\s*(?:€|EUR\b|Euro\b)/gi,'$1 Euro')
-    .replace(/(^|[^\w.:])([01]?\d|2[0-4])(?:[.:]00)?\s*Uhr\b/gi,(_,prefix,hour)=>prefix+Number(hour)+' Uhr');
-  return correctionNorm(spelling);
-}
-function correctionMatches(value,accepted){
-  const got=correctionMatchText(value);
-  return !!got&&accepted.some(answer=>got===correctionMatchText(answer));
-}
-function correctionNotation(value,format){
-  const text=String(value??'').trim().toLowerCase();
-  if(format==='phone'){
-    if(!/^\+?\d[\d ()/-]*$/.test(text)&&!/^\(\d+\)[\d /-]+$/.test(text))return '';
-    return text.replace(/[ ()/-]/g,'').replace(/^\+/,'00');
-  }
-  if(format==='price'){
-    const price=text.match(/^(\d+)(?:[,.](\d{1,2}))?\s*(?:euro|eur|€)$/);
-    return price?price[1]+'.'+(price[2]||'').padEnd(2,'0'):'';
-  }
-  if(format==='date'){
-    const date=text.match(/^(\d{1,2})([./-])(\d{1,2})\2(\d{4})$/);
-    return date?[Number(date[1]),Number(date[3]),date[4]].join('.'):'';
-  }
-  if(format==='time'){
-    const time=text.match(/^(?:um\s+)?([01]?\d|2[0-4])(?:[.:]([0-5]\d))?\s*(?:uhr)?$/);
-    return time?Number(time[1])+':'+(time[2]||'00'):'';
-  }
-  return '';
-}
-function correctionFieldMatches(value,field){
-  if(!field)return false;
-  if(!field.unordered?.length){
-    if(correctionMatches(value,[...(field.answers||[]),...(field.alternatives||[])]))return true;
-    if(field.matchLetters){
-      const letters=String(value).toLowerCase().replace(/\bund\b/g,',').split(/[\s,;/+&]+/).filter(Boolean);
-      return letters.length>0&&new Set(letters).size===letters.length&&letters.every(letter=>field.matchLetters.includes(letter));
-    }
-    if(!field.answerFormat)return false;
-    const notation=correctionNotation(value,field.answerFormat);
-    return !!notation&&field.answers.some(answer=>correctionNotation(answer,field.answerFormat)===notation);
-  }
-  const expected=field.unordered.map(correctionNorm).filter(Boolean).sort();
-  let listed=String(value??'');
-  if(expected.every(item=>/^[a-z]$/.test(item)))listed=listed.replace(/\bund\b/gi,',');
-  const got=listed.split(/[,;|/\s]+/).map(correctionNorm).filter(Boolean).sort();
-  return got.length===expected.length&&got.every((item,i)=>item===expected[i]);
-}
+function correctionNorm(value){return String(value??'').toLocaleLowerCase('de-DE').normalize('NFC').replace(/[„“”"'’]/g,'').replace(/[.,!?;:()\[\]{}]/g,' ').replace(/ß/g,'ss').replace(/\s+/g,' ').trim()}
+function correctionMatches(value,accepted){const got=correctionNorm(value);return !!got&&(accepted||[]).some(answer=>got===correctionNorm(answer))}
+function correctionFieldMatches(value,field){if(field?.unordered?.length){const expected=field.unordered.map(correctionNorm).filter(Boolean).sort(),got=String(value??'').split(/[,;|/]+|\s+/).map(correctionNorm).filter(Boolean).sort();return got.length===expected.length&&got.every((x,i)=>x===expected[i])}return correctionMatches(value,field?.answers||[])}
 function correctionDisplay(field){return field?.unordered?.length?field.unordered.join(', '):(field.answers||[]).join(' / ')}
 function injectStreakStyles(){if($('#spektrumStreakStyles'))return;const style=document.createElement('style');style.id='spektrumStreakStyles';style.textContent=`
 .streak{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}
@@ -103,8 +51,6 @@ function injectCorrectionStyles(){if($('#spektrumCorrectionStyles'))return;const
 .correction-feedback{grid-column:2;min-height:18px;font-size:13px;font-weight:650}
 .correction-feedback.good{color:#63d8a4}
 .correction-feedback.bad{color:#ff8585}
-.correction-variant{display:block;margin-top:6px;white-space:normal}
-.accepted-wordings{margin-top:6px;color:var(--text);font-weight:400}.accepted-wordings summary{cursor:pointer}.accepted-wordings ul{margin:.4em 0;padding-inline-start:1.4em}
 .correction-summary{margin-top:10px;padding:10px 12px;border-radius:11px;font-weight:700}
 .correction-summary.good{background:rgba(55,190,126,.1);color:#72deb0;border:1px solid rgba(55,190,126,.35)}
 .correction-summary.bad{background:rgba(226,86,86,.08);color:#ff9a9a;border:1px solid rgba(226,86,86,.3)}
@@ -130,16 +76,10 @@ function renderCorrectionFieldInput(field,i,val,spec){
     return '<button type="button" class="wb-corr-pill '+(selected?'selected':'')+'" aria-pressed="'+selected+'" data-value="'+esc(o)+'">'+esc(o==='R'?'R · richtig':o==='F'?'F · falsch':o)+'</button>';
   }).join('')+'</div></div>';
 }
-function renderCorrectionPrompt(field,index){
-  const prompt=field.prompt||field.label||String(index+1);
-  const label=field.label||'';
-  const reference=field.prompt && label!==prompt && /\d/.test(label) ? label.replace(/^(?:Frage|Item) (\d+)$/i,'Nr. $1') : '';
-  return esc(prompt)+(reference?' <small class="correction-reference">'+esc(reference)+'</small>':'');
-}
 function renderCorrectionWorkbench(a,ans,spec){
   const vals=ans.lines||[],model=modelAnswer(a);
   return '<div class="correction-note">✓ Check one answer at a time. Each result is saved.</div><div class="answer-grid correction-grid" id="lineAnswers">'+spec.fields.map((field,i)=>
-    '<div class="correction-row" data-correction-row="'+i+'"><div class="correction-prompt" id="correction-prompt-'+i+'">'+renderCorrectionPrompt(field,i)+'</div><div class="correction-entry">'+renderCorrectionFieldInput(field,i,vals[i],spec)+'<button type="button" class="primary correction-check" data-check-field="'+i+'" aria-describedby="correction-prompt-'+i+'">Check answer</button></div><div class="correction-feedback" id="correction-feedback-'+i+'" data-correction-feedback="'+i+'" role="status" aria-live="polite"></div></div>'
+    '<div class="correction-row" data-correction-row="'+i+'"><div class="correction-prompt" id="correction-prompt-'+i+'">'+esc(field.prompt||field.label||String(i+1))+'</div><div class="correction-entry">'+renderCorrectionFieldInput(field,i,vals[i],spec)+'<button type="button" class="primary correction-check" data-check-field="'+i+'" aria-describedby="correction-prompt-'+i+'">Check answer</button></div><div class="correction-feedback" id="correction-feedback-'+i+'" data-correction-feedback="'+i+'" role="status" aria-live="polite"></div></div>'
   ).join('')+'</div><div class="correction-summary hidden" id="checkSummary" role="status" aria-live="polite"></div><div class="button-row" style="margin-top:10px"><button class="ghost" id="saveCorrection">Save for later</button></div>'+(model?'<details class="model-check"><summary>Self-check / model guidance</summary><p>'+esc(model)+'</p></details>':'');
 }
 function correctionProgress(spec,record={},values=record.lines||[]){
@@ -153,13 +93,13 @@ function correctionProgress(spec,record={},values=record.lines||[]){
   });
   return {results,checkedValues,checkedAtByField,score:results.filter(r=>r===true).length,total:spec.fields.length,checkedCount:results.filter(r=>r!==null).length};
 }
-function prepareCorrectionRecord(spec,record,values,index=null,now=Date.now(),approvedVariant=false){
+function prepareCorrectionRecord(spec,record,values,index=null,now=Date.now()){
   const lines=spec.fields.map((_,i)=>String(values[i]??'')),progress=correctionProgress(spec,record,lines);
   const oldTimes=record.lineUpdatedAt||record.lines?.map(()=>Date.parse(record.savedAt||record.check?.checkedAt)||0)||[];
   const tick=Math.max(now,...oldTimes.map(t=>Number(t)||0))+1,iso=new Date(tick).toISOString();
   const next={...record,lines,savedAt:iso,lineUpdatedAt:lines.map((value,i)=>value!==String(record.lines?.[i]??'')?tick:(oldTimes[i]||0))};
   if(index!==null&&Number.isInteger(index)&&index>=0&&index<spec.fields.length&&lines[index].trim()){
-    progress.results[index]=approvedVariant||correctionFieldMatches(lines[index],spec.fields[index]);
+    progress.results[index]=correctionFieldMatches(lines[index],spec.fields[index]);
     progress.checkedValues[index]=lines[index];progress.checkedAtByField[index]=iso;next.lineUpdatedAt[index]=tick;
   }
   progress.score=progress.results.filter(r=>r===true).length;
@@ -176,59 +116,13 @@ function prepareCorrectionRecord(spec,record,values,index=null,now=Date.now(),ap
   else delete next.lastChecks;
   return next;
 }
-function answerVariantKey(a,spec,index,value){
-  const field=spec.fields[index],normalized=correctionNorm(value);
-  if(!field?.answers?.length||field.unordered||fieldChoiceOptions(field,spec))return null;
-  if(field.answers.every(answer=>/^[a-z]$/i.test(answer.trim()))||!/[\p{L}\p{N}]/u.test(normalized))return null;
-  return JSON.stringify([a.id,index,normalized]);
-}
-function setAnswerVariant(a,spec,values,index,accept){
-  const key=answerVariantKey(a,spec,index,values[index]),record=state.answers[a.id];
-  if(!key||record?.lines?.[index]!==values[index])return false;
-  const previousResult=record?.check?.results?.[index];
-  if(typeof previousResult!=='boolean'||previousResult===accept)return false;
-  if(accept&&!correctionFieldMatches(values[index],spec.fields[index]))state.answerVariants[key]=true;
-  else delete state.answerVariants[key];
-  storeCorrectionAnswers(a,spec,values,index);
-  return true;
-}
-function showFieldFeedback(feedback,a,spec,index,value,result,onVariant,inReview=false){
-  const oldDetails=feedback.querySelector('.accepted-wordings');
-  const wasOpen=oldDetails?.open,summaryFocused=oldDetails?.contains(document.activeElement);
-  const variantFocused=feedback.contains(document.activeElement)&&!summaryFocused;
-  feedback.textContent='';
-  if(result===null)return;
-  const key=answerVariantKey(a,spec,index,value),personal=result&&key&&state.answerVariants[key]===true;
-  feedback.textContent=result?(personal?'✓ Correct · your saved variant':'✓ Correct'):'Book answer: '+correctionDisplay(spec.fields[index]);
-  if(result&&inReview)feedback.textContent+=' · Removed from your mistakes.';
-  const alternatives=spec.fields[index].alternatives;
-  if(result===false&&alternatives?.length){
-    const details=document.createElement('details'),title=document.createElement('summary'),list=document.createElement('ul');
-    details.className='accepted-wordings';title.textContent='Other accepted answers ('+alternatives.length+')';
-    for(const wording of alternatives){
-      const item=document.createElement('li');item.textContent=wording;list.appendChild(item);
-    }
-    details.open=!!wasOpen;details.append(title,list);feedback.appendChild(details);
-    if(summaryFocused)title.focus({preventScroll:true});
-  }
-  if(!key||!onVariant||(result&&!personal))return;
-  const button=document.createElement('button');
-  button.type='button';button.className='ghost correction-variant';
-  button.textContent=personal?'Forget this variant':'Accept my answer for this question';
-  button.onclick=()=>onVariant(!personal);
-  feedback.appendChild(button);
-  if(variantFocused)button.focus({preventScroll:true});
-}
-function applyCorrectionFeedback(a,spec,values,onVariant){
+function applyCorrectionFeedback(a,spec,values){
   const host=$('#activityHost')||$('#examHost'),progress=correctionProgress(spec,state.answers[a.id]||{},values);
   if(!host)return progress;
   spec.fields.forEach((field,i)=>{
     const result=progress.results[i],row=$('[data-correction-row="'+i+'"]',host),feedback=$('[data-correction-feedback="'+i+'"]',host),button=$('[data-check-field="'+i+'"]',host);
     if(row){row.classList.toggle('is-correct',result===true);row.classList.toggle('is-wrong',result===false)}
-    if(feedback){
-      feedback.className='correction-feedback'+(result===null?'':result?' good':' bad');
-      showFieldFeedback(feedback,a,spec,i,values[i],result,onVariant?accept=>onVariant(i,accept):null);
-    }
+    if(feedback){feedback.className='correction-feedback'+(result===null?'':result?' good':' bad');feedback.textContent=result===null?'':result?'✓ Correct':'Answer: '+correctionDisplay(field)}
     if(button){button.textContent=result===null?'Check answer':'Check again';button.disabled=!String(values[i]??'').trim()}
   });
   const summary=$('#checkSummary',host),perfect=progress.total>0&&progress.score===progress.total;
@@ -243,9 +137,7 @@ function applyCorrectionFeedback(a,spec,values,onVariant){
   return progress;
 }
 function storeCorrectionAnswers(a,spec,values,index=null){
-  const previous=state.answers[a.id]||{};
-  const key=index===null?null:answerVariantKey(a,spec,index,values[index]);
-  const next=prepareCorrectionRecord(spec,previous,values,index,Date.now(),key!==null&&state.answerVariants[key]===true);
+  const previous=state.answers[a.id]||{},next=prepareCorrectionRecord(spec,previous,values,index);
   const changed=JSON.stringify(previous.lines||[])!==JSON.stringify(next.lines);
   state.answers[a.id]=next;
   if(index!==null)state.completed[a.id]=next.check?.score===spec.fields.length&&spec.fields.length>0;
@@ -261,7 +153,7 @@ const syncConfigKey='spektrum-a1-cloud-sync-v1';
 const syncMetaKey='spektrum-a1-cloud-meta-v1';
 const snapshotsKey='spektrum-a1-snapshots-v1';
 const CONTRIBUTION_SECTIONS=['Practice','Reading','Listening','Vocabulary','Word Test','Grammar','Writing','Speaking'];
-const baseState=()=>({schema:3,revisions:{},completed:{},answers:{},answerVariants:{},events:{},vocab:{},vocabExposure:{review:[],study:[],test:[],book:[]},vocabDiscovery:{included:[],excluded:[],manual:[]},learningDB:{words:{}},settings:{theme:'light',arabicHelp:false,clickToReview:false,sidebarCollapsed:false,studyLayout:'split',studyRatio:'55-45',studySwap:false,sourceZoom:100,activityListCollapsed:true},last:{page:'home',chapter:1,section:'Main course',activity:null}});
+const baseState=()=>({schema:3,revisions:{},completed:{},answers:{},events:{},vocab:{},vocabExposure:{review:[],study:[],test:[],book:[]},vocabDiscovery:{included:[],excluded:[],manual:[]},learningDB:{words:{}},settings:{theme:'light',arabicHelp:false,clickToReview:false,sidebarCollapsed:false,studyLayout:'split',studyRatio:'55-45',studySwap:false,sourceZoom:100,activityListCollapsed:true},last:{page:'home',chapter:1,section:'Main course',activity:null}});
 function stateRichness(s){
   if(!s||typeof s!=='object')return {completed:0,answers:0,vocab:0,events:0,score:0};
   const comp=Object.values(s.completed||{}).filter(Boolean).length;
@@ -494,10 +386,7 @@ function deleteManualBookWord(v){
 function unique(a){return [...new Set((a||[]).filter(Boolean))]}
 function normalizeContributionKind(kind){const k=String(kind||'').trim();if(CONTRIBUTION_SECTIONS.includes(k))return k;if(k==='Review')return'Vocabulary';if(k==='wordtest'||k==='WordTest')return'Word Test';if(k==='Pronunciation'||k==='Conversation')return'Speaking';if(['Exercise','Exam','Learn','Main course','Vertiefung','Abschlusstest','General'].includes(k))return'Practice';return null}
 function normalizeEvents(raw){const out={};Object.entries(raw||{}).forEach(([day,e])=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;const src=e&&typeof e==='object'?e:{};const sections=unique([...(src.sections||[]),...(src.kinds||[])].map(normalizeContributionKind));const items=unique(src.items||[]);if(sections.length||items.length)out[day]={sections,items};});return out}
-function normalizeLoadedState(s){const b=baseState(),merged={...b,...((s&&typeof s==='object')?s:{}),settings:{...b.settings,...((s&&s.settings)||{})},last:{...b.last,...((s&&s.last)||{})}};
-  const variants=s?.answerVariants;
-  merged.answerVariants=variants&&typeof variants==='object'&&!Array.isArray(variants)?Object.fromEntries(Object.entries(variants).filter(([,value])=>value===true)):{};
-  merged.events=normalizeEvents(s&&s.events);merged.vocabExposure={...b.vocabExposure,...((s&&s.vocabExposure)||{})};Object.keys(merged.vocabExposure).forEach(k=>merged.vocabExposure[k]=unique(merged.vocabExposure[k]));merged.vocabDiscovery={included:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.included),excluded:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.excluded),manual:Array.isArray(s&&s.vocabDiscovery&&s.vocabDiscovery.manual)?s.vocabDiscovery.manual.filter(v=>v&&v.id&&v.term):[]};merged.vocabDiscovery.included=merged.vocabDiscovery.included.filter(id=>!merged.vocabDiscovery.excluded.includes(id));merged.learningDB={words:{...((s&&s.learningDB&&s.learningDB.words)||{})}};merged.revisions=s?.revisions&&typeof s.revisions==='object'?s.revisions:{};merged.schema=3;return backfillDiscoveredState(merged)}
+function normalizeLoadedState(s){const b=baseState(),merged={...b,...((s&&typeof s==='object')?s:{}),settings:{...b.settings,...((s&&s.settings)||{})},last:{...b.last,...((s&&s.last)||{})}};merged.events=normalizeEvents(s&&s.events);merged.vocabExposure={...b.vocabExposure,...((s&&s.vocabExposure)||{})};Object.keys(merged.vocabExposure).forEach(k=>merged.vocabExposure[k]=unique(merged.vocabExposure[k]));merged.vocabDiscovery={included:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.included),excluded:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.excluded),manual:Array.isArray(s&&s.vocabDiscovery&&s.vocabDiscovery.manual)?s.vocabDiscovery.manual.filter(v=>v&&v.id&&v.term):[]};merged.vocabDiscovery.included=merged.vocabDiscovery.included.filter(id=>!merged.vocabDiscovery.excluded.includes(id));merged.learningDB={words:{...((s&&s.learningDB&&s.learningDB.words)||{})}};merged.revisions=s?.revisions&&typeof s.revisions==='object'?s.revisions:{};merged.schema=3;return backfillDiscoveredState(merged)}
 function loadState(){
   let raw=null;
   try{
@@ -850,14 +739,15 @@ function renderMistakeQuestion(session, position) {
   const {activity, index} = session[position];
   const spec = correctionSpec(activity), field = spec.fields[index];
   const location = activity.chapter ? 'Kapitel ' + activity.chapter : 'Start Deutsch 1';
+  const prompt = field.prompt || field.label || 'Question ' + (index + 1);
   const panel = $('#pageHost');
   panel.innerHTML = 
     '<article class="panel mistake-session"><div class="mistake-session-head"><span>Question ' + (position + 1) + ' of ' + session.length + '</span><button class="ghost" id="endMistakes">End review</button></div>' +
     '<div class="muted">' + esc(location) + ' · p. ' + esc(activity.page) + '</div><h2>' + esc(activity.label) + ' · ' + esc(activity.title) + '</h2>' +
     '<div class="mistake-question-layout"><div class="mistake-source">' + audioHtml(activity) + renderStudySource(activity) + '</div>' +
-    '<form id="mistakeAnswerForm"><h3 id="correction-prompt-' + index + '">' + renderCorrectionPrompt(field,index) + '</h3>' + renderCorrectionFieldInput(field, index, '', spec) +
+    '<form id="mistakeAnswerForm"><h3 id="correction-prompt-' + index + '">' + esc(prompt) + '</h3>' + renderCorrectionFieldInput(field, index, '', spec) +
     '<div class="button-row"><button class="primary" id="checkMistake" disabled>Check answer</button><button type="button" class="ghost" id="nextMistake">Skip</button></div>' +
-    '<div class="mistake-feedback" id="correction-feedback-' + index + '" role="status"></div></form></div></article>';
+    '<p class="mistake-feedback" id="correction-feedback-' + index + '" role="status"></p></form></div></article>';
   drawSourceCanvases();
   wireStudyWorkspaceControls(panel, () => renderMistakeQuestion(session, position));
   $$('.full-page', panel).forEach(button => button.onclick = () => showViewer(Number(button.dataset.fullPage)));
@@ -868,18 +758,6 @@ function renderMistakeQuestion(session, position) {
   $('#endMistakes').onclick = renderMistakeReview;
   next.onclick = () => renderMistakeQuestion(session, position + 1);
   input.addEventListener('input', () => { check.disabled = !input.value.trim(); feedback.textContent = ''; });
-  function showResult(){
-    const correct=state.answers[activity.id].check.results[index];
-    showFieldFeedback(feedback,activity,spec,index,input.value,correct,accept=>{
-      const values=[...state.answers[activity.id].lines];
-      values[index]=input.value;
-      if(setAnswerVariant(activity,spec,values,index,accept))showResult();
-    },true);
-    feedback.classList.toggle('correct',correct);
-    check.disabled=input.disabled=correct;
-    $$('.wb-corr-pill',form).forEach(button=>{button.disabled=correct});
-    next.textContent=position+1===session.length?'Finish review':'Next question';
-  }
   form.onsubmit = event => {
     event.preventDefault();
     if (check.disabled || !input.value.trim()) return;
@@ -889,7 +767,14 @@ function renderMistakeQuestion(session, position) {
     const values = [...(record.lines || [])];
     values[index] = input.value;
     storeCorrectionAnswers(activity, spec, values, index);
-    showResult();
+    const correct = state.answers[activity.id].check.results[index];
+    feedback.textContent = correct ? '✓ Correct. Removed from your mistakes.' : 'Try again. This question is still in your review list.';
+    feedback.classList.toggle('correct', correct);
+    if (correct) {
+      check.disabled = true; input.disabled = true;
+      $$('.wb-corr-pill', form).forEach(button => { button.disabled = true; });
+    }
+    next.textContent = position + 1 === session.length ? 'Finish review' : 'Next question';
   };
 }
 
@@ -931,9 +816,7 @@ function wireWorkbench(a,onSaved=()=>{}){
   const host=$('#activityHost')||$('#examHost'),spec=correctionSpec(a);
   if(spec){
     const collect=()=>$$('.wb-line',host).map(input=>input.value);
-    const repaint=()=>applyCorrectionFeedback(a,spec,collect(),(index,accept)=>{
-      if(setAnswerVariant(a,spec,collect(),index,accept)){repaint();onSaved()}
-    });
+    const repaint=()=>applyCorrectionFeedback(a,spec,collect());
     const checkField=index=>{
       const values=collect();if(!String(values[index]??'').trim())return;
       storeCorrectionAnswers(a,spec,values,index);repaint();onSaved();
