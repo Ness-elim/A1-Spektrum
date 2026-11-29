@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.4';
+const APP_VERSION='v2.11.5';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -67,6 +67,11 @@ function correctionFieldMatches(value,field){
   if(!field)return false;
   if(!field.unordered?.length){
     if(correctionMatches(value,[...(field.answers||[]),...(field.alternatives||[])]))return true;
+    if(field.timeFrames){
+      const time=field.timeKind==='duration'?dialogueDuration:dialogueClock;
+      const entered=String(value).replace(time,'ZEIT');
+      if(entered!==String(value)&&correctionMatches(entered,field.timeFrames))return true;
+    }
     if(field.matchLetters){
       const letters=String(value).toLowerCase().replace(/\bund\b/g,',').split(/[\s,;/+&]+/).filter(Boolean);
       return letters.length>0&&new Set(letters).size===letters.length&&letters.every(letter=>field.matchLetters.includes(letter));
@@ -82,6 +87,9 @@ function correctionFieldMatches(value,field){
   return got.length===expected.length&&got.every((item,i)=>item===expected[i]);
 }
 function correctionDisplay(field){return field?.unordered?.length?field.unordered.join(', '):(field.answers||[]).join(' / ')}
+const hourWord='(?:eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn|zwanzig|einundzwanzig|zweiundzwanzig|dreiundzwanzig)';
+const dialogueClock=new RegExp('\\b(?:um\\s+(?:(?:halb |viertel (?:vor|nach) )?'+hourWord+'(?: Uhr)?|(?:[01]?\\d|2[0-3])(?:[:.][0-5]\\d)?(?:\\s*Uhr)?)|am (?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Wochenende|Morgen|Vormittag|Mittag|Nachmittag|Abend)|(?:gestern|heute)(?: (?:Morgen|Mittag|Nachmittag|Abend))?|morgens|mittags|nachmittags|abends)\\b','i');
+const dialogueDuration=/\b(?:eine (?:halbe |ganze )?Stunde|eine (?:Viertelstunde|Minute)|(?:[1-9]\d*|zwei|drei|vier|fünf|zehn|fünfzehn|zwanzig|dreißig|fünfundvierzig|anderthalb) (?:Stunden|Minuten))(?: lang)?\b/i;
 function injectStreakStyles(){if($('#spektrumStreakStyles'))return;const style=document.createElement('style');style.id='spektrumStreakStyles';style.textContent=`
 .streak{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}
 .streak .streak-flame{display:inline-block;transition:filter .18s ease,opacity .18s ease,transform .18s ease}
@@ -98,6 +106,8 @@ function injectCorrectionStyles(){if($('#spektrumCorrectionStyles'))return;const
 .correction-row.is-correct{border-color:rgba(55,190,126,.8);background:rgba(55,190,126,.08)}
 .correction-row.is-wrong{border-color:rgba(226,86,86,.88);background:rgba(226,86,86,.08)}
 .correction-prompt{font-weight:650;line-height:1.45}
+.dialogue-group{min-width:0;margin:0;padding:8px;border:1px solid var(--border);border-radius:12px;display:grid;gap:6px}
+.dialogue-group legend{padding-inline:6px;color:var(--text);font-weight:700}.dialogue-role{display:block;color:var(--muted);font-size:.85em}.correction-entry textarea{min-width:0;resize:vertical}
 .correction-row.is-correct .answer-input{border-color:rgba(55,190,126,.9)}
 .correction-row.is-wrong .answer-input{border-color:rgba(226,86,86,.95)}
 .correction-feedback{grid-column:2;min-height:18px;font-size:13px;font-weight:650}
@@ -123,6 +133,7 @@ function injectWordTestStyles(){if($('#spektrumWordTestStyles'))return;const sty
 function fieldChoiceOptions(field,spec){if(Array.isArray(field?.options)&&field.options.length)return field.options;const ans=(field?.answers||[]).map(x=>String(x||'').trim()).filter(Boolean);if(!ans.length)return null;const upper=ans.map(x=>x.toUpperCase());if(upper.every(x=>['R','F','RICHTIG','FALSCH','TRUE','FALSE'].includes(x)))return['R','F'];if(ans.every(x=>['A','B','C'].includes(x)))return Array.isArray(spec?.options)&&spec.options.length?spec.options:['A','B','C'];return null}
 function renderCorrectionFieldInput(field,i,val,spec){
   const opts=fieldChoiceOptions(field,spec),inputId='correction-input-'+i;
+  if(field.multiline)return '<textarea id="'+inputId+'" class="answer-input wb-line" rows="3" aria-labelledby="correction-prompt-'+i+'" aria-describedby="correction-feedback-'+i+'">'+esc(val||'')+'</textarea>';
   if(!opts)return '<input id="'+inputId+'" class="answer-input wb-line" value="'+esc(val||'')+'" placeholder="Type your answer" autocomplete="off" aria-labelledby="correction-prompt-'+i+'" aria-describedby="correction-feedback-'+i+'">';
   const normVal=correctionNorm(val);
   return '<div class="choice-pills wb-choice-group" data-correction-choice="'+i+'" role="group" aria-labelledby="correction-prompt-'+i+'"><input id="'+inputId+'" type="hidden" class="wb-line" value="'+esc(val||'')+'"><div class="choice-pills">'+opts.map(o=>{
@@ -134,13 +145,29 @@ function renderCorrectionPrompt(field,index){
   const prompt=field.prompt||field.label||String(index+1);
   const label=field.label||'';
   const reference=field.prompt && label!==prompt && /\d/.test(label) ? label.replace(/^(?:Frage|Item) (\d+)$/i,'Nr. $1') : '';
-  return esc(prompt)+(reference?' <small class="correction-reference">'+esc(reference)+'</small>':'');
+  return (field.turn?'<span class="dialogue-role">'+esc(field.turn)+'</span>':'')+esc(prompt)+(reference?' <small class="correction-reference">'+esc(reference)+'</small>':'');
 }
 function renderCorrectionWorkbench(a,ans,spec){
   const vals=ans.lines||[],model=modelAnswer(a);
-  return '<div class="correction-note">✓ Check one answer at a time. Each result is saved.</div><div class="answer-grid correction-grid" id="lineAnswers">'+spec.fields.map((field,i)=>
+  const row=i=>{
+    const field=spec.fields[i];
+    return (
     '<div class="correction-row" data-correction-row="'+i+'"><div class="correction-prompt" id="correction-prompt-'+i+'">'+renderCorrectionPrompt(field,i)+'</div><div class="correction-entry">'+renderCorrectionFieldInput(field,i,vals[i],spec)+'<button type="button" class="primary correction-check" data-check-field="'+i+'" aria-describedby="correction-prompt-'+i+'">Check answer</button></div><div class="correction-feedback" id="correction-feedback-'+i+'" data-correction-feedback="'+i+'" role="status" aria-live="polite"></div></div>'
-  ).join('')+'</div><div class="correction-summary hidden" id="checkSummary" role="status" aria-live="polite"></div><div class="button-row" style="margin-top:10px"><button class="ghost" id="saveCorrection">Save for later</button></div>'+(model?'<details class="model-check"><summary>Self-check / model guidance</summary><p>'+esc(model)+'</p></details>':'');
+    );
+  };
+  const groups=new Map();
+  for(const group of spec.dialogues||[])for(const i of group.indices)groups.set(i,group);
+  const seen=new Set();
+  const order=new Set([...(spec.displayFirst||[]),...spec.fields.keys()]);
+  const content=Array.from(order,i=>{
+    const group=groups.get(i);
+    if(!group)return row(i);
+    if(seen.has(group))return '';
+    seen.add(group);
+    return '<fieldset class="dialogue-group"><legend>'+esc(group.title)+'</legend>'+group.indices.map(row).join('')+'</fieldset>';
+  }).join('');
+  const note=spec.fields.some(f=>f.selfReview)?'Use “Mark reviewed” after checking your own wording for an open question.':'✓ Check one answer at a time. Each result is saved.';
+  return '<div class="correction-note">'+note+'</div><div class="answer-grid correction-grid" id="lineAnswers">'+content+'</div><div class="correction-summary hidden" id="checkSummary" role="status" aria-live="polite"></div><div class="button-row" style="margin-top:10px"><button class="ghost" id="saveCorrection">Save for later</button></div>'+(model?'<details class="model-check"><summary>Self-check / model guidance</summary><p>'+esc(model)+'</p></details>':'');
 }
 function correctionProgress(spec,record={},values=record.lines||[]){
   const previous=record.check||{},results=[],checkedValues=[],checkedAtByField=[];
@@ -159,7 +186,7 @@ function prepareCorrectionRecord(spec,record,values,index=null,now=Date.now(),ap
   const tick=Math.max(now,...oldTimes.map(t=>Number(t)||0))+1,iso=new Date(tick).toISOString();
   const next={...record,lines,savedAt:iso,lineUpdatedAt:lines.map((value,i)=>value!==String(record.lines?.[i]??'')?tick:(oldTimes[i]||0))};
   if(index!==null&&Number.isInteger(index)&&index>=0&&index<spec.fields.length&&lines[index].trim()){
-    progress.results[index]=approvedVariant||correctionFieldMatches(lines[index],spec.fields[index]);
+    progress.results[index]=spec.fields[index].selfReview===true||approvedVariant||correctionFieldMatches(lines[index],spec.fields[index]);
     progress.checkedValues[index]=lines[index];progress.checkedAtByField[index]=iso;next.lineUpdatedAt[index]=tick;
   }
   progress.score=progress.results.filter(r=>r===true).length;
@@ -198,8 +225,9 @@ function showFieldFeedback(feedback,a,spec,index,value,result,onVariant,inReview
   const variantFocused=feedback.contains(document.activeElement)&&!summaryFocused;
   feedback.textContent='';
   if(result===null)return;
+  if(spec.fields[index].selfReview){feedback.textContent='✓ Self-reviewed';return}
   const key=answerVariantKey(a,spec,index,value),personal=result&&key&&state.answerVariants[key]===true;
-  feedback.textContent=result?(personal?'✓ Correct · your saved variant':'✓ Correct'):'Book answer: '+correctionDisplay(spec.fields[index]);
+  feedback.textContent=result?(personal?'✓ Correct · your saved variant':'✓ Correct'):(spec.fields[index].timeFrames?'Example answer: ':'Book answer: ')+correctionDisplay(spec.fields[index]);
   if(result&&inReview)feedback.textContent+=' · Removed from your mistakes.';
   const alternatives=spec.fields[index].alternatives;
   if(result===false&&alternatives?.length){
@@ -229,12 +257,13 @@ function applyCorrectionFeedback(a,spec,values,onVariant){
       feedback.className='correction-feedback'+(result===null?'':result?' good':' bad');
       showFieldFeedback(feedback,a,spec,i,values[i],result,onVariant?accept=>onVariant(i,accept):null);
     }
-    if(button){button.textContent=result===null?'Check answer':'Check again';button.disabled=!String(values[i]??'').trim()}
+    if(button){button.textContent=field.selfReview?(result===null?'Mark reviewed':'Reviewed'):(result===null?'Check answer':'Check again');button.disabled=!String(values[i]??'').trim()||(field.selfReview&&result===true)}
   });
   const summary=$('#checkSummary',host),perfect=progress.total>0&&progress.score===progress.total;
   if(summary){
     summary.classList.toggle('hidden',!progress.checkedCount);summary.classList.toggle('good',perfect);summary.classList.remove('bad');
-    summary.textContent=perfect?'✓ All '+progress.total+' answers correct.':progress.score+' / '+progress.total+' correct · '+progress.checkedCount+' checked';
+    if(spec.fields.some(f=>f.selfReview))summary.textContent=progress.score+' / '+progress.total+' completed';
+    else summary.textContent=perfect?'✓ All '+progress.total+' answers correct.':progress.score+' / '+progress.total+' correct · '+progress.checkedCount+' checked';
   }
   ['#completeBtn','#completeBtnTop'].forEach(selector=>{
     const button=$(selector,host);if(!button)return;
@@ -494,10 +523,58 @@ function deleteManualBookWord(v){
 function unique(a){return [...new Set((a||[]).filter(Boolean))]}
 function normalizeContributionKind(kind){const k=String(kind||'').trim();if(CONTRIBUTION_SECTIONS.includes(k))return k;if(k==='Review')return'Vocabulary';if(k==='wordtest'||k==='WordTest')return'Word Test';if(k==='Pronunciation'||k==='Conversation')return'Speaking';if(['Exercise','Exam','Learn','Main course','Vertiefung','Abschlusstest','General'].includes(k))return'Practice';return null}
 function normalizeEvents(raw){const out={};Object.entries(raw||{}).forEach(([day,e])=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;const src=e&&typeof e==='object'?e:{};const sections=unique([...(src.sections||[]),...(src.kinds||[])].map(normalizeContributionKind));const items=unique(src.items||[]);if(sections.length||items.length)out[day]={sections,items};});return out}
+function upgradeDialogueProgress(snapshot){
+  snapshot.answers={...snapshot.answers};
+  snapshot.completed={...snapshot.completed};
+  const splitTurns=value=>String(value||'').match(/^(.+?\?)\s*(\S[\s\S]*)$/)||String(value||'').match(/^(.+?)\s+(nein\b[\s\S]*)$/i);
+  for(const key of Object.keys(snapshot.answerVariants)){
+    let tuple;
+    try{tuple=JSON.parse(key)}catch{continue}
+    if(!Array.isArray(tuple))continue;
+    const [id,i,value]=tuple,spec=CORRECTION_KEYS[id];
+    if(!spec?.legacyCombined||!Number.isInteger(i)||i<0||i>=spec.legacyCombined)continue;
+    const parts=splitTurns(value);
+    if(!parts)continue;
+    for(const [idx,turn] of [[i,parts[1]],[i+spec.legacyCombined,parts[2]]]){
+      if(!correctionFieldMatches(turn,spec.fields[idx]))snapshot.answerVariants[JSON.stringify([id,idx,correctionNorm(turn)])]=true;
+    }
+    delete snapshot.answerVariants[key];
+  }
+  for(const [id,record] of Object.entries(snapshot.answers)){
+    const spec=CORRECTION_KEYS[id],oldLength=spec?.legacyFieldCount;
+    if(!oldLength||!Array.isArray(record?.lines)||record.lines.length>oldLength)continue;
+    const lines=spec.fields.map((_,i)=>record.lines[i]||'');
+    const times=lines.map((_,i)=>record.lineUpdatedAt?.[i]??(i<record.lines.length?Date.parse(record.savedAt)||0:0));
+    const progress=correctionProgress(spec,record,lines);
+    if(spec.legacyCombined){
+      for(let i=0;i<oldLength;i++){
+        const parts=splitTurns(lines[i]);
+        if(!parts)continue;
+        const reply=oldLength+i;
+        lines[i]=parts[1];lines[reply]=parts[2];times[reply]=times[i];
+        const checkedAt=progress.checkedAtByField[i],checked=progress.results[i]!==null;
+        for(const idx of [i,reply]){
+          if(!checked)continue;
+          const approved=snapshot.answerVariants[JSON.stringify([id,idx,correctionNorm(lines[idx])])]===true;
+          progress.results[idx]=approved||correctionFieldMatches(lines[idx],spec.fields[idx]);
+          progress.checkedValues[idx]=lines[idx];progress.checkedAtByField[idx]=checkedAt;
+        }
+      }
+    }
+    const next={...record,lines,lineUpdatedAt:times};
+    if(record.check){
+      progress.score=progress.results.filter(r=>r===true).length;
+      progress.checkedCount=progress.results.filter(r=>r!==null).length;
+      next.check={...record.check,...progress};
+      if(record.check.score===oldLength&&progress.score<progress.total&&snapshot.completed[id])snapshot.completed[id]=false;
+    }
+    snapshot.answers[id]=next;
+  }
+}
 function normalizeLoadedState(s){const b=baseState(),merged={...b,...((s&&typeof s==='object')?s:{}),settings:{...b.settings,...((s&&s.settings)||{})},last:{...b.last,...((s&&s.last)||{})}};
   const variants=s?.answerVariants;
   merged.answerVariants=variants&&typeof variants==='object'&&!Array.isArray(variants)?Object.fromEntries(Object.entries(variants).filter(([,value])=>value===true)):{};
-  merged.events=normalizeEvents(s&&s.events);merged.vocabExposure={...b.vocabExposure,...((s&&s.vocabExposure)||{})};Object.keys(merged.vocabExposure).forEach(k=>merged.vocabExposure[k]=unique(merged.vocabExposure[k]));merged.vocabDiscovery={included:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.included),excluded:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.excluded),manual:Array.isArray(s&&s.vocabDiscovery&&s.vocabDiscovery.manual)?s.vocabDiscovery.manual.filter(v=>v&&v.id&&v.term):[]};merged.vocabDiscovery.included=merged.vocabDiscovery.included.filter(id=>!merged.vocabDiscovery.excluded.includes(id));merged.learningDB={words:{...((s&&s.learningDB&&s.learningDB.words)||{})}};merged.revisions=s?.revisions&&typeof s.revisions==='object'?s.revisions:{};merged.schema=3;return backfillDiscoveredState(merged)}
+  upgradeDialogueProgress(merged);merged.events=normalizeEvents(s&&s.events);merged.vocabExposure={...b.vocabExposure,...((s&&s.vocabExposure)||{})};Object.keys(merged.vocabExposure).forEach(k=>merged.vocabExposure[k]=unique(merged.vocabExposure[k]));merged.vocabDiscovery={included:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.included),excluded:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.excluded),manual:Array.isArray(s&&s.vocabDiscovery&&s.vocabDiscovery.manual)?s.vocabDiscovery.manual.filter(v=>v&&v.id&&v.term):[]};merged.vocabDiscovery.included=merged.vocabDiscovery.included.filter(id=>!merged.vocabDiscovery.excluded.includes(id));merged.learningDB={words:{...((s&&s.learningDB&&s.learningDB.words)||{})}};merged.revisions=s?.revisions&&typeof s.revisions==='object'?s.revisions:{};merged.schema=3;return backfillDiscoveredState(merged)}
 function loadState(){
   let raw=null;
   try{
@@ -917,9 +994,10 @@ function studySearchText(value){return ` ${String(value||'').toLocaleLowerCase('
 function studyContainsItem(hay,item){const target=studySearchText(bareWord(item)).trim();return target.length>=3&&hay.includes(` ${target} `)}
 function relatedWordsForCard(card){const hay=studySearchText(`${card?.term||''} ${card?.context||''}`);return bankWordPool().filter(w=>w.chapter===card.chapter&&!discoveryExcluded(w)&&studyContainsItem(hay,w))}
 function markStudyVocabulary(a){const hay=studySearchText(`${a.title||''} ${a.text||''}`),phraseIds=V.filter(v=>v.chapter===a.chapter&&norm(`${a.title||''} ${a.text||''}`).includes(norm(v.term))).slice(0,60).map(v=>v.id),wordIds=bankWordPool().filter(v=>v.chapter===a.chapter&&!discoveryExcluded(v)&&studyContainsItem(hay,v)).slice(0,160).map(v=>v.id);markVocabularySeen(unique([...phraseIds,...wordIds]),'study')}
-function workbench(a){const ans=state.answers[a.id]||{},spec=correctionSpec(a),model=modelAnswer(a);if(spec)return renderCorrectionWorkbench(a,ans,spec);if(a.kind==='truefalse'||a.kind==='abc'){const opts=a.kind==='truefalse'?['R','F']:['A','B','C'];return `<div class="answer-grid">${Array.from({length:a.nitems||1},(_,i)=>`<div class="answer-row"><span>${i+1}</span><div class="choice-pills" data-q="${i}">${opts.map(o=>`<button class="wb-choice ${(ans.choices?.[i]===o)?'selected':''}" data-value="${o}">${o}</button>`).join('')}</div></div>`).join('')}</div><button class="secondary save-work">Save answers</button>${model?`<details class="model-check"><summary>Self-check / model guidance</summary><p>${esc(model)}</p></details>`:''}`}
+function workbench(a){const ans=state.answers[a.id]||{},spec=correctionSpec(a),model=modelAnswer(a);if(spec)return renderCorrectionWorkbench(a,ans,spec)+(spec.keepNotes?renderFreeNotes(a,ans,''):'');if(a.kind==='truefalse'||a.kind==='abc'){const opts=a.kind==='truefalse'?['R','F']:['A','B','C'];return `<div class="answer-grid">${Array.from({length:a.nitems||1},(_,i)=>`<div class="answer-row"><span>${i+1}</span><div class="choice-pills" data-q="${i}">${opts.map(o=>`<button class="wb-choice ${(ans.choices?.[i]===o)?'selected':''}" data-value="${o}">${o}</button>`).join('')}</div></div>`).join('')}</div><button class="secondary save-work">Save answers</button>${model?`<details class="model-check"><summary>Self-check / model guidance</summary><p>${esc(model)}</p></details>`:''}`}
 if(['fill','match','choice'].includes(a.kind)){const vals=ans.lines||[];return `<div class="answer-grid" id="lineAnswers">${Array.from({length:Math.max(a.nitems||1,vals.length||0)},(_,i)=>`<div class="answer-row"><span>${i+1}</span><input class="answer-input wb-line" value="${esc(vals[i]||'')}" placeholder="Answer ${i+1}"></div>`).join('')}</div><div class="button-row"><button class="ghost" id="addLine">+ Add answer line</button><button class="secondary save-work">Save answers</button></div>${model?`<details class="model-check"><summary>Self-check / model guidance</summary><p>${esc(model)}</p></details>`:''}`}
-const text=ans.text||'';return `${a.kind==='speaking'?`<div class="recording-box"><b>Voice practice</b><p class="muted">Record yourself doing the speaking task. Recording support depends on browser permissions.</p><div class="button-row"><button class="ghost" id="recordBtn">● Start recording</button><button class="ghost hidden" id="stopRecord">■ Stop</button></div><audio id="recordPlayback" controls class="hidden"></audio></div>`:''}<textarea class="free-area" id="freeAnswer" placeholder="Write your answer, notes, transcript, or speaking outline here…">${esc(text)}</textarea><button class="secondary save-work" style="margin-top:9px">Save work</button>${model?`<details class="model-check"><summary>Self-check / model guidance</summary><p>${esc(model)}</p></details>`:''}`}
+return renderFreeNotes(a,ans,model)}
+function renderFreeNotes(a,ans,model){const text=ans.text||'';return `${a.kind==='speaking'?`<div class="recording-box"><b>Voice practice</b><p class="muted">Record yourself doing the speaking task. Recording support depends on browser permissions.</p><div class="button-row"><button class="ghost" id="recordBtn">● Start recording</button><button class="ghost hidden" id="stopRecord">■ Stop</button></div><audio id="recordPlayback" controls class="hidden"></audio></div>`:''}<textarea class="free-area" id="freeAnswer" placeholder="Write your answer, notes, transcript, or speaking outline here…">${esc(text)}</textarea><button class="secondary save-work" style="margin-top:9px">Save work</button>${model?`<details class="model-check"><summary>Self-check / model guidance</summary><p>${esc(model)}</p></details>`:''}`}
 function wireCorrectionChoices(host){
     $$('.wb-corr-pill',host).forEach(button=>button.addEventListener('click',()=>{
       const group=button.closest('[data-correction-choice]'),input=$('input.wb-line',group);if(!input)return;
@@ -930,7 +1008,8 @@ function wireCorrectionChoices(host){
 function wireWorkbench(a,onSaved=()=>{}){
   const host=$('#activityHost')||$('#examHost'),spec=correctionSpec(a);
   if(spec){
-    const collect=()=>$$('.wb-line',host).map(input=>input.value);
+    const inputs=spec.fields.map((_,i)=>$('#correction-input-'+i,host));
+    const collect=()=>inputs.map(input=>input.value);
     const repaint=()=>applyCorrectionFeedback(a,spec,collect(),(index,accept)=>{
       if(setAnswerVariant(a,spec,collect(),index,accept)){repaint();onSaved()}
     });
@@ -944,11 +1023,20 @@ function wireWorkbench(a,onSaved=()=>{}){
       const saved=storeCorrectionAnswers(a,spec,collect());repaint();onSaved();
       saveLater.textContent=saved?'Saved ✓':'Save failed';setTimeout(()=>saveLater.textContent='Save for later',900);
     };
-    $$('.wb-line',host).forEach((input,i)=>{
+    inputs.forEach((input,i)=>{
       input.addEventListener('input',repaint);
-      input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();checkField(i)}});
+      input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&!spec.fields[i].multiline&&!spec.fields[i].selfReview){event.preventDefault();checkField(i)}});
     });
     wireCorrectionChoices(host);
+    if(spec.keepNotes){
+      const notes=$('#freeAnswer',host),button=$('.save-work',host);
+      button.onclick=()=>{
+        const record=state.answers[a.id]||{};
+        state.answers[a.id]={...record,text:notes.value,savedAt:new Date().toISOString()};
+        event(primaryContributionForActivity(a),a.id);markStudyVocabulary(a);
+        button.textContent=save()?'Saved ✓':'Save failed';onSaved();
+      };
+    }
     repaint();wireRecorder(a);return;
   }
   const saveBtn=$('.save-work',host);if($('#addLine',host))$('#addLine',host).onclick=()=>{const wrap=$('#lineAnswers',host),i=$$('.wb-line',wrap).length;wrap.insertAdjacentHTML('beforeend',`<div class="answer-row"><span>${i+1}</span><input class="answer-input wb-line" placeholder="Answer ${i+1}"></div>`)};$$('.wb-choice',host).forEach(b=>b.onclick=()=>{const row=b.closest('[data-q]');$$('.wb-choice',row).forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});if(saveBtn)saveBtn.onclick=()=>{const rec=state.answers[a.id]||{};if($('#freeAnswer',host))rec.text=$('#freeAnswer',host).value;const lines=$$('.wb-line',host);if(lines.length)rec.lines=lines.map(x=>x.value);const choices=$$('[data-q]',host);if(choices.length)rec.choices=choices.map(r=>$('.selected',r)?.dataset.value||'');rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event(primaryContributionForActivity(a),a.id);markStudyVocabulary(a);saveBtn.textContent='Saved ✓';setTimeout(()=>saveBtn.textContent=a.kind==='writing'||a.kind==='speaking'?'Save work':'Save answers',900);save()};wireRecorder(a)}
@@ -1228,10 +1316,10 @@ function finishWordTest(manual=false){if(!wordTestSession)return;clearWordAdvanc
 function renderAudio(){setTitle('Audio Library','All 126 supplied MP3 files');$('#pageHost').innerHTML=`<section class="panel" style="margin-top:0"><div class="panel-head"><div><h2>Audio by chapter</h2><p class="muted">Every supplied audio file is available here, including files whose original filename did not identify a specific exercise.</p></div></div><div class="chapter-tabs">${D.chapters.map(c=>`<button class="${current.audioCh===c.id?'primary':'ghost'} audio-ch" data-ch="${c.id}">K${c.id}</button>`).join('')}</div><div id="audioList"></div></section>`;if(!current.audioCh)current.audioCh=1;const draw=()=>{const arr=D.audioByChapter[String(current.audioCh)]||[];$('#audioList').innerHTML=`<div class="grid audio-grid" style="margin-top:15px">${arr.map(r=>`<div class="audio-card"><div><b>Track ${r.track??'—'}</b> ${r.label?`· ${esc(r.label)}`:''}</div><small class="muted">${esc(r.original)}</small><audio controls preload="none" src="${esc(r.file)}"></audio></div>`).join('')}</div>`;$$('#audioList audio').forEach(a=>a.onplay=()=>event('Listening','audio-'+current.audioCh,1))};$$('.audio-ch').forEach(b=>b.onclick=()=>{current.audioCh=+b.dataset.ch;renderAudio()});draw()}
 function startDeutschExamPages(){return D.appendix.filter(a=>a.section==='Start Deutsch 1')}
 function startDeutschPageLabel(a){if(!a)return'';if(a.page===255||a.page===256)return'Hören';if(a.page===257)return'Hören + Lesen';if(a.page===258||a.page===259)return'Lesen';if(a.page===260)return'Schreiben';if(a.page===261)return'Sprechen · Teile 1–2';if(a.page===262)return'Sprechen · Teil 3';return'Start Deutsch 1'}
-function startDeutschOpenProgress(a){if(!a)return false;const r=state.answers[a.id]||{};if(a.id==='exam-p260')return !!String(r.email||r.text||'').trim();if(a.id==='exam-p261'){if(String(r.text||'').trim()&&!r.speaking1&&!r.speaking2)return true;return !!String(r.speaking1||'').trim()&&!!String(r.speaking2||'').trim()}if(a.id==='exam-p262')return !!String(r.speaking3||r.text||'').trim();return !!r.savedAt}
-function startDeutschPageStatus(a){const r=state.answers[a.id]||{},spec=correctionSpec(a);if(spec){const score=Number(r.check?.score||0),total=Number(r.check?.total||spec.fields.length),perfect=score===total&&total>0;if(perfect||state.completed[a.id])return a.id==='exam-p260'&&startDeutschOpenProgress(a)?'✓ Checked + writing saved':'✓ Checked';if(r.check)return `${score}/${total} correct`;if(r.savedAt)return a.id==='exam-p260'&&startDeutschOpenProgress(a)?'Writing saved':'Saved';return'Not started'}return startDeutschOpenProgress(a)?'Saved':'Not started'}
-function startDeutschSummary(){const arr=startDeutschExamPages(),objective=arr.filter(a=>correctionSpec(a));let score=0,total=0,checkedPages=0;objective.forEach(a=>{const spec=correctionSpec(a),r=state.answers[a.id]||{};total+=spec.fields.length;if(r.check){checkedPages++;score+=Number(r.check.score||0)}});const openPages=['exam-p260','exam-p261','exam-p262'].map(id=>startDeutschOpenProgress(arr.find(a=>a.id===id)));return {score,total,checkedPages,objectivePages:objective.length,openSaved:openPages.filter(Boolean).length,openTotal:openPages.length}}
-function startDeutschComplete(){const arr=startDeutschExamPages();return arr.filter(a=>correctionSpec(a)).every(a=>completed(a.id))&&['exam-p260','exam-p261','exam-p262'].every(id=>startDeutschOpenProgress(arr.find(a=>a.id===id)))}
+function startDeutschOpenProgress(a){if(!a)return false;const r=state.answers[a.id]||{},spec=correctionSpec(a);const dialogueDone=spec?.dialogues&&r.check?.score===spec.fields.length;if(a.id==='exam-p260')return !!String(r.email||r.text||'').trim();if(a.id==='exam-p261'){if(String(r.text||'').trim()&&!r.speaking1&&!r.speaking2)return true;return !!String(r.speaking1||'').trim()&&(!!String(r.speaking2||'').trim()||!!dialogueDone)}if(a.id==='exam-p262')return !!String(r.speaking3||r.text||'').trim()||!!dialogueDone;return !!r.savedAt}
+function startDeutschPageStatus(a){const r=state.answers[a.id]||{},spec=correctionSpec(a);if(spec){const score=Number(r.check?.score||0),total=Number(r.check?.total||spec.fields.length),perfect=score===total&&total>0;if(spec.fields.every(f=>f.selfReview))return perfect?'✓ Reviewed':r.check?score+'/'+total+' reviewed':r.savedAt?'Saved':'Not started';if(perfect||state.completed[a.id])return a.id==='exam-p260'&&startDeutschOpenProgress(a)?'✓ Checked + writing saved':'✓ Checked';if(r.check)return `${score}/${total} correct`;if(r.savedAt)return a.id==='exam-p260'&&startDeutschOpenProgress(a)?'Writing saved':'Saved';return'Not started'}return startDeutschOpenProgress(a)?'Saved':'Not started'}
+function startDeutschSummary(){const arr=startDeutschExamPages(),objective=arr.filter(a=>correctionSpec(a)?.fields.some(f=>!f.selfReview));let score=0,total=0,checkedPages=0;objective.forEach(a=>{const spec=correctionSpec(a),r=state.answers[a.id]||{};total+=spec.fields.length;if(r.check){checkedPages++;score+=Number(r.check.score||0)}});const openPages=['exam-p260','exam-p261','exam-p262'].map(id=>startDeutschOpenProgress(arr.find(a=>a.id===id)));return {score,total,checkedPages,objectivePages:objective.length,openSaved:openPages.filter(Boolean).length,openTotal:openPages.length}}
+function startDeutschComplete(){const arr=startDeutschExamPages();return arr.filter(a=>correctionSpec(a)?.fields.some(f=>!f.selfReview)).every(a=>completed(a.id))&&['exam-p260','exam-p261','exam-p262'].every(id=>startDeutschOpenProgress(arr.find(a=>a.id===id)))}
 function updateStartDeutschNavIcon(){const icon=$('.nav-item[data-page="exam"] .nav-icon');if(icon){icon.textContent=startDeutschComplete()?'✓':'A1';icon.title=startDeutschComplete()?'Start Deutsch 1 practice completed':'Start Deutsch 1 practice test'}}
 function syncStartDeutschPageSelection(){const selected=String(current.examId||'');$$('.startdeutsch-page-card').forEach(card=>{const active=card.dataset.exam===selected;card.classList.toggle('active',active);card.setAttribute('aria-current',active?'page':'false');card.setAttribute('aria-selected',active?'true':'false');if(!active&&document.activeElement===card)card.blur()})}
 function injectStartDeutschStyles(){if($('#spektrumStartDeutschStyles'))return;const style=document.createElement('style');style.id='spektrumStartDeutschStyles';style.textContent=`
@@ -1257,7 +1345,7 @@ function refreshStartDeutschChrome(){const arr=startDeutschExamPages(),summary=s
 function renderExam(){setTitle('Start Deutsch 1','Complete practice test · Hören · Lesen · Schreiben · Sprechen');injectStartDeutschStyles();const arr=startDeutschExamPages();if(!arr.length)return;const valid=arr.some(a=>a.id===current.examId);if(!valid)current.examId=arr[0].id;$('#pageHost').innerHTML=`<div class="notice"><b>Full practice test:</b> each source page now has its own answer workspace. Select a page below; <b>Check answers</b> and <b>Save for later</b> belong only to the selected page. Open writing/speaking tasks are saved but are not falsely auto-graded.<br><br><b>Listening note:</b> the supplied archive did not contain the appendix audio tracks used by this practice test, so the Hören pages keep their official answer keys but cannot play the missing exam audio.</div><section class="panel"><div class="panel-head"><div><h2>Exam pages</h2><p class="muted">Hören · Lesen · Schreiben · Sprechen</p></div><div class="startdeutsch-summary" id="startDeutschProgressSummary"></div></div><div class="startdeutsch-page-grid">${arr.map(a=>`<button type="button" class="startdeutsch-page-card ${a.id===current.examId?'active':''}" data-exam="${a.id}" aria-current="${a.id===current.examId?'page':'false'}" aria-selected="${a.id===current.examId?'true':'false'}"><img loading="lazy" src="${pageImage(a.page)}" alt="Start Deutsch 1 page ${a.page}"><div class="startdeutsch-page-meta"><span><b>p. ${a.page}</b><small class="muted"> · ${esc(startDeutschPageLabel(a))}</small></span></div><small class="startdeutsch-page-status muted" data-exam-status="${a.id}">${esc(startDeutschPageStatus(a))}</small></button>`).join('')}</div></section><div id="examHost"></div>`;$$('[data-exam]').forEach(e=>e.onclick=()=>{renderAppendixActivity(e.dataset.exam);$('#examHost')?.scrollIntoView({behavior:'smooth',block:'start'})});wireStartDeutschExamNavigation();renderAppendixActivity(current.examId);refreshStartDeutschChrome()}
 function wireStartDeutschExamNavigation(){const host=$('#examHost');if(!host)return;host.onclick=e=>{const button=e.target.closest('[data-startdeutsch-nav]');if(!button||!host.contains(button)||button.disabled)return;e.preventDefault();const arr=startDeutschExamPages(),index=arr.findIndex(a=>a.id===current.examId),delta=Number(button.dataset.startdeutschNav||0),next=arr[index+delta];if(!next)return;renderAppendixActivity(next.id);requestAnimationFrame(()=>$('#examHost')?.scrollIntoView({behavior:'smooth',block:'start'}))}}
 function startDeutschOpenWorkbench(a,saved){if(a.id==='exam-p261')return `<div class="startdeutsch-open-task"><h3>Sprechen Teil 1 · Sich vorstellen</h3><p class="muted startdeutsch-open-note">Prepare your introduction: name, age, country, home, languages, job and hobbies.</p><textarea class="free-area" id="examSpeaking1" placeholder="Your introduction notes…">${esc(saved.speaking1||saved.text||'')}</textarea></div><div class="startdeutsch-open-task"><h3>Sprechen Teil 2 · Informationen geben und erfragen</h3><p class="muted startdeutsch-open-note">Prepare questions and short answers for the travel cards on the source page.</p><textarea class="free-area" id="examSpeaking2" placeholder="Your questions and answers…">${esc(saved.speaking2||'')}</textarea></div><button class="secondary" id="saveExamOpenPage" style="margin-top:12px">Save for later</button>`;if(a.id==='exam-p262')return `<div class="startdeutsch-open-task"><h3>Sprechen Teil 3 · Bitten und Reaktionen</h3><p class="muted startdeutsch-open-note">Prepare polite requests and suitable reactions for the cards on the page.</p><textarea class="free-area" id="examSpeaking3" placeholder="Your requests and reactions…">${esc(saved.speaking3||saved.text||'')}</textarea></div><button class="secondary" id="saveExamOpenPage" style="margin-top:12px">Save for later</button>`;return `<textarea class="free-area" id="examAnswer" placeholder="Write your notes here…">${esc(saved.text||'')}</textarea><button class="secondary" id="saveExam" style="margin-top:9px">Save for later</button>`}
-function renderAppendixActivity(id){const arr=startDeutschExamPages(),a=arr.find(x=>x.id===id);if(!a)return;current.examId=id;syncStartDeutschPageSelection();const index=arr.findIndex(x=>x.id===id),spec=correctionSpec(a),model=modelAnswer(a),saved=state.answers[a.id]||{},free=spec&&a.id==='exam-p260'?`<div class="startdeutsch-open-task"><h3>Schreiben Teil 2 · Nachricht an Freunde</h3><p class="muted startdeutsch-open-note">Write about 30 words, cover all three points on the source page, and include a greeting and sign-off.</p><textarea class="free-area" id="examOpenAnswer" placeholder="Write your message here…">${esc(saved.email||saved.text||'')}</textarea><button class="secondary" id="saveExamOpen" style="margin-top:9px">Save writing for later</button></div>`:'';const layout=studyLayoutMode(),ratio=studyRatioMode(),swap=studySwapSides();$('#examHost').innerHTML=`<div class="startdeutsch-page-toolbar"><div><b>${esc(startDeutschPageLabel(a))} · page ${a.page}</b><div class="muted">Exam page ${index+1} of ${arr.length} · ${esc(startDeutschPageStatus(a))}</div></div><div class="button-row"><button type="button" class="ghost" id="examPrev" data-startdeutsch-nav="-1" ${index<=0?'disabled':''}>← Previous</button><button type="button" class="primary" id="examNext" data-startdeutsch-nav="1" ${index>=arr.length-1?'disabled':''}>Next →</button></div></div>${renderStudyLayoutToolbar(a,{hasList:false})}<article class="activity-card study-card layout-${layout}"><div class="activity-card-head"><div><div>${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><h2>${esc(a.title)} · p. ${a.page}</h2></div></div><div class="study-split ${swap?'swapped':''}" data-layout="${layout}" data-ratio="${ratio}"><div class="study-source-pane"><div class="study-pane-label"><span>📖 Exam Page Visual (p. ${a.page})</span><small class="muted">Scroll or zoom independently</small></div>${renderStudySource(a)}</div><div class="study-work-pane"><div class="study-pane-label"><span>✍️ Exam Answer Sheet</span><small class="muted">${esc(startDeutschPageLabel(a))}</small></div>${arabicHelp(a.kind)}<div class="workbench">${spec?workbench(a):`<div class="notice"><b>Open task:</b> there is no automatic Check answers for speaking. Save your preparation and continue.</div>${startDeutschOpenWorkbench(a,saved)}${model?`<details class="model-check"><summary>Self-check / model guidance</summary><p>${esc(model)}</p></details>`:''}`}${free}</div></div></div></article>`;drawSourceCanvases();wireStudyWorkspaceControls($('#examHost'),()=>renderAppendixActivity(id));$$('.full-page',$('#examHost')).forEach(b=>b.onclick=()=>showViewer(+b.dataset.fullPage));const updateMeta=()=>{refreshStartDeutschChrome();const meta=$('.startdeutsch-page-toolbar .muted',$('#examHost'));if(meta)meta.textContent=`Exam page ${index+1} of ${arr.length} · ${startDeutschPageStatus(a)}`};if(spec){wireWorkbench(a,updateMeta);const open=$('#saveExamOpen');if(open)open.onclick=()=>{const rec=state.answers[a.id]||{};rec.email=$('#examOpenAnswer').value;rec.text=rec.email;rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event('Writing',a.id);open.textContent='Saved ✓';save();updateMeta()}}else if(a.id==='exam-p261'){const button=$('#saveExamOpenPage');if(button)button.onclick=()=>{const rec=state.answers[a.id]||{};rec.speaking1=$('#examSpeaking1').value;rec.speaking2=$('#examSpeaking2').value;rec.text=[rec.speaking1,rec.speaking2].filter(Boolean).join('\n\n');rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event('Speaking',a.id);button.textContent='Saved ✓';save();updateMeta()}}else if(a.id==='exam-p262'){const button=$('#saveExamOpenPage');if(button)button.onclick=()=>{const rec=state.answers[a.id]||{};rec.speaking3=$('#examSpeaking3').value;rec.text=rec.speaking3;rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event('Speaking',a.id);button.textContent='Saved ✓';save();updateMeta()}}else{const button=$('#saveExam');if(button)button.onclick=()=>{const rec=state.answers[a.id]||{};rec.text=$('#examAnswer').value;rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event(a.kind==='speaking'?'Speaking':'Practice',a.id);button.textContent='Saved ✓';save();updateMeta()}}refreshStartDeutschChrome()}
+function renderAppendixActivity(id){const arr=startDeutschExamPages(),a=arr.find(x=>x.id===id);if(!a)return;current.examId=id;syncStartDeutschPageSelection();const index=arr.findIndex(x=>x.id===id),spec=correctionSpec(a),model=modelAnswer(a),saved=state.answers[a.id]||{},free=spec&&a.id==='exam-p260'?`<div class="startdeutsch-open-task"><h3>Schreiben Teil 2 · Nachricht an Freunde</h3><p class="muted startdeutsch-open-note">Write about 30 words, cover all three points on the source page, and include a greeting and sign-off.</p><textarea class="free-area" id="examOpenAnswer" placeholder="Write your message here…">${esc(saved.email||saved.text||'')}</textarea><button class="secondary" id="saveExamOpen" style="margin-top:9px">Save writing for later</button></div>`:'';const layout=studyLayoutMode(),ratio=studyRatioMode(),swap=studySwapSides();$('#examHost').innerHTML=`<div class="startdeutsch-page-toolbar"><div><b>${esc(startDeutschPageLabel(a))} · page ${a.page}</b><div class="muted">Exam page ${index+1} of ${arr.length} · ${esc(startDeutschPageStatus(a))}</div></div><div class="button-row"><button type="button" class="ghost" id="examPrev" data-startdeutsch-nav="-1" ${index<=0?'disabled':''}>← Previous</button><button type="button" class="primary" id="examNext" data-startdeutsch-nav="1" ${index>=arr.length-1?'disabled':''}>Next →</button></div></div>${renderStudyLayoutToolbar(a,{hasList:false})}<article class="activity-card study-card layout-${layout}"><div class="activity-card-head"><div><div>${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><h2>${esc(a.title)} · p. ${a.page}</h2></div></div><div class="study-split ${swap?'swapped':''}" data-layout="${layout}" data-ratio="${ratio}"><div class="study-source-pane"><div class="study-pane-label"><span>📖 Exam Page Visual (p. ${a.page})</span><small class="muted">Scroll or zoom independently</small></div>${renderStudySource(a)}</div><div class="study-work-pane"><div class="study-pane-label"><span>✍️ Exam Answer Sheet</span><small class="muted">${esc(startDeutschPageLabel(a))}</small></div>${arabicHelp(a.kind)}<div class="workbench">${spec?workbench(a)+(['exam-p261','exam-p262'].includes(a.id)?startDeutschOpenWorkbench(a,saved):''):`<div class="notice"><b>Open task:</b> there is no automatic Check answers for speaking. Save your preparation and continue.</div>${startDeutschOpenWorkbench(a,saved)}${model?`<details class="model-check"><summary>Self-check / model guidance</summary><p>${esc(model)}</p></details>`:''}`}${free}</div></div></div></article>`;drawSourceCanvases();wireStudyWorkspaceControls($('#examHost'),()=>renderAppendixActivity(id));$$('.full-page',$('#examHost')).forEach(b=>b.onclick=()=>showViewer(+b.dataset.fullPage));const updateMeta=()=>{refreshStartDeutschChrome();const meta=$('.startdeutsch-page-toolbar .muted',$('#examHost'));if(meta)meta.textContent=`Exam page ${index+1} of ${arr.length} · ${startDeutschPageStatus(a)}`};if(spec){wireWorkbench(a,updateMeta);const open=$('#saveExamOpen');if(open)open.onclick=()=>{const rec=state.answers[a.id]||{};rec.email=$('#examOpenAnswer').value;rec.text=rec.email;rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event('Writing',a.id);open.textContent='Saved ✓';save();updateMeta()}}if(a.id==='exam-p261'){const button=$('#saveExamOpenPage');if(button)button.onclick=()=>{const rec=state.answers[a.id]||{};rec.speaking1=$('#examSpeaking1').value;rec.speaking2=$('#examSpeaking2').value;rec.text=[rec.speaking1,rec.speaking2].filter(Boolean).join('\n\n');rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event('Speaking',a.id);button.textContent='Saved ✓';save();updateMeta()}}else if(a.id==='exam-p262'){const button=$('#saveExamOpenPage');if(button)button.onclick=()=>{const rec=state.answers[a.id]||{};rec.speaking3=$('#examSpeaking3').value;rec.text=rec.speaking3;rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event('Speaking',a.id);button.textContent='Saved ✓';save();updateMeta()}}else{const button=$('#saveExam');if(button)button.onclick=()=>{const rec=state.answers[a.id]||{};rec.text=$('#examAnswer').value;rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event(a.kind==='speaking'?'Speaking':'Practice',a.id);button.textContent='Saved ✓';save();updateMeta()}}refreshStartDeutschChrome()}
 function renderStructures(){setTitle('Structure Reference','Book appendix pages 263–271');const arr=D.appendix.filter(a=>a.section==='Structure reference');$('#pageHost').innerHTML=`<section class="panel" style="margin-top:0"><div class="panel-head"><div><h2>Grammar reference</h2><p class="muted">The complete structure overview from the book, available as high-resolution integrated pages.</p></div></div><div class="page-browser">${arr.map(a=>`<div class="page-thumb" data-page-img="${a.page}"><img loading="lazy" src="${pageImage(a.page)}"><div><b>Page ${a.page}</b></div></div>`).join('')}</div></section>`;$$('[data-page-img]').forEach(e=>e.onclick=()=>showViewer(+e.dataset.pageImg))}
 function renderSearch(){setTitle('Search book','Search all extracted text');$('#pageHost').innerHTML=`<section class="panel" style="margin-top:0"><h2>Search all chapters</h2><div class="word-toolbar"><input class="search-input" id="bookSearch" autofocus placeholder="e.g. Perfekt, Arzt, Hotel, Einladung…"><select class="select-input" id="searchScope"><option value="all">All</option>${D.chapters.map(c=>`<option value="${c.id}">Kapitel ${c.id}</option>`).join('')}<option value="appendix">Appendix</option></select></div><div id="searchResults" class="search-results"></div></section>`;const go=()=>{const q=norm($('#bookSearch').value),scope=$('#searchScope').value;if(q.length<2){$('#searchResults').innerHTML='<p class="muted">Type at least two characters.</p>';return}let res=[];for(const a of D.activities){if(scope!=='all'&&scope!=='appendix'&&String(a.chapter)!==scope)continue;if(scope==='appendix')continue;const hay=norm(`${a.label} ${a.title} ${a.text}`);if(hay.includes(q))res.push({kind:'activity',a,score:hay.startsWith(q)?0:1})}for(const p of D.pages){if(scope!=='all'&&scope!=='appendix'&&String(p.chapter)!==scope)continue;if(scope==='appendix'&&p.page<255)continue;const hay=norm(p.text);if(hay.includes(q))res.push({kind:'page',p,score:2})}res=res.sort((x,y)=>x.score-y.score).slice(0,80);$('#searchResults').innerHTML=res.map((r,i)=>r.kind==='activity'?`<div class="search-result" data-result-act="${r.a.id}"><b>Kapitel ${r.a.chapter} · ${esc(r.a.label)} ${esc(r.a.title)}</b><div class="muted">Page ${r.a.page} · ${r.a.tags.join(' / ')}</div></div>`:`<div class="search-result" data-result-page="${r.p.page}"><b>Book page ${r.p.page}</b><div class="muted">${r.p.chapter?`Kapitel ${r.p.chapter} · ${r.p.section}`:'Appendix'}</div></div>`).join('')||'<p class="muted">No matches.</p>';$$('[data-result-act]').forEach(e=>e.onclick=()=>openActivity(e.dataset.resultAct));$$('[data-result-page]').forEach(e=>e.onclick=()=>showViewer(+e.dataset.resultPage))};$('#bookSearch').oninput=go;$('#searchScope').onchange=go}
 function renderProgress(){setTitle('Progress',cloudReady()?'Stored locally + cloud sync':'Stored locally on this device');const overall=overallProgress(),wordsPool=wordTestPool(),phrasesPool=PHRASE_TESTS;$('#pageHost').innerHTML=`<section class="panel" style="margin-top:0"><div class="panel-head"><div><h2>Overall course</h2><p class="muted">Completion is based on real exercise cards, not a manual chapter switch.</p></div><strong style="font-size:30px">${overall.pct}%</strong></div><div class="progress-bar"><span style="width:${overall.pct}%"></span></div></section><section class="panel"><h2>By chapter</h2>${D.chapters.map(c=>{const p=chapterProgress(c.id);return `<div style="margin:15px 0"><div style="display:flex;justify-content:space-between"><b>Kapitel ${c.id} · ${esc(c.title)}</b><span>${p.done}/${p.total}</span></div><div class="progress-bar"><span style="width:${p.pct}%"></span></div></div>`}).join('')}</section><section class="panel"><div class="panel-head"><h2>Contribution history</h2><span class="badge">Current streak ${streak()} days</span></div>${renderHeatmap()}</section><section class="panel"><div class="panel-head"><div><h2>Vocabulary states</h2><p class="muted">Tracked separately for lexical words (${wordsPool.length}) and sentences/phrases (${phrasesPool.length}).</p></div></div><div class="settings-row" style="font-weight:800;font-size:13px;color:var(--muted)"><span>State</span><span>Words / Phrases</span></div>${['new','seen','confirmed','strong','mastered','review'].map(s=>{const wCount=wordsPool.filter(v=>vocabStatus(v)===s).length,pCount=phrasesPool.filter(v=>vocabStatus(v)===s).length;return `<div class="settings-row"><span class="status-chip status-${s}">${statusLabel(s)}</span><b>${wCount} words · ${pCount} phrases</b></div>`}).join('')}</section>`}
@@ -1269,9 +1357,11 @@ function bulkRecoverChapterProgress(chId,secScope,fillAnswers=true){
   acts.forEach(a=>{
     state.completed[a.id]=true;count++;
     const spec=correctionSpec(a);
-    if(fillAnswers&&spec&&Array.isArray(spec.fields)){
-      const lines=spec.fields.map(f=>f.unordered?.length?f.unordered.join(', '):(f.answers?.[0]||''));
-      state.answers[a.id]={lines,savedAt:new Date().toISOString(),check:{score:spec.fields.length,total:spec.fields.length,results:spec.fields.map(()=>true),checkedAt:new Date().toISOString()}};
+    if(fillAnswers&&spec?.fields.some(f=>!f.selfReview)){
+      const old=state.answers[a.id]||{},now=new Date().toISOString();
+      const lines=spec.fields.map((f,i)=>f.selfReview?(old.lines?.[i]||''):f.unordered?.length?f.unordered.join(', '):(f.answers?.[0]||''));
+      const results=spec.fields.map((f,i)=>f.selfReview?(old.check?.results?.[i]??null):true);
+      state.answers[a.id]={...old,lines,savedAt:now,check:{score:results.filter(r=>r===true).length,total:lines.length,results,checkedAt:now}};
     }
     markStudyVocabulary(a);
   });

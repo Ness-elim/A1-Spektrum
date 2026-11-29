@@ -36674,8 +36674,68 @@ window.SPEKTRUM_BANKS={
           "alternatives": [
             "Ich wohne in Sevilla."
           ]
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Herkunft und Rückfrage“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Herkunft und Rückfrage“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Wohnort“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Wohnort“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "Gespräch · Name",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Gespräch · Herkunft und Rückfrage",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Gespräch · Wohnort",
+          "indices": [
+            12,
+            13
+          ]
+        }
+      ],
+      "legacyFieldCount": 8
     },
     "k1-u2-p19-237": {
       "fields": [
@@ -37059,14 +37119,16 @@ window.SPEKTRUM_BANKS={
           "label": "1q",
           "alternatives": [
             "Woher kommen Sie?"
-          ]
+          ],
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit einem ganzen Satz zur Herkunft. (Österreich)",
           "answers": [
             "Ich komme aus Österreich"
           ],
-          "label": "1a"
+          "label": "1a",
+          "turn": "Antwort"
         },
         {
           "prompt": "___ wohnen Sie? (Wien)",
@@ -37076,14 +37138,16 @@ window.SPEKTRUM_BANKS={
           "label": "2q",
           "alternatives": [
             "Wo wohnen Sie?"
-          ]
+          ],
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit einem ganzen Satz zum Wohnort. (Wien)",
           "answers": [
             "Ich wohne in Wien"
           ],
-          "label": "2a"
+          "label": "2a",
+          "turn": "Antwort"
         },
         {
           "prompt": "___ Sprachen sprechen Sie?",
@@ -37093,14 +37157,16 @@ window.SPEKTRUM_BANKS={
           "label": "3q",
           "alternatives": [
             "Welche Sprachen sprechen Sie?"
-          ]
+          ],
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit beiden Sprachen. (Deutsch und Englisch)",
           "answers": [
             "Ich spreche Deutsch und Englisch"
           ],
-          "label": "3a"
+          "label": "3a",
+          "turn": "Antwort"
         },
         {
           "prompt": "___ lernen Sie jetzt?",
@@ -37110,7 +37176,8 @@ window.SPEKTRUM_BANKS={
           "label": "4q",
           "alternatives": [
             "Was lernen Sie jetzt?"
-          ]
+          ],
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit der Sprache, die Sie jetzt lernen. (Japanisch)",
@@ -37121,7 +37188,8 @@ window.SPEKTRUM_BANKS={
           "label": "4a",
           "alternatives": [
             "Jetzt lerne ich Japanisch"
-          ]
+          ],
+          "turn": "Antwort"
         },
         {
           "prompt": "___ machen Sie gern?",
@@ -37131,14 +37199,53 @@ window.SPEKTRUM_BANKS={
           "label": "5q",
           "alternatives": [
             "Was machen Sie gern?"
-          ]
+          ],
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit den beiden Hobbys. (kochen und schwimmen)",
           "answers": [
             "Ich koche und schwimme gern"
           ],
-          "label": "5a"
+          "label": "5a",
+          "turn": "Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
         }
       ]
     },
@@ -38596,8 +38703,242 @@ window.SPEKTRUM_BANKS={
             "Designerin"
           ],
           "label": "b6"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf: Arzt/Ärztin“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Beruf"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf: Arzt/Ärztin“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „berufliche Tätigkeit: Arzt/Ärztin“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Tätigkeit"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „berufliche Tätigkeit: Arzt/Ärztin“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf: Informatiker/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Beruf"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf: Informatiker/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „berufliche Tätigkeit: Informatiker/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Tätigkeit"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „berufliche Tätigkeit: Informatiker/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf: Lehrer/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Beruf"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf: Lehrer/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „berufliche Tätigkeit: Lehrer/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Tätigkeit"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „berufliche Tätigkeit: Lehrer/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf: Assistent/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Beruf"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf: Assistent/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „berufliche Tätigkeit: Assistent/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Tätigkeit"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „berufliche Tätigkeit: Assistent/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf: Student/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Beruf"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf: Student/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „berufliche Tätigkeit: Student/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Tätigkeit"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „berufliche Tätigkeit: Student/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf: Architekt/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Beruf"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf: Architekt/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „berufliche Tätigkeit: Architekt/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Tätigkeit"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „berufliche Tätigkeit: Architekt/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf: Ingenieur/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Beruf"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf: Ingenieur/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „berufliche Tätigkeit: Ingenieur/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Tätigkeit"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „berufliche Tätigkeit: Ingenieur/in“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "c · Arzt/Ärztin",
+          "indices": [
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "title": "c · Informatiker/in",
+          "indices": [
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "title": "c · Lehrer/in",
+          "indices": [
+            22,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "title": "c · Assistent/in",
+          "indices": [
+            26,
+            27,
+            28,
+            29
+          ]
+        },
+        {
+          "title": "c · Student/in",
+          "indices": [
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "title": "c · Architekt/in",
+          "indices": [
+            34,
+            35,
+            36,
+            37
+          ]
+        },
+        {
+          "title": "c · Ingenieur/in",
+          "indices": [
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "legacyFieldCount": 14
     },
     "k2-a5-p29-568": {
       "fields": [
@@ -38736,98 +39077,163 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Ist das deine Zeitung?"
           ],
-          "prompt": "Fragen Sie, wem der Gegenstand gehört: Zeitung."
+          "prompt": "Fragen Sie, wem der Gegenstand gehört: Zeitung.",
+          "turn": "B · Frage"
         },
         {
           "label": "c · Dialog 1 · Antwort",
           "answers": [
             "Ja, das ist meine Zeitung."
           ],
-          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Zeitung · ja."
+          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Zeitung · ja.",
+          "turn": "A · Antwort"
         },
         {
           "label": "c · Dialog 2 · Frage",
           "answers": [
             "Ist das deine Uhr?"
           ],
-          "prompt": "Fragen Sie, wem der Gegenstand gehört: Uhr."
+          "prompt": "Fragen Sie, wem der Gegenstand gehört: Uhr.",
+          "turn": "A · Frage"
         },
         {
           "label": "c · Dialog 2 · Antwort",
           "answers": [
             "Ja, das ist meine Uhr."
           ],
-          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Uhr · ja."
+          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Uhr · ja.",
+          "turn": "B · Antwort"
         },
         {
           "label": "c · Dialog 3 · Frage",
           "answers": [
             "Ist das dein Handy?"
           ],
-          "prompt": "Fragen Sie, wem der Gegenstand gehört: Handy."
+          "prompt": "Fragen Sie, wem der Gegenstand gehört: Handy.",
+          "turn": "B · Frage"
         },
         {
           "label": "c · Dialog 3 · Antwort",
           "answers": [
             "Nein, das ist das Handy von Frau Krause."
           ],
-          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Handy · nein · Frau Krause."
+          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Handy · nein · Frau Krause.",
+          "turn": "A · Antwort"
         },
         {
           "label": "c · Dialog 4 · Frage",
           "answers": [
             "Ist das dein Auto?"
           ],
-          "prompt": "Fragen Sie, wem der Gegenstand gehört: Auto."
+          "prompt": "Fragen Sie, wem der Gegenstand gehört: Auto.",
+          "turn": "A · Frage"
         },
         {
           "label": "c · Dialog 4 · Antwort",
           "answers": [
             "Ja, das ist mein Auto."
           ],
-          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Auto · ja."
+          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Auto · ja.",
+          "turn": "B · Antwort"
         },
         {
           "label": "c · Dialog 5 · Frage",
           "answers": [
             "Ist das dein Schlüssel?"
           ],
-          "prompt": "Fragen Sie, wem der Gegenstand gehört: Schlüssel."
+          "prompt": "Fragen Sie, wem der Gegenstand gehört: Schlüssel.",
+          "turn": "B · Frage"
         },
         {
           "label": "c · Dialog 5 · Antwort",
           "answers": [
             "Ja, das ist mein Schlüssel."
           ],
-          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Schlüssel · ja."
+          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Schlüssel · ja.",
+          "turn": "A · Antwort"
         },
         {
           "label": "c · Dialog 6 · Frage",
           "answers": [
             "Ist das dein Stuhl?"
           ],
-          "prompt": "Fragen Sie, wem der Gegenstand gehört: Stuhl."
+          "prompt": "Fragen Sie, wem der Gegenstand gehört: Stuhl.",
+          "turn": "A · Frage"
         },
         {
           "label": "c · Dialog 6 · Antwort",
           "answers": [
             "Nein, das ist der Stuhl von Jürgen."
           ],
-          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Stuhl · nein · Jürgen."
+          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Stuhl · nein · Jürgen.",
+          "turn": "B · Antwort"
         },
         {
           "label": "c · Dialog 7 · Frage",
           "answers": [
             "Ist das dein Lehrbuch?"
           ],
-          "prompt": "Fragen Sie, wem der Gegenstand gehört: Lehrbuch."
+          "prompt": "Fragen Sie, wem der Gegenstand gehört: Lehrbuch.",
+          "turn": "B · Frage"
         },
         {
           "label": "c · Dialog 7 · Antwort",
           "answers": [
             "Ja, das ist mein Lehrbuch."
           ],
-          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Lehrbuch · ja."
+          "prompt": "Antworten Sie auf die Frage nach dem Besitzer: Lehrbuch · ja.",
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "c · Dialog 1",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "c · Dialog 2",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "c · Dialog 3",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "c · Dialog 4",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "c · Dialog 5",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "c · Dialog 6",
+          "indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "title": "c · Dialog 7",
+          "indices": [
+            18,
+            19
+          ]
         }
       ]
     },
@@ -40263,7 +40669,8 @@ window.SPEKTRUM_BANKS={
           "label": "b1a",
           "alternatives": [
             "Ich brauche eine Brille."
-          ]
+          ],
+          "turn": "Aussage"
         },
         {
           "prompt": "Ich habe ___ Brille.",
@@ -40273,7 +40680,8 @@ window.SPEKTRUM_BANKS={
           "label": "b1b",
           "alternatives": [
             "Ich habe keine Brille."
-          ]
+          ],
+          "turn": "Reaktion"
         },
         {
           "prompt": "Ich brauche ___ Handy.",
@@ -40283,7 +40691,8 @@ window.SPEKTRUM_BANKS={
           "label": "b2a",
           "alternatives": [
             "Ich brauche ein Handy."
-          ]
+          ],
+          "turn": "Aussage"
         },
         {
           "prompt": "Ich habe ___ Handy.",
@@ -40293,7 +40702,8 @@ window.SPEKTRUM_BANKS={
           "label": "b2b",
           "alternatives": [
             "Ich habe kein Handy."
-          ]
+          ],
+          "turn": "Reaktion"
         },
         {
           "prompt": "Ich brauche ___ Tasche.",
@@ -40303,7 +40713,8 @@ window.SPEKTRUM_BANKS={
           "label": "b3a",
           "alternatives": [
             "Ich brauche eine Tasche."
-          ]
+          ],
+          "turn": "Aussage"
         },
         {
           "prompt": "Ich habe ___ Tasche.",
@@ -40313,7 +40724,8 @@ window.SPEKTRUM_BANKS={
           "label": "b3b",
           "alternatives": [
             "Ich habe keine Tasche."
-          ]
+          ],
+          "turn": "Reaktion"
         },
         {
           "prompt": "Ich brauche ___ Uhr.",
@@ -40323,7 +40735,8 @@ window.SPEKTRUM_BANKS={
           "label": "b4a",
           "alternatives": [
             "Ich brauche eine Uhr."
-          ]
+          ],
+          "turn": "Aussage"
         },
         {
           "prompt": "Ich habe ___ Uhr.",
@@ -40333,7 +40746,8 @@ window.SPEKTRUM_BANKS={
           "label": "b4b",
           "alternatives": [
             "Ich habe keine Uhr."
-          ]
+          ],
+          "turn": "Reaktion"
         },
         {
           "prompt": "Ich brauche ___ Computer.",
@@ -40343,7 +40757,8 @@ window.SPEKTRUM_BANKS={
           "label": "b5a",
           "alternatives": [
             "Ich brauche einen Computer."
-          ]
+          ],
+          "turn": "Aussage"
         },
         {
           "prompt": "Ich habe ___ Computer.",
@@ -40353,7 +40768,8 @@ window.SPEKTRUM_BANKS={
           "label": "b5b",
           "alternatives": [
             "Ich habe keinen Computer."
-          ]
+          ],
+          "turn": "Reaktion"
         },
         {
           "prompt": "Ich brauche ___ Regenschirm.",
@@ -40363,7 +40779,8 @@ window.SPEKTRUM_BANKS={
           "label": "b6a",
           "alternatives": [
             "Ich brauche einen Regenschirm."
-          ]
+          ],
+          "turn": "Aussage"
         },
         {
           "prompt": "Ich habe ___ Regenschirm.",
@@ -40373,7 +40790,8 @@ window.SPEKTRUM_BANKS={
           "label": "b6b",
           "alternatives": [
             "Ich habe keinen Regenschirm."
-          ]
+          ],
+          "turn": "Reaktion"
         },
         {
           "prompt": "Ich brauche ___ Lehrbuch.",
@@ -40383,7 +40801,8 @@ window.SPEKTRUM_BANKS={
           "label": "b7a",
           "alternatives": [
             "Ich brauche ein Lehrbuch."
-          ]
+          ],
+          "turn": "Aussage"
         },
         {
           "prompt": "Ich habe ___ Lehrbuch.",
@@ -40393,7 +40812,8 @@ window.SPEKTRUM_BANKS={
           "label": "b7b",
           "alternatives": [
             "Ich habe kein Lehrbuch."
-          ]
+          ],
+          "turn": "Reaktion"
         },
         {
           "prompt": "Ich brauche ___ Drucker.",
@@ -40403,7 +40823,8 @@ window.SPEKTRUM_BANKS={
           "label": "b8a",
           "alternatives": [
             "Ich brauche einen Drucker."
-          ]
+          ],
+          "turn": "Aussage"
         },
         {
           "prompt": "Ich habe ___ Drucker.",
@@ -40413,119 +40834,250 @@ window.SPEKTRUM_BANKS={
           "label": "b8b",
           "alternatives": [
             "Ich habe keinen Drucker."
-          ]
+          ],
+          "turn": "Reaktion"
         },
         {
           "prompt": "Fragen Sie nach der Meinung: die Brille.",
           "answers": [
             "Wie findest du die Brille"
           ],
-          "label": "c1q"
+          "label": "c1q",
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit Personalpronomen: Brille · schön.",
           "answers": [
             "Sie ist schön"
           ],
-          "label": "c1a"
+          "label": "c1a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach der Meinung: der Kuchen.",
           "answers": [
             "Wie findest du den Kuchen"
           ],
-          "label": "c2q"
+          "label": "c2q",
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit Personalpronomen: Kuchen · lecker.",
           "answers": [
             "Er ist lecker"
           ],
-          "label": "c2a"
+          "label": "c2a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach der Meinung: das Auto.",
           "answers": [
             "Wie findest du das Auto"
           ],
-          "label": "c3q"
+          "label": "c3q",
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit Personalpronomen: Auto · schön.",
           "answers": [
             "Es ist schön"
           ],
-          "label": "c3a"
+          "label": "c3a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach der Meinung: das Buch.",
           "answers": [
             "Wie findest du das Buch"
           ],
-          "label": "c4q"
+          "label": "c4q",
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit Personalpronomen: Buch · gut.",
           "answers": [
             "Es ist gut"
           ],
-          "label": "c4a"
+          "label": "c4a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach der Meinung: der Tisch.",
           "answers": [
             "Wie findest du den Tisch"
           ],
-          "label": "c5q"
+          "label": "c5q",
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit Personalpronomen: Tisch · schön.",
           "answers": [
             "Er ist schön"
           ],
-          "label": "c5a"
+          "label": "c5a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach der Meinung: die Uhr.",
           "answers": [
             "Wie findest du die Uhr"
           ],
-          "label": "c6q"
+          "label": "c6q",
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit Personalpronomen: Uhr · schön.",
           "answers": [
             "Sie ist schön"
           ],
-          "label": "c6a"
+          "label": "c6a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach der Meinung: das Brötchen.",
           "answers": [
             "Wie findest du das Brötchen"
           ],
-          "label": "c7q"
+          "label": "c7q",
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit Personalpronomen: Brötchen · lecker.",
           "answers": [
             "Es ist lecker"
           ],
-          "label": "c7a"
+          "label": "c7a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach der Meinung: die Suppe.",
           "answers": [
             "Wie findest du die Suppe"
           ],
-          "label": "c8q"
+          "label": "c8q",
+          "turn": "Frage"
         },
         {
           "prompt": "Antworten Sie mit Personalpronomen: Suppe · lecker.",
           "answers": [
             "Sie ist lecker"
           ],
-          "label": "c8a"
+          "label": "c8a",
+          "turn": "Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "b · Dialog 1",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "b · Dialog 2",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "b · Dialog 3",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "b · Dialog 4",
+          "indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "title": "b · Dialog 5",
+          "indices": [
+            18,
+            19
+          ]
+        },
+        {
+          "title": "b · Dialog 6",
+          "indices": [
+            20,
+            21
+          ]
+        },
+        {
+          "title": "b · Dialog 7",
+          "indices": [
+            22,
+            23
+          ]
+        },
+        {
+          "title": "b · Dialog 8",
+          "indices": [
+            24,
+            25
+          ]
+        },
+        {
+          "title": "c · Dialog 1",
+          "indices": [
+            26,
+            27
+          ]
+        },
+        {
+          "title": "c · Dialog 2",
+          "indices": [
+            28,
+            29
+          ]
+        },
+        {
+          "title": "c · Dialog 3",
+          "indices": [
+            30,
+            31
+          ]
+        },
+        {
+          "title": "c · Dialog 4",
+          "indices": [
+            32,
+            33
+          ]
+        },
+        {
+          "title": "c · Dialog 5",
+          "indices": [
+            34,
+            35
+          ]
+        },
+        {
+          "title": "c · Dialog 6",
+          "indices": [
+            36,
+            37
+          ]
+        },
+        {
+          "title": "c · Dialog 7",
+          "indices": [
+            38,
+            39
+          ]
+        },
+        {
+          "title": "c · Dialog 8",
+          "indices": [
+            40,
+            41
+          ]
         }
       ]
     },
@@ -41092,84 +41644,140 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "War New York nicht früher deine Lieblingsstadt"
           ],
-          "label": "1q"
+          "label": "1q",
+          "turn": "Frage"
         },
         {
           "prompt": "Bestätigen Sie mit dem passenden Pronomen: New York · Lieblingsstadt.",
           "answers": [
             "Ja, das ist sie immer noch"
           ],
-          "label": "1a"
+          "label": "1a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach früher: Terminator 2 · Lieblingsfilm.",
           "answers": [
             "War Terminator 2 nicht früher dein Lieblingsfilm"
           ],
-          "label": "2q"
+          "label": "2q",
+          "turn": "Frage"
         },
         {
           "prompt": "Bestätigen Sie mit dem passenden Pronomen: Terminator 2 · Lieblingsfilm.",
           "answers": [
             "Ja, das ist er immer noch"
           ],
-          "label": "2a"
+          "label": "2a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach früher: Martin Suter · Lieblingsautor.",
           "answers": [
             "War Martin Suter nicht früher dein Lieblingsautor"
           ],
-          "label": "3q"
+          "label": "3q",
+          "turn": "Frage"
         },
         {
           "prompt": "Bestätigen Sie mit dem passenden Pronomen: Martin Suter · Lieblingsautor.",
           "answers": [
             "Ja, das ist er immer noch"
           ],
-          "label": "3a"
+          "label": "3a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach früher: Sting · Lieblingssänger.",
           "answers": [
             "War Sting nicht früher dein Lieblingssänger"
           ],
-          "label": "4q"
+          "label": "4q",
+          "turn": "Frage"
         },
         {
           "prompt": "Bestätigen Sie mit dem passenden Pronomen: Sting · Lieblingssänger.",
           "answers": [
             "Ja, das ist er immer noch"
           ],
-          "label": "4a"
+          "label": "4a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach früher: Cola · Lieblingsgetränk.",
           "answers": [
             "War Cola nicht früher dein Lieblingsgetränk"
           ],
-          "label": "5q"
+          "label": "5q",
+          "turn": "Frage"
         },
         {
           "prompt": "Bestätigen Sie mit dem passenden Pronomen: Cola · Lieblingsgetränk.",
           "answers": [
             "Ja, das ist es immer noch"
           ],
-          "label": "5a"
+          "label": "5a",
+          "turn": "Antwort"
         },
         {
           "prompt": "Fragen Sie nach früher: das Deutsche Museum · Lieblingsmuseum.",
           "answers": [
             "War das Deutsche Museum nicht früher dein Lieblingsmuseum"
           ],
-          "label": "6q"
+          "label": "6q",
+          "turn": "Frage"
         },
         {
           "prompt": "Bestätigen Sie mit dem passenden Pronomen: das Deutsche Museum · Lieblingsmuseum.",
           "answers": [
             "Ja, das ist es immer noch"
           ],
-          "label": "6a"
+          "label": "6a",
+          "turn": "Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Dialog 6",
+          "indices": [
+            10,
+            11
+          ]
         }
       ]
     },
@@ -41561,8 +42169,146 @@ window.SPEKTRUM_BANKS={
           "alternatives": [
             "Sprichst du ein wenig Spanisch?"
           ]
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Name“.",
+          "answers": [
+            "Wie heißen Sie?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie und fragen Sie zurück: „Und Sie?“ (Name).",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort und Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Herkunft“.",
+          "answers": [
+            "Woher kommen Sie?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie und fragen Sie zurück: „Und Sie?“ (Herkunft).",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort und Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Herkunft“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Wohnort“.",
+          "answers": [
+            "Wo wohnen Sie?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie und fragen Sie zurück: „Und Sie?“ (Wohnort).",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort und Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Wohnort“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Hobbys“.",
+          "answers": [
+            "Was machen Sie gern?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie und fragen Sie zurück: „Und Sie?“ (Hobbys).",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort und Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Hobbys“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Sprachen“.",
+          "answers": [
+            "Welche Sprachen sprechen Sie?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie und fragen Sie zurück: „Und Sie?“ (Sprachen).",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort und Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Sprachen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "b · Name",
+          "indices": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "b · Herkunft",
+          "indices": [
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "title": "b · Wohnort",
+          "indices": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "title": "b · Hobbys",
+          "indices": [
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "title": "b · Sprachen",
+          "indices": [
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "legacyFieldCount": 5
     },
     "k1-u8-p21-manual": {
       "fields": [
@@ -41571,7 +42317,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wohnen Sie in Helsinki"
           ],
-          "label": "1a"
+          "label": "1a",
+          "turn": "Frage"
         },
         {
           "prompt": "wir: in Oslo wohnen",
@@ -41579,14 +42326,16 @@ window.SPEKTRUM_BANKS={
             "Nein, wir wohnen in Oslo",
             "Wir wohnen in Oslo"
           ],
-          "label": "1b"
+          "label": "1b",
+          "turn": "Antwort"
         },
         {
           "prompt": "ihr: Deutsch lernen?",
           "answers": [
             "Lernt ihr Deutsch"
           ],
-          "label": "2a"
+          "label": "2a",
+          "turn": "Frage"
         },
         {
           "prompt": "wir: Russisch lernen",
@@ -41594,14 +42343,16 @@ window.SPEKTRUM_BANKS={
             "Nein, wir lernen Russisch",
             "Wir lernen Russisch"
           ],
-          "label": "2b"
+          "label": "2b",
+          "turn": "Antwort"
         },
         {
           "prompt": "Laura: gern kochen?",
           "answers": [
             "Kocht Laura gern"
           ],
-          "label": "3a"
+          "label": "3a",
+          "turn": "Frage"
         },
         {
           "prompt": "sie: lieber Sport machen",
@@ -41609,14 +42360,16 @@ window.SPEKTRUM_BANKS={
             "Nein, sie macht lieber Sport",
             "Sie macht lieber Sport"
           ],
-          "label": "3b"
+          "label": "3b",
+          "turn": "Antwort"
         },
         {
           "prompt": "Oliver: gern Fußball spielen?",
           "answers": [
             "Spielt Oliver gern Fußball"
           ],
-          "label": "4a"
+          "label": "4a",
+          "turn": "Frage"
         },
         {
           "prompt": "er: lieber schwimmen",
@@ -41624,14 +42377,16 @@ window.SPEKTRUM_BANKS={
             "Nein, er schwimmt lieber",
             "Er schwimmt lieber"
           ],
-          "label": "4b"
+          "label": "4b",
+          "turn": "Antwort"
         },
         {
           "prompt": "Kathrin: in Deutschland sein?",
           "answers": [
             "Ist Kathrin in Deutschland"
           ],
-          "label": "5a"
+          "label": "5a",
+          "turn": "Frage"
         },
         {
           "prompt": "sie: in Amerika sein",
@@ -41639,7 +42394,8 @@ window.SPEKTRUM_BANKS={
             "Nein, sie ist in Amerika",
             "Sie ist in Amerika"
           ],
-          "label": "5b"
+          "label": "5b",
+          "turn": "Antwort"
         },
         {
           "prompt": "Carlo/Carla und Norbert: aus Zürich kommen?",
@@ -41647,7 +42403,8 @@ window.SPEKTRUM_BANKS={
             "Kommen Carlo und Norbert aus Zürich",
             "Kommen Carla und Norbert aus Zürich"
           ],
-          "label": "6a"
+          "label": "6a",
+          "turn": "Frage"
         },
         {
           "prompt": "sie: aus Basel kommen",
@@ -41655,14 +42412,16 @@ window.SPEKTRUM_BANKS={
             "Nein, sie kommen aus Basel",
             "Sie kommen aus Basel"
           ],
-          "label": "6b"
+          "label": "6b",
+          "turn": "Antwort"
         },
         {
           "prompt": "Sie: Französisch sprechen?",
           "answers": [
             "Sprechen Sie Französisch"
           ],
-          "label": "7a"
+          "label": "7a",
+          "turn": "Frage"
         },
         {
           "prompt": "ich: Englisch und Deutsch sprechen",
@@ -41670,7 +42429,59 @@ window.SPEKTRUM_BANKS={
             "Nein, ich spreche Englisch und Deutsch",
             "Ich spreche Englisch und Deutsch"
           ],
-          "label": "7b"
+          "label": "7b",
+          "turn": "Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Dialog 6",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Dialog 7",
+          "indices": [
+            12,
+            13
+          ]
         }
       ]
     },
@@ -42013,168 +42824,258 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Möchtest du einen Orangensaft trinken"
           ],
-          "label": "1q"
+          "label": "1q",
+          "turn": "Frage"
         },
         {
           "prompt": "Lehnen Sie mit kein- ab: Orangensaft.",
           "answers": [
             "Nein, ich möchte keinen Orangensaft"
           ],
-          "label": "1n"
+          "label": "1n",
+          "turn": "Antwort · ablehnen"
         },
         {
           "prompt": "Was möchten Sie lieber? Antworten Sie mit „lieber“: Mineralwasser.",
           "answers": [
             "Ich trinke lieber ein Mineralwasser"
           ],
-          "label": "1p"
+          "label": "1p",
+          "turn": "Antwort · andere Wahl"
         },
         {
           "prompt": "Fragen Sie mit „möchtest du“: Cola.",
           "answers": [
             "Möchtest du eine Cola trinken"
           ],
-          "label": "2q"
+          "label": "2q",
+          "turn": "Frage"
         },
         {
           "prompt": "Lehnen Sie mit kein- ab: Cola.",
           "answers": [
             "Nein, ich möchte keine Cola"
           ],
-          "label": "2n"
+          "label": "2n",
+          "turn": "Antwort · ablehnen"
         },
         {
           "prompt": "Was möchten Sie lieber? Antworten Sie mit „lieber“: Apfelsaft.",
           "answers": [
             "Ich trinke lieber einen Apfelsaft"
           ],
-          "label": "2p"
+          "label": "2p",
+          "turn": "Antwort · andere Wahl"
         },
         {
           "prompt": "Fragen Sie mit „möchtest du“: Eistee.",
           "answers": [
             "Möchtest du einen Eistee trinken"
           ],
-          "label": "3q"
+          "label": "3q",
+          "turn": "Frage"
         },
         {
           "prompt": "Lehnen Sie mit kein- ab: Eistee.",
           "answers": [
             "Nein, ich möchte keinen Eistee"
           ],
-          "label": "3n"
+          "label": "3n",
+          "turn": "Antwort · ablehnen"
         },
         {
           "prompt": "Was möchten Sie lieber? Antworten Sie mit „lieber“: Kaffee mit Milch.",
           "answers": [
             "Ich trinke lieber einen Kaffee mit Milch"
           ],
-          "label": "3p"
+          "label": "3p",
+          "turn": "Antwort · andere Wahl"
         },
         {
           "prompt": "Fragen Sie mit „möchtest du“: Bier.",
           "answers": [
             "Möchtest du ein Bier trinken"
           ],
-          "label": "4q"
+          "label": "4q",
+          "turn": "Frage"
         },
         {
           "prompt": "Lehnen Sie mit kein- ab: Bier.",
           "answers": [
             "Nein, ich möchte kein Bier"
           ],
-          "label": "4n"
+          "label": "4n",
+          "turn": "Antwort · ablehnen"
         },
         {
           "prompt": "Was möchten Sie lieber? Antworten Sie mit „lieber“: Tee.",
           "answers": [
             "Ich trinke lieber einen Tee"
           ],
-          "label": "4p"
+          "label": "4p",
+          "turn": "Antwort · andere Wahl"
         },
         {
           "prompt": "Fragen Sie mit „möchtest du“: Currywurst.",
           "answers": [
             "Möchtest du eine Currywurst essen"
           ],
-          "label": "5q"
+          "label": "5q",
+          "turn": "Frage"
         },
         {
           "prompt": "Lehnen Sie mit kein- ab: Currywurst.",
           "answers": [
             "Nein, ich möchte keine Currywurst"
           ],
-          "label": "5n"
+          "label": "5n",
+          "turn": "Antwort · ablehnen"
         },
         {
           "prompt": "Was möchten Sie lieber? Antworten Sie mit „lieber“: Suppe.",
           "answers": [
             "Ich esse lieber eine Suppe"
           ],
-          "label": "5p"
+          "label": "5p",
+          "turn": "Antwort · andere Wahl"
         },
         {
           "prompt": "Fragen Sie mit „möchtest du“: Brötchen mit Käse.",
           "answers": [
             "Möchtest du ein Brötchen mit Käse essen"
           ],
-          "label": "6q"
+          "label": "6q",
+          "turn": "Frage"
         },
         {
           "prompt": "Lehnen Sie mit kein- ab: Brötchen mit Käse.",
           "answers": [
             "Nein, ich möchte kein Brötchen mit Käse"
           ],
-          "label": "6n"
+          "label": "6n",
+          "turn": "Antwort · ablehnen"
         },
         {
           "prompt": "Was möchten Sie lieber? Antworten Sie mit „lieber“: Apfel.",
           "answers": [
             "Ich esse lieber einen Apfel"
           ],
-          "label": "6p"
+          "label": "6p",
+          "turn": "Antwort · andere Wahl"
         },
         {
           "prompt": "Fragen Sie mit „möchtest du“: Pizza.",
           "answers": [
             "Möchtest du eine Pizza essen"
           ],
-          "label": "7q"
+          "label": "7q",
+          "turn": "Frage"
         },
         {
           "prompt": "Lehnen Sie mit kein- ab: Pizza.",
           "answers": [
             "Nein, ich möchte keine Pizza"
           ],
-          "label": "7n"
+          "label": "7n",
+          "turn": "Antwort · ablehnen"
         },
         {
           "prompt": "Was möchten Sie lieber? Antworten Sie mit „lieber“: Stück Schokoladenkuchen.",
           "answers": [
             "Ich esse lieber ein Stück Schokoladenkuchen"
           ],
-          "label": "7p"
+          "label": "7p",
+          "turn": "Antwort · andere Wahl"
         },
         {
           "prompt": "Fragen Sie mit „möchtest du“: Suppe.",
           "answers": [
             "Möchtest du eine Suppe essen"
           ],
-          "label": "8q"
+          "label": "8q",
+          "turn": "Frage"
         },
         {
           "prompt": "Lehnen Sie mit kein- ab: Suppe.",
           "answers": [
             "Nein, ich möchte keine Suppe"
           ],
-          "label": "8n"
+          "label": "8n",
+          "turn": "Antwort · ablehnen"
         },
         {
           "prompt": "Was möchten Sie lieber? Antworten Sie mit „lieber“: Schnitzel.",
           "answers": [
             "Ich esse lieber ein Schnitzel"
           ],
-          "label": "8p"
+          "label": "8p",
+          "turn": "Antwort · andere Wahl"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "a · Dialog 1",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "a · Dialog 2",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "a · Dialog 3",
+          "indices": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "title": "a · Dialog 4",
+          "indices": [
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "title": "b · Dialog 1",
+          "indices": [
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "title": "b · Dialog 2",
+          "indices": [
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "title": "b · Dialog 3",
+          "indices": [
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "title": "b · Dialog 4",
+          "indices": [
+            21,
+            22,
+            23
+          ]
         }
       ]
     },
@@ -44618,112 +45519,186 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Hast du eine Tasse?"
           ],
-          "prompt": "Fragen Sie mit haben: Tasse."
+          "prompt": "Fragen Sie mit haben: Tasse.",
+          "turn": "Frage"
         },
         {
           "label": "Dialog 1 · Antwort",
           "answers": [
             "Nein, ich habe leider keine Tasse."
           ],
-          "prompt": "Verneinen Sie mit kein-: Tasse."
+          "prompt": "Verneinen Sie mit kein-: Tasse.",
+          "turn": "Antwort"
         },
         {
           "label": "Dialog 2 · Frage",
           "answers": [
             "Hast du einen Löffel?"
           ],
-          "prompt": "Fragen Sie mit haben: Löffel."
+          "prompt": "Fragen Sie mit haben: Löffel.",
+          "turn": "Frage"
         },
         {
           "label": "Dialog 2 · Antwort",
           "answers": [
             "Nein, ich habe leider keinen Löffel."
           ],
-          "prompt": "Verneinen Sie mit kein-: Löffel."
+          "prompt": "Verneinen Sie mit kein-: Löffel.",
+          "turn": "Antwort"
         },
         {
           "label": "Dialog 3 · Frage",
           "answers": [
             "Hast du ein Messer?"
           ],
-          "prompt": "Fragen Sie mit haben: Messer."
+          "prompt": "Fragen Sie mit haben: Messer.",
+          "turn": "Frage"
         },
         {
           "label": "Dialog 3 · Antwort",
           "answers": [
             "Nein, ich habe leider kein Messer."
           ],
-          "prompt": "Verneinen Sie mit kein-: Messer."
+          "prompt": "Verneinen Sie mit kein-: Messer.",
+          "turn": "Antwort"
         },
         {
           "label": "Dialog 4 · Frage",
           "answers": [
             "Hast du einen Topf?"
           ],
-          "prompt": "Fragen Sie mit haben: Topf."
+          "prompt": "Fragen Sie mit haben: Topf.",
+          "turn": "Frage"
         },
         {
           "label": "Dialog 4 · Antwort",
           "answers": [
             "Nein, ich habe leider keinen Topf."
           ],
-          "prompt": "Verneinen Sie mit kein-: Topf."
+          "prompt": "Verneinen Sie mit kein-: Topf.",
+          "turn": "Antwort"
         },
         {
           "label": "Dialog 5 · Frage",
           "answers": [
             "Hast du ein Glas?"
           ],
-          "prompt": "Fragen Sie mit haben: Glas."
+          "prompt": "Fragen Sie mit haben: Glas.",
+          "turn": "Frage"
         },
         {
           "label": "Dialog 5 · Antwort",
           "answers": [
             "Nein, ich habe leider kein Glas."
           ],
-          "prompt": "Verneinen Sie mit kein-: Glas."
+          "prompt": "Verneinen Sie mit kein-: Glas.",
+          "turn": "Antwort"
         },
         {
           "label": "Dialog 6 · Frage",
           "answers": [
             "Hast du eine Pfanne?"
           ],
-          "prompt": "Fragen Sie mit haben: Pfanne."
+          "prompt": "Fragen Sie mit haben: Pfanne.",
+          "turn": "Frage"
         },
         {
           "label": "Dialog 6 · Antwort",
           "answers": [
             "Nein, ich habe leider keine Pfanne."
           ],
-          "prompt": "Verneinen Sie mit kein-: Pfanne."
+          "prompt": "Verneinen Sie mit kein-: Pfanne.",
+          "turn": "Antwort"
         },
         {
           "label": "Dialog 7 · Frage",
           "answers": [
             "Hast du eine Gabel?"
           ],
-          "prompt": "Fragen Sie mit haben: Gabel."
+          "prompt": "Fragen Sie mit haben: Gabel.",
+          "turn": "Frage"
         },
         {
           "label": "Dialog 7 · Antwort",
           "answers": [
             "Nein, ich habe leider keine Gabel."
           ],
-          "prompt": "Verneinen Sie mit kein-: Gabel."
+          "prompt": "Verneinen Sie mit kein-: Gabel.",
+          "turn": "Antwort"
         },
         {
           "label": "Dialog 8 · Frage",
           "answers": [
             "Hast du ein Brötchen?"
           ],
-          "prompt": "Fragen Sie mit haben: Brötchen."
+          "prompt": "Fragen Sie mit haben: Brötchen.",
+          "turn": "Frage"
         },
         {
           "label": "Dialog 8 · Antwort",
           "answers": [
             "Nein, ich habe leider kein Brötchen."
           ],
-          "prompt": "Verneinen Sie mit kein-: Brötchen."
+          "prompt": "Verneinen Sie mit kein-: Brötchen.",
+          "turn": "Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Dialog 6",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Dialog 7",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Dialog 8",
+          "indices": [
+            14,
+            15
+          ]
         }
       ]
     },
@@ -46778,7 +47753,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Ist das Ihr Boot?"
           ],
-          "prompt": "Fragen Sie nach dem Besitzer: Sie · Boot."
+          "prompt": "Fragen Sie nach dem Besitzer: Sie · Boot.",
+          "turn": "B · Frage"
         },
         {
           "label": "Dialog 1 · Antwort",
@@ -46786,28 +47762,32 @@ window.SPEKTRUM_BANKS={
             "Ja, das ist mein Boot.",
             "Ja, das ist unser Boot."
           ],
-          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Boot · ja."
+          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Boot · ja.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Dialog 2 · Frage",
           "answers": [
             "Ist das euer Motorrad?"
           ],
-          "prompt": "Fragen Sie nach dem Besitzer: ihr · Motorrad."
+          "prompt": "Fragen Sie nach dem Besitzer: ihr · Motorrad.",
+          "turn": "A · Frage"
         },
         {
           "label": "Dialog 2 · Antwort",
           "answers": [
             "Ja, das ist unser Motorrad."
           ],
-          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Motorrad · ja."
+          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Motorrad · ja.",
+          "turn": "B · Antwort"
         },
         {
           "label": "Dialog 3 · Frage",
           "answers": [
             "Ist das Ihr Taxi?"
           ],
-          "prompt": "Fragen Sie nach dem Besitzer: Sie · Taxi."
+          "prompt": "Fragen Sie nach dem Besitzer: Sie · Taxi.",
+          "turn": "B · Frage"
         },
         {
           "label": "Dialog 3 · Antwort",
@@ -46815,35 +47795,77 @@ window.SPEKTRUM_BANKS={
             "Ja, das ist mein Taxi.",
             "Ja, das ist unser Taxi."
           ],
-          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Taxi · ja."
+          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Taxi · ja.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Dialog 4 · Frage",
           "answers": [
             "Ist das euer Auto?"
           ],
-          "prompt": "Fragen Sie nach dem Besitzer: ihr · Auto."
+          "prompt": "Fragen Sie nach dem Besitzer: ihr · Auto.",
+          "turn": "A · Frage"
         },
         {
           "label": "Dialog 4 · Antwort",
           "answers": [
             "Ja, das ist unser Auto."
           ],
-          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Auto · ja."
+          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Auto · ja.",
+          "turn": "B · Antwort"
         },
         {
           "label": "Dialog 5 · Frage",
           "answers": [
             "Ist das dein Fahrrad?"
           ],
-          "prompt": "Fragen Sie nach dem Besitzer: du · Fahrrad."
+          "prompt": "Fragen Sie nach dem Besitzer: du · Fahrrad.",
+          "turn": "B · Frage"
         },
         {
           "label": "Dialog 5 · Antwort",
           "answers": [
             "Ja, das ist mein Fahrrad."
           ],
-          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Fahrrad · ja."
+          "prompt": "Wem gehört es? Antworten Sie mit Possessivartikel: Fahrrad · ja.",
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
         }
       ]
     },
@@ -48502,8 +49524,132 @@ window.SPEKTRUM_BANKS={
           "alternatives": [
             "Jetzt habe ich mehr Geld für meine Schuhe."
           ]
+        },
+        {
+          "prompt": "Sagen Sie, welches Kleidungsstück Sie suchen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Kundin/Kunde"
+        },
+        {
+          "prompt": "Fragen Sie nach der Größe.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Verkauf"
+        },
+        {
+          "prompt": "Nennen Sie Ihre Größe.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Kundin/Kunde"
+        },
+        {
+          "prompt": "Fragen Sie nach der gewünschten Farbe.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Verkauf"
+        },
+        {
+          "prompt": "Nennen Sie die gewünschte Farbe.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Kundin/Kunde"
+        },
+        {
+          "prompt": "Bieten Sie ein passendes Kleidungsstück an.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Verkauf"
+        },
+        {
+          "prompt": "Fragen Sie, ob Sie das Kleidungsstück anprobieren können.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Kundin/Kunde"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Verkauf"
+        },
+        {
+          "prompt": "Sagen Sie, wie es passt. Bitten Sie um eine andere Größe.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Kundin/Kunde"
+        },
+        {
+          "prompt": "Bieten Sie eine Nummer größer oder kleiner an.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Verkauf"
+        },
+        {
+          "prompt": "Fragen Sie nach dem Preis.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Kundin/Kunde"
+        },
+        {
+          "prompt": "Nennen Sie den Preis.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Verkauf"
+        },
+        {
+          "prompt": "Entscheiden Sie, ob Sie das Kleidungsstück kaufen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Kaufentscheidung"
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "Gespräch · Kleidungsstück",
+          "indices": [
+            13,
+            14
+          ]
+        },
+        {
+          "title": "Gespräch · Größe",
+          "indices": [
+            15,
+            16
+          ]
+        },
+        {
+          "title": "Gespräch · Farbe",
+          "indices": [
+            17,
+            18
+          ]
+        },
+        {
+          "title": "Gespräch · anprobieren",
+          "indices": [
+            19,
+            20
+          ]
+        },
+        {
+          "title": "Gespräch · andere Größe",
+          "indices": [
+            21,
+            22
+          ]
+        },
+        {
+          "title": "Gespräch · Preis und Kauf",
+          "indices": [
+            23,
+            24,
+            25
+          ]
+        }
+      ],
+      "legacyFieldCount": 13
     },
     "k8-a13-p161-439": {
       "fields": [
@@ -48923,7 +50069,128 @@ window.SPEKTRUM_BANKS={
           "alternatives": [
             "Nur 15 Prozent haben Produkte aus diesem Bereich im Netz gekauft."
           ]
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was kaufst du in einem Geschäft?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was bestellst du online?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was kaufst du in einem Geschäft?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was bestellst du online?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was kaufst du in einem Geschäft?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was bestellst du online?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was kaufst du in einem Geschäft?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was bestellst du online?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
         }
+      ],
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "title": "Interview · Person 4",
+          "indices": [
+            26,
+            27,
+            28
+          ]
+        }
+      ],
+      "legacyFieldCount": 17,
+      "displayFirst": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
       ]
     },
     "k8-u5-p167-manual": {
@@ -52749,7 +54016,31 @@ window.SPEKTRUM_BANKS={
             "Am 14. November zwischen 9.00 und 12.00 Uhr"
           ],
           "prompt": "Wann haben Sie Zeit? (14.11., 9.00–12.00 Uhr)"
+        },
+        {
+          "prompt": "Welcher Tag ist heute?",
+          "answers": [],
+          "selfReview": true,
+          "label": "a · heute"
+        },
+        {
+          "prompt": "Welcher Tag ist morgen?",
+          "answers": [],
+          "selfReview": true,
+          "label": "a · morgen"
+        },
+        {
+          "prompt": "Welcher Tag war gestern?",
+          "answers": [],
+          "selfReview": true,
+          "label": "a · gestern"
         }
+      ],
+      "legacyFieldCount": 7,
+      "displayFirst": [
+        7,
+        8,
+        9
       ]
     },
     "k9-a14-p182-58": {
@@ -52787,60 +54078,189 @@ window.SPEKTRUM_BANKS={
         {
           "label": "1",
           "answers": [
-            "Hast du die Dokumente schon ausgedruckt? Nein, ich drucke die Dokumente morgen aus"
+            "Hast du die Dokumente schon ausgedruckt?"
           ],
-          "prompt": "Formulieren Sie die Frage im Perfekt: die Dokumente · schon · ausdrucken"
+          "prompt": "Formulieren Sie die Frage im Perfekt: die Dokumente · schon · ausdrucken",
+          "turn": "A · Frage"
         },
         {
           "label": "2",
           "answers": [
-            "Hast du die E-Mail schon beantwortet? Nein, ich beantworte die E-Mail am Donnerstag"
+            "Hast du die E-Mail schon beantwortet?"
           ],
-          "prompt": "Formulieren Sie die Frage im Perfekt: die E-Mail · schon · beantworten"
+          "prompt": "Formulieren Sie die Frage im Perfekt: die E-Mail · schon · beantworten",
+          "turn": "A · Frage"
         },
         {
           "label": "3",
           "answers": [
-            "Hast du das Telefongespräch mit der Kundin schon geführt? Nein, das Telefongespräch mit der Kundin führe ich morgen"
+            "Hast du das Telefongespräch mit der Kundin schon geführt?"
           ],
-          "prompt": "Formulieren Sie die Frage im Perfekt: das Telefongespräch mit der Kundin · schon · führen"
+          "prompt": "Formulieren Sie die Frage im Perfekt: das Telefongespräch mit der Kundin · schon · führen",
+          "turn": "A · Frage"
         },
         {
           "label": "4",
           "answers": [
-            "Hast du mit Frau Krüger einen Termin schon vereinbart? Nein, ich vereinbare den Termin mit Frau Krüger nach der Besprechung"
+            "Hast du mit Frau Krüger einen Termin schon vereinbart?",
+            "Hast du den Termin mit Frau Krüger schon vereinbart?",
+            "Hast du schon den Termin mit Frau Krüger vereinbart?"
           ],
-          "prompt": "Formulieren Sie die Frage im Perfekt: den Termin mit Frau Krüger · schon · vereinbaren"
+          "prompt": "Formulieren Sie die Frage im Perfekt: den Termin mit Frau Krüger · schon · vereinbaren",
+          "turn": "A · Frage"
         },
         {
           "label": "5",
           "answers": [
-            "Hast du schon mit den Mitarbeitern gesprochen? Nein, ich spreche mit den Mitarbeitern erst um 15.00 Uhr"
+            "Hast du schon mit den Mitarbeitern gesprochen?"
           ],
-          "prompt": "Formulieren Sie die Frage im Perfekt: mit den Mitarbeitern · schon · sprechen"
+          "prompt": "Formulieren Sie die Frage im Perfekt: mit den Mitarbeitern · schon · sprechen",
+          "turn": "A · Frage"
         },
         {
           "label": "6",
           "answers": [
-            "Hast du die Technik im Besprechungsraum schon kontrolliert? Nein, ich kontrolliere die Technik im Besprechungsraum morgen"
+            "Hast du die Technik im Besprechungsraum schon kontrolliert?"
           ],
-          "prompt": "Formulieren Sie die Frage im Perfekt: die Technik im Besprechungsraum · schon · kontrollieren"
+          "prompt": "Formulieren Sie die Frage im Perfekt: die Technik im Besprechungsraum · schon · kontrollieren",
+          "turn": "A · Frage"
         },
         {
           "label": "7",
           "answers": [
-            "Hast du die Gäste schon abgeholt? Nein, ich hole die Gäste erst um 17.00 Uhr ab"
+            "Hast du die Gäste schon abgeholt?"
           ],
-          "prompt": "Formulieren Sie die Frage im Perfekt: die Gäste · schon · abholen"
+          "prompt": "Formulieren Sie die Frage im Perfekt: die Gäste · schon · abholen",
+          "turn": "A · Frage"
         },
         {
           "label": "8",
           "answers": [
-            "Hast du das Protokoll schon geschrieben? Nein, ich schreibe das Protokoll morgen"
+            "Hast du das Protokoll schon geschrieben?"
           ],
-          "prompt": "Formulieren Sie die Frage im Perfekt: das Protokoll · schon · schreiben"
+          "prompt": "Formulieren Sie die Frage im Perfekt: das Protokoll · schon · schreiben",
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Verneinen Sie und antworten Sie im Präsens: morgen.",
+          "answers": [
+            "Nein, ich drucke die Dokumente morgen aus."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Verneinen Sie und antworten Sie im Präsens: am Donnerstag.",
+          "answers": [
+            "Nein, ich beantworte die E-Mail am Donnerstag."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Verneinen Sie und antworten Sie im Präsens: morgen.",
+          "answers": [
+            "Nein, das Telefongespräch mit der Kundin führe ich morgen.",
+            "Nein, ich führe das Telefongespräch mit der Kundin morgen."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Verneinen Sie und antworten Sie im Präsens: nach der Besprechung.",
+          "answers": [
+            "Nein, ich vereinbare den Termin mit Frau Krüger nach der Besprechung."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Verneinen Sie und antworten Sie im Präsens: erst um 15 Uhr.",
+          "answers": [
+            "Nein, ich spreche mit den Mitarbeitern erst um 15.00 Uhr.",
+            "Nein, ich spreche erst um 15 Uhr mit den Mitarbeitern."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Verneinen Sie und antworten Sie im Präsens: morgen.",
+          "answers": [
+            "Nein, ich kontrolliere die Technik im Besprechungsraum morgen."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Verneinen Sie und antworten Sie im Präsens: erst um 17 Uhr.",
+          "answers": [
+            "Nein, ich hole die Gäste erst um 17.00 Uhr ab.",
+            "Nein, ich hole die Gäste erst um 17 Uhr ab."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Verneinen Sie und antworten Sie im Präsens: morgen.",
+          "answers": [
+            "Nein, ich schreibe das Protokoll morgen."
+          ],
+          "turn": "B · Antwort"
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            8
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            1,
+            9
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            2,
+            10
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            3,
+            11
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            4,
+            12
+          ]
+        },
+        {
+          "title": "Dialog 6",
+          "indices": [
+            5,
+            13
+          ]
+        },
+        {
+          "title": "Dialog 7",
+          "indices": [
+            6,
+            14
+          ]
+        },
+        {
+          "title": "Dialog 8",
+          "indices": [
+            7,
+            15
+          ]
+        }
+      ],
+      "legacyCombined": 8,
+      "legacyFieldCount": 8
     },
     "k9-u4-p186-246": {
       "fields": [
@@ -57928,7 +59348,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wann gehst du ins Museum?"
           ],
-          "prompt": "Stellen Sie eine Wann-Frage: ins Museum gehen."
+          "prompt": "Stellen Sie eine Wann-Frage: ins Museum gehen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Aufgabe 1 · Antwort",
@@ -57939,14 +59360,16 @@ window.SPEKTRUM_BANKS={
           "prompt": "Antworten Sie mit der Uhrzeit: Museum · 11.30 Uhr.",
           "alternatives": [
             "Um 11.30 Uhr gehe ich ins Museum."
-          ]
+          ],
+          "turn": "A · Antwort"
         },
         {
           "label": "Aufgabe 2 · Frage",
           "answers": [
             "Wann trinkst du Kaffee?"
           ],
-          "prompt": "Stellen Sie eine Wann-Frage: Kaffee trinken."
+          "prompt": "Stellen Sie eine Wann-Frage: Kaffee trinken.",
+          "turn": "A · Frage"
         },
         {
           "label": "Aufgabe 2 · Antwort",
@@ -57957,14 +59380,16 @@ window.SPEKTRUM_BANKS={
           "prompt": "Antworten Sie mit der Uhrzeit: Kaffee · 14.15 Uhr.",
           "alternatives": [
             "Um 14.15 Uhr trinke ich Kaffee."
-          ]
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "Aufgabe 3 · Frage",
           "answers": [
             "Wann beginnt der Unterricht?"
           ],
-          "prompt": "Stellen Sie eine Wann-Frage: der Unterricht · beginnen."
+          "prompt": "Stellen Sie eine Wann-Frage: der Unterricht · beginnen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Aufgabe 3 · Antwort",
@@ -57976,14 +59401,16 @@ window.SPEKTRUM_BANKS={
           "alternatives": [
             "Um 17.00 Uhr beginnt der Unterricht.",
             "Um 17 Uhr beginnt der Unterricht."
-          ]
+          ],
+          "turn": "A · Antwort"
         },
         {
           "label": "Aufgabe 4 · Frage",
           "answers": [
             "Wann ist die Pause?"
           ],
-          "prompt": "Stellen Sie eine Wann-Frage: die Pause · sein."
+          "prompt": "Stellen Sie eine Wann-Frage: die Pause · sein.",
+          "turn": "A · Frage"
         },
         {
           "label": "Aufgabe 4 · Antwort",
@@ -57994,14 +59421,16 @@ window.SPEKTRUM_BANKS={
           "prompt": "Antworten Sie mit der Uhrzeit: Pause · 18.30 Uhr.",
           "alternatives": [
             "Um 18.30 Uhr ist die Pause."
-          ]
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "Aufgabe 5 · Frage",
           "answers": [
             "Wann spielst du Fußball?"
           ],
-          "prompt": "Stellen Sie eine Wann-Frage: Fußball spielen."
+          "prompt": "Stellen Sie eine Wann-Frage: Fußball spielen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Aufgabe 5 · Antwort",
@@ -58013,6 +59442,44 @@ window.SPEKTRUM_BANKS={
           "alternatives": [
             "Um 20.00 Uhr spiele ich Fußball.",
             "Um 20 Uhr spiele ich Fußball."
+          ],
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            8,
+            9
           ]
         }
       ]
@@ -58108,7 +59575,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wie lange dauert die Pause?"
           ],
-          "prompt": "Fragen Sie nach der Zeit: Dauer der Pause."
+          "prompt": "Fragen Sie nach der Zeit: Dauer der Pause.",
+          "turn": "B · Frage"
         },
         {
           "label": "c · 1 · Antwort",
@@ -58117,14 +59585,16 @@ window.SPEKTRUM_BANKS={
             "eine Stunde",
             "1 Stunde"
           ],
-          "prompt": "Antworten Sie mit der Zeitangabe: Pause · eine Stunde."
+          "prompt": "Antworten Sie mit der Zeitangabe: Pause · eine Stunde.",
+          "turn": "A · Antwort"
         },
         {
           "label": "c · 2 · Frage",
           "answers": [
             "Wie lange dauert die Besprechung?"
           ],
-          "prompt": "Fragen Sie nach der Zeit: Dauer der Besprechung."
+          "prompt": "Fragen Sie nach der Zeit: Dauer der Besprechung.",
+          "turn": "A · Frage"
         },
         {
           "label": "c · 2 · Antwort",
@@ -58133,14 +59603,16 @@ window.SPEKTRUM_BANKS={
             "drei Stunden",
             "3 Stunden"
           ],
-          "prompt": "Antworten Sie mit der Zeitangabe: Besprechung · drei Stunden."
+          "prompt": "Antworten Sie mit der Zeitangabe: Besprechung · drei Stunden.",
+          "turn": "B · Antwort"
         },
         {
           "label": "c · 3 · Frage",
           "answers": [
             "Wie lange lernst du heute für die Prüfung?"
           ],
-          "prompt": "Fragen Sie nach der Zeit: Lernen für die Prüfung."
+          "prompt": "Fragen Sie nach der Zeit: Lernen für die Prüfung.",
+          "turn": "B · Frage"
         },
         {
           "label": "c · 3 · Antwort",
@@ -58152,14 +59624,16 @@ window.SPEKTRUM_BANKS={
           "prompt": "Antworten Sie mit der Zeitangabe: für die Prüfung lernen · vier Stunden.",
           "alternatives": [
             "Heute lerne ich vier Stunden."
-          ]
+          ],
+          "turn": "A · Antwort"
         },
         {
           "label": "c · 4 · Frage",
           "answers": [
             "Wie lange fährt Frau Müller nach Hause?"
           ],
-          "prompt": "Fragen Sie nach der Zeit: Frau Müllers Heimfahrt."
+          "prompt": "Fragen Sie nach der Zeit: Frau Müllers Heimfahrt.",
+          "turn": "A · Frage"
         },
         {
           "label": "c · 4 · Antwort",
@@ -58167,14 +59641,16 @@ window.SPEKTRUM_BANKS={
             "Frau Müller fährt 15 Minuten.",
             "15 Minuten"
           ],
-          "prompt": "Antworten Sie mit der Zeitangabe: nach Hause fahren · 15 Minuten."
+          "prompt": "Antworten Sie mit der Zeitangabe: nach Hause fahren · 15 Minuten.",
+          "turn": "B · Antwort"
         },
         {
           "label": "c · 5 · Frage",
           "answers": [
             "Bis wann geht deine Präsentation?"
           ],
-          "prompt": "Fragen Sie nach der Zeit: Ende deiner Präsentation."
+          "prompt": "Fragen Sie nach der Zeit: Ende deiner Präsentation.",
+          "turn": "B · Frage"
         },
         {
           "label": "c · 5 · Antwort",
@@ -58184,7 +59660,45 @@ window.SPEKTRUM_BANKS={
             "15.50 Uhr"
           ],
           "prompt": "Antworten Sie mit der Zeitangabe: Präsentation · bis 15.50 Uhr.",
-          "answerFormat": "time"
+          "answerFormat": "time",
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "c · Dialog 1",
+          "indices": [
+            7,
+            8
+          ]
+        },
+        {
+          "title": "c · Dialog 2",
+          "indices": [
+            9,
+            10
+          ]
+        },
+        {
+          "title": "c · Dialog 3",
+          "indices": [
+            11,
+            12
+          ]
+        },
+        {
+          "title": "c · Dialog 4",
+          "indices": [
+            13,
+            14
+          ]
+        },
+        {
+          "title": "c · Dialog 5",
+          "indices": [
+            15,
+            16
+          ]
         }
       ]
     },
@@ -58340,14 +59854,16 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wann frühstückst du?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wann · frühstücken."
+          "prompt": "Formulieren Sie die Interviewfrage: wann · frühstücken.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Frage 2",
           "answers": [
             "Wie lange hörst du morgens Radio?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wie lange · morgens Radio hören."
+          "prompt": "Formulieren Sie die Interviewfrage: wie lange · morgens Radio hören.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Frage 3",
@@ -58355,7 +59871,8 @@ window.SPEKTRUM_BANKS={
             "Wann fährst du ins Büro?",
             "Wann fährst du zur Universität?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wann · ins Büro / zur Universität fahren."
+          "prompt": "Formulieren Sie die Interviewfrage: wann · ins Büro / zur Universität fahren.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Frage 4",
@@ -58363,44 +59880,230 @@ window.SPEKTRUM_BANKS={
             "Wann fängt die Arbeit an?",
             "Wann fängt der Unterricht an?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wann · die Arbeit / der Unterricht anfangen."
+          "prompt": "Formulieren Sie die Interviewfrage: wann · die Arbeit / der Unterricht anfangen.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Frage 5",
           "answers": [
             "Wie lange machst du Mittagspause?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wie lange · Mittagspause machen."
+          "prompt": "Formulieren Sie die Interviewfrage: wie lange · Mittagspause machen.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Frage 6",
           "answers": [
             "Wann kaufst du ein?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wann · einkaufen."
+          "prompt": "Formulieren Sie die Interviewfrage: wann · einkaufen.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Frage 7",
           "answers": [
             "Wie lange siehst du fern?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wie lange · fernsehen."
+          "prompt": "Formulieren Sie die Interviewfrage: wie lange · fernsehen.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Frage 8",
           "answers": [
             "Wie lange treibst du Sport?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wie lange · Sport treiben."
+          "prompt": "Formulieren Sie die Interviewfrage: wie lange · Sport treiben.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Frage 9",
           "answers": [
             "Wann gehst du abends ins Bett?"
           ],
-          "prompt": "Formulieren Sie die Interviewfrage: wann · abends ins Bett gehen."
+          "prompt": "Formulieren Sie die Interviewfrage: wann · abends ins Bett gehen.",
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: frühstücken.",
+          "answers": [
+            "Ich frühstücke um acht Uhr."
+          ],
+          "timeFrames": [
+            "Ich frühstücke ZEIT"
+          ],
+          "timeKind": "clock",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Dauer: morgens Radio hören.",
+          "answers": [
+            "Ich höre morgens eine halbe Stunde Radio."
+          ],
+          "timeFrames": [
+            "Ich höre morgens ZEIT Radio",
+            "Ich höre ZEIT Radio"
+          ],
+          "timeKind": "duration",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: ins Büro / zur Universität fahren.",
+          "answers": [
+            "Ich fahre um acht Uhr ins Büro."
+          ],
+          "timeFrames": [
+            "Ich fahre ZEIT ins Büro",
+            "Ich fahre ZEIT zur Universität",
+            "Ich fahre ZEIT zur Uni"
+          ],
+          "timeKind": "clock",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: Arbeitsbeginn / Unterrichtsbeginn.",
+          "answers": [
+            "Meine Arbeit fängt um acht Uhr an."
+          ],
+          "timeFrames": [
+            "Meine Arbeit fängt ZEIT an",
+            "Die Arbeit fängt ZEIT an",
+            "Der Unterricht fängt ZEIT an",
+            "Mein Unterricht fängt ZEIT an"
+          ],
+          "timeKind": "clock",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Dauer: Mittagspause machen.",
+          "answers": [
+            "Ich mache eine halbe Stunde Mittagspause."
+          ],
+          "timeFrames": [
+            "Ich mache ZEIT Mittagspause",
+            "Meine Mittagspause dauert ZEIT"
+          ],
+          "timeKind": "duration",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: einkaufen.",
+          "answers": [
+            "Ich kaufe um acht Uhr ein."
+          ],
+          "timeFrames": [
+            "Ich kaufe ZEIT ein"
+          ],
+          "timeKind": "clock",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Dauer: fernsehen.",
+          "answers": [
+            "Ich sehe eine halbe Stunde fern."
+          ],
+          "timeFrames": [
+            "Ich sehe ZEIT fern"
+          ],
+          "timeKind": "duration",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Dauer: Sport treiben.",
+          "answers": [
+            "Ich treibe eine halbe Stunde Sport."
+          ],
+          "timeFrames": [
+            "Ich treibe ZEIT Sport"
+          ],
+          "timeKind": "duration",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: abends ins Bett gehen.",
+          "answers": [
+            "Ich gehe um acht Uhr ins Bett."
+          ],
+          "timeFrames": [
+            "Ich gehe ZEIT ins Bett",
+            "Ich gehe abends ZEIT ins Bett"
+          ],
+          "timeKind": "clock",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Berichten Sie über den Tagesablauf Ihrer Partnerin oder Ihres Partners.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "b · Bericht",
+          "multiline": true
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "Interview 1 · frühstücken",
+          "indices": [
+            0,
+            9
+          ]
+        },
+        {
+          "title": "Interview 2 · morgens Radio hören",
+          "indices": [
+            1,
+            10
+          ]
+        },
+        {
+          "title": "Interview 3 · ins Büro / zur Universität fahren",
+          "indices": [
+            2,
+            11
+          ]
+        },
+        {
+          "title": "Interview 4 · Arbeitsbeginn / Unterrichtsbeginn",
+          "indices": [
+            3,
+            12
+          ]
+        },
+        {
+          "title": "Interview 5 · Mittagspause machen",
+          "indices": [
+            4,
+            13
+          ]
+        },
+        {
+          "title": "Interview 6 · einkaufen",
+          "indices": [
+            5,
+            14
+          ]
+        },
+        {
+          "title": "Interview 7 · fernsehen",
+          "indices": [
+            6,
+            15
+          ]
+        },
+        {
+          "title": "Interview 8 · Sport treiben",
+          "indices": [
+            7,
+            16
+          ]
+        },
+        {
+          "title": "Interview 9 · abends ins Bett gehen",
+          "indices": [
+            8,
+            17
+          ]
+        }
+      ],
+      "legacyFieldCount": 9
     },
     "k4-a24-p84-326": {
       "fields": [
@@ -59129,140 +60832,232 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Trinkst du gern Orangensaft?"
           ],
-          "prompt": "Fragen Sie mit du: gern Orangensaft trinken."
+          "prompt": "Fragen Sie mit du: gern Orangensaft trinken.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · du 1 · Antwort",
           "answers": [
             "Ja, ich trinke gern Orangensaft."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Orangensaft trinken."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Orangensaft trinken.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · du 2 · Frage",
           "answers": [
             "Trinkst du gern Milch?"
           ],
-          "prompt": "Fragen Sie mit du: gern Milch trinken."
+          "prompt": "Fragen Sie mit du: gern Milch trinken.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · du 2 · Antwort",
           "answers": [
             "Ja, ich trinke gern Milch."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Milch trinken."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Milch trinken.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · du 3 · Frage",
           "answers": [
             "Isst du gern Obst?"
           ],
-          "prompt": "Fragen Sie mit du: gern Obst essen."
+          "prompt": "Fragen Sie mit du: gern Obst essen.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · du 3 · Antwort",
           "answers": [
             "Ja, ich esse gern Obst."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Obst essen."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Obst essen.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · du 4 · Frage",
           "answers": [
             "Magst du Schokolade?"
           ],
-          "prompt": "Fragen Sie mit du: Schokolade mögen."
+          "prompt": "Fragen Sie mit du: Schokolade mögen.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · du 4 · Antwort",
           "answers": [
             "Ja, ich mag Schokolade."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: Schokolade mögen."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: Schokolade mögen.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · du 5 · Frage",
           "answers": [
             "Isst du viel Fleisch?"
           ],
-          "prompt": "Fragen Sie mit du: viel Fleisch essen."
+          "prompt": "Fragen Sie mit du: viel Fleisch essen.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · du 5 · Antwort",
           "answers": [
             "Ja, ich esse viel Fleisch."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: viel Fleisch essen."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: viel Fleisch essen.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · du 6 · Frage",
           "answers": [
             "Isst du gern Kuchen?"
           ],
-          "prompt": "Fragen Sie mit du: gern Kuchen essen."
+          "prompt": "Fragen Sie mit du: gern Kuchen essen.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · du 6 · Antwort",
           "answers": [
             "Ja, ich esse gern Kuchen."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Kuchen essen."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Kuchen essen.",
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Sie 1 · Frage",
           "answers": [
             "Mögen Sie Joghurt?"
           ],
-          "prompt": "Fragen Sie mit Sie: Joghurt mögen."
+          "prompt": "Fragen Sie mit Sie: Joghurt mögen.",
+          "turn": "A · Frage"
         },
         {
           "label": "b · Sie 1 · Antwort",
           "answers": [
             "Ja, ich mag Joghurt."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: Joghurt mögen."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: Joghurt mögen.",
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Sie 2 · Frage",
           "answers": [
             "Trinken Sie gern Tee?"
           ],
-          "prompt": "Fragen Sie mit Sie: gern Tee trinken."
+          "prompt": "Fragen Sie mit Sie: gern Tee trinken.",
+          "turn": "B · Frage"
         },
         {
           "label": "b · Sie 2 · Antwort",
           "answers": [
             "Ja, ich trinke gern Tee."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Tee trinken."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Tee trinken.",
+          "turn": "A · Antwort"
         },
         {
           "label": "b · Sie 3 · Frage",
           "answers": [
             "Mögen Sie Salat?"
           ],
-          "prompt": "Fragen Sie mit Sie: Salat mögen."
+          "prompt": "Fragen Sie mit Sie: Salat mögen.",
+          "turn": "A · Frage"
         },
         {
           "label": "b · Sie 3 · Antwort",
           "answers": [
             "Ja, ich mag Salat."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: Salat mögen."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: Salat mögen.",
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Sie 4 · Frage",
           "answers": [
             "Essen Sie gern Nudeln?"
           ],
-          "prompt": "Fragen Sie mit Sie: gern Nudeln essen."
+          "prompt": "Fragen Sie mit Sie: gern Nudeln essen.",
+          "turn": "B · Frage"
         },
         {
           "label": "b · Sie 4 · Antwort",
           "answers": [
             "Ja, ich esse gern Nudeln."
           ],
-          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Nudeln essen."
+          "prompt": "Antworten Sie mit Ja in der Ich-Form: gern Nudeln essen.",
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "a · Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "a · Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "a · Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "a · Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "a · Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "a · Dialog 6",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "b · Dialog 1",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "b · Dialog 2",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "b · Dialog 3",
+          "indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "title": "b · Dialog 4",
+          "indices": [
+            18,
+            19
+          ]
         }
       ]
     },
@@ -59273,7 +61068,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wie schmeckt dein Kaffee?"
           ],
-          "prompt": "Fragen Sie nach dem Geschmack: dein Kaffee."
+          "prompt": "Fragen Sie nach dem Geschmack: dein Kaffee.",
+          "turn": "A · Frage"
         },
         {
           "label": "Aufgabe 1 · Antwort",
@@ -59282,28 +61078,32 @@ window.SPEKTRUM_BANKS={
             "Er schmeckt nicht. Er ist kalt.",
             "Er ist kalt."
           ],
-          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Kaffee · kalt."
+          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Kaffee · kalt.",
+          "turn": "B · Antwort"
         },
         {
           "label": "Aufgabe 2 · Frage",
           "answers": [
             "Wie schmecken die Nudeln?"
           ],
-          "prompt": "Fragen Sie nach dem Geschmack: die Nudeln."
+          "prompt": "Fragen Sie nach dem Geschmack: die Nudeln.",
+          "turn": "B · Frage"
         },
         {
           "label": "Aufgabe 2 · Antwort",
           "answers": [
             "Sie schmecken sehr gut."
           ],
-          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Nudeln · sehr gut."
+          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Nudeln · sehr gut.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Aufgabe 3 · Frage",
           "answers": [
             "Wie schmeckt der Schokoladenkuchen?"
           ],
-          "prompt": "Fragen Sie nach dem Geschmack: der Schokoladenkuchen."
+          "prompt": "Fragen Sie nach dem Geschmack: der Schokoladenkuchen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Aufgabe 3 · Antwort",
@@ -59312,14 +61112,16 @@ window.SPEKTRUM_BANKS={
             "Er schmeckt nicht. Er ist zu süß.",
             "Er ist zu süß."
           ],
-          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Schokoladenkuchen · zu süß."
+          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Schokoladenkuchen · zu süß.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Aufgabe 4 · Frage",
           "answers": [
             "Wie schmeckt der Obstsalat?"
           ],
-          "prompt": "Fragen Sie nach dem Geschmack: der Obstsalat."
+          "prompt": "Fragen Sie nach dem Geschmack: der Obstsalat.",
+          "turn": "A · Frage"
         },
         {
           "label": "Aufgabe 4 · Antwort",
@@ -59328,14 +61130,16 @@ window.SPEKTRUM_BANKS={
             "Er schmeckt nicht. Er ist zu sauer.",
             "Er ist zu sauer."
           ],
-          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Obstsalat · zu sauer."
+          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Obstsalat · zu sauer.",
+          "turn": "B · Antwort"
         },
         {
           "label": "Aufgabe 5 · Frage",
           "answers": [
             "Wie schmeckt die Currywurst?"
           ],
-          "prompt": "Fragen Sie nach dem Geschmack: die Currywurst."
+          "prompt": "Fragen Sie nach dem Geschmack: die Currywurst.",
+          "turn": "B · Frage"
         },
         {
           "label": "Aufgabe 5 · Antwort",
@@ -59344,35 +61148,91 @@ window.SPEKTRUM_BANKS={
             "Sie schmeckt nicht. Sie ist zu scharf.",
             "Sie ist zu scharf."
           ],
-          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Currywurst · zu scharf."
+          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Currywurst · zu scharf.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Aufgabe 6 · Frage",
           "answers": [
             "Wie schmeckt das Steak?"
           ],
-          "prompt": "Fragen Sie nach dem Geschmack: das Steak."
+          "prompt": "Fragen Sie nach dem Geschmack: das Steak.",
+          "turn": "A · Frage"
         },
         {
           "label": "Aufgabe 6 · Antwort",
           "answers": [
             "Es schmeckt ausgezeichnet."
           ],
-          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Steak · ausgezeichnet."
+          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Steak · ausgezeichnet.",
+          "turn": "B · Antwort"
         },
         {
           "label": "Aufgabe 7 · Frage",
           "answers": [
             "Wie schmeckt das Eis?"
           ],
-          "prompt": "Fragen Sie nach dem Geschmack: das Eis."
+          "prompt": "Fragen Sie nach dem Geschmack: das Eis.",
+          "turn": "B · Frage"
         },
         {
           "label": "Aufgabe 7 · Antwort",
           "answers": [
             "Es schmeckt sehr gut."
           ],
-          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Eis · sehr gut."
+          "prompt": "Wie schmeckt es? Antworten Sie mit dem passenden Pronomen: Eis · sehr gut.",
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Dialog 6",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Dialog 7",
+          "indices": [
+            12,
+            13
+          ]
         }
       ]
     },
@@ -60118,105 +61978,120 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Hast du gestern um 9.00 Uhr gefrühstückt?"
           ],
-          "prompt": "Fragen Sie nach gestern im Perfekt: um 9.00 Uhr frühstücken."
+          "prompt": "Fragen Sie nach gestern im Perfekt: um 9.00 Uhr frühstücken.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · 1 · Antwort",
           "answers": [
             "Ja, ich habe gestern um 9.00 Uhr gefrühstückt."
           ],
-          "prompt": "Antworten Sie mit Ja im Perfekt: um 9.00 Uhr frühstücken."
+          "prompt": "Antworten Sie mit Ja im Perfekt: um 9.00 Uhr frühstücken.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · 2 · Frage",
           "answers": [
             "Hast du gestern mit Sabine gesprochen?"
           ],
-          "prompt": "Fragen Sie nach gestern im Perfekt: mit Sabine sprechen."
+          "prompt": "Fragen Sie nach gestern im Perfekt: mit Sabine sprechen.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · 2 · Antwort",
           "answers": [
             "Ja, ich habe gestern mit Sabine gesprochen."
           ],
-          "prompt": "Antworten Sie mit Ja im Perfekt: mit Sabine sprechen."
+          "prompt": "Antworten Sie mit Ja im Perfekt: mit Sabine sprechen.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · 3 · Frage",
           "answers": [
             "Hast du gestern die E-Mail vom Chef gelesen?"
           ],
-          "prompt": "Fragen Sie nach gestern im Perfekt: die E-Mail vom Chef lesen."
+          "prompt": "Fragen Sie nach gestern im Perfekt: die E-Mail vom Chef lesen.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · 3 · Antwort",
           "answers": [
             "Ja, ich habe gestern die E-Mail vom Chef gelesen."
           ],
-          "prompt": "Antworten Sie mit Ja im Perfekt: die E-Mail vom Chef lesen."
+          "prompt": "Antworten Sie mit Ja im Perfekt: die E-Mail vom Chef lesen.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · 4 · Frage",
           "answers": [
             "Bist du gestern nach Berlin gefahren?"
           ],
-          "prompt": "Fragen Sie nach gestern im Perfekt: nach Berlin fahren."
+          "prompt": "Fragen Sie nach gestern im Perfekt: nach Berlin fahren.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · 4 · Antwort",
           "answers": [
             "Ja, ich bin gestern nach Berlin gefahren."
           ],
-          "prompt": "Antworten Sie mit Ja im Perfekt: nach Berlin fahren."
+          "prompt": "Antworten Sie mit Ja im Perfekt: nach Berlin fahren.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · 5 · Frage",
           "answers": [
             "Hast du gestern um 12.00 Uhr eine Pause gemacht?"
           ],
-          "prompt": "Fragen Sie nach gestern im Perfekt: um 12.00 Uhr Pause machen."
+          "prompt": "Fragen Sie nach gestern im Perfekt: um 12.00 Uhr Pause machen.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · 5 · Antwort",
           "answers": [
             "Ja, ich habe gestern um 12.00 Uhr eine Pause gemacht."
           ],
-          "prompt": "Antworten Sie mit Ja im Perfekt: um 12.00 Uhr Pause machen."
+          "prompt": "Antworten Sie mit Ja im Perfekt: um 12.00 Uhr Pause machen.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · 6 · Frage",
           "answers": [
             "Bist du gestern zur Apotheke gegangen?"
           ],
-          "prompt": "Fragen Sie nach gestern im Perfekt: zur Apotheke gehen."
+          "prompt": "Fragen Sie nach gestern im Perfekt: zur Apotheke gehen.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · 6 · Antwort",
           "answers": [
             "Ja, ich bin gestern zur Apotheke gegangen."
           ],
-          "prompt": "Antworten Sie mit Ja im Perfekt: zur Apotheke gehen."
+          "prompt": "Antworten Sie mit Ja im Perfekt: zur Apotheke gehen.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · 7 · Frage",
           "answers": [
             "Hast du gestern einen Bericht geschrieben?"
           ],
-          "prompt": "Fragen Sie nach gestern im Perfekt: einen Bericht schreiben."
+          "prompt": "Fragen Sie nach gestern im Perfekt: einen Bericht schreiben.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · 7 · Antwort",
           "answers": [
             "Ja, ich habe gestern einen Bericht geschrieben."
           ],
-          "prompt": "Antworten Sie mit Ja im Perfekt: einen Bericht schreiben."
+          "prompt": "Antworten Sie mit Ja im Perfekt: einen Bericht schreiben.",
+          "turn": "A · Antwort"
         },
         {
           "label": "b · 1 · Frage",
           "answers": [
             "Wie lange hast du Pause gemacht?"
           ],
-          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: Pause machen · 15 Minuten."
+          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: Pause machen · 15 Minuten.",
+          "turn": "Frage"
         },
         {
           "label": "b · 1 · Antwort",
@@ -60224,14 +62099,16 @@ window.SPEKTRUM_BANKS={
             "Ich habe 15 Minuten Pause gemacht.",
             "15 Minuten"
           ],
-          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: Pause machen · 15 Minuten."
+          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: Pause machen · 15 Minuten.",
+          "turn": "Antwort"
         },
         {
           "label": "b · 2 · Frage",
           "answers": [
             "Wie lange hast du Musik gehört?"
           ],
-          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: Musik hören · 1 Stunde."
+          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: Musik hören · 1 Stunde.",
+          "turn": "Frage"
         },
         {
           "label": "b · 2 · Antwort",
@@ -60240,14 +62117,16 @@ window.SPEKTRUM_BANKS={
             "eine Stunde",
             "1 Stunde"
           ],
-          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: Musik hören · 1 Stunde."
+          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: Musik hören · 1 Stunde.",
+          "turn": "Antwort"
         },
         {
           "label": "b · 3 · Frage",
           "answers": [
             "Wie lange hast du E-Mails gelesen und geschrieben?"
           ],
-          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: E-Mails lesen und schreiben · 5 Stunden."
+          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: E-Mails lesen und schreiben · 5 Stunden.",
+          "turn": "Frage"
         },
         {
           "label": "b · 3 · Antwort",
@@ -60256,14 +62135,16 @@ window.SPEKTRUM_BANKS={
             "fünf Stunden",
             "5 Stunden"
           ],
-          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: E-Mails lesen und schreiben · 5 Stunden."
+          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: E-Mails lesen und schreiben · 5 Stunden.",
+          "turn": "Antwort"
         },
         {
           "label": "b · 4 · Frage",
           "answers": [
             "Wie lange hast du Fußball gespielt?"
           ],
-          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: Fußball spielen · 1½ Stunden."
+          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: Fußball spielen · 1½ Stunden.",
+          "turn": "Frage"
         },
         {
           "label": "b · 4 · Antwort",
@@ -60272,14 +62153,16 @@ window.SPEKTRUM_BANKS={
             "anderthalb Stunden",
             "1,5 Stunden"
           ],
-          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: Fußball spielen · 1½ Stunden."
+          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: Fußball spielen · 1½ Stunden.",
+          "turn": "Antwort"
         },
         {
           "label": "b · 5 · Frage",
           "answers": [
             "Wie lange hast du gearbeitet?"
           ],
-          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: arbeiten · 8 Stunden."
+          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: arbeiten · 8 Stunden.",
+          "turn": "Frage"
         },
         {
           "label": "b · 5 · Antwort",
@@ -60288,14 +62171,16 @@ window.SPEKTRUM_BANKS={
             "acht Stunden",
             "8 Stunden"
           ],
-          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: arbeiten · 8 Stunden."
+          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: arbeiten · 8 Stunden.",
+          "turn": "Antwort"
         },
         {
           "label": "b · 6 · Frage",
           "answers": [
             "Wie lange hast du geschlafen?"
           ],
-          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: schlafen · nur 5 Stunden."
+          "prompt": "Formulieren Sie eine Wie-lange-Frage im Perfekt: schlafen · nur 5 Stunden.",
+          "turn": "Frage"
         },
         {
           "label": "b · 6 · Antwort",
@@ -60304,7 +62189,101 @@ window.SPEKTRUM_BANKS={
             "fünf Stunden",
             "5 Stunden"
           ],
-          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: schlafen · nur 5 Stunden."
+          "prompt": "Antworten Sie im Perfekt mit der Zeitangabe: schlafen · nur 5 Stunden.",
+          "turn": "Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "a · Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "a · Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "a · Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "a · Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "a · Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "a · Dialog 6",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "a · Dialog 7",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "b · Dialog 1",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "b · Dialog 2",
+          "indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "title": "b · Dialog 3",
+          "indices": [
+            18,
+            19
+          ]
+        },
+        {
+          "title": "b · Dialog 4",
+          "indices": [
+            20,
+            21
+          ]
+        },
+        {
+          "title": "b · Dialog 5",
+          "indices": [
+            22,
+            23
+          ]
+        },
+        {
+          "title": "b · Dialog 6",
+          "indices": [
+            24,
+            25
+          ]
         }
       ]
     },
@@ -60315,112 +62294,186 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Warum hast du dein Schnitzel nicht gegessen?"
           ],
-          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: dein Schnitzel nicht essen."
+          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: dein Schnitzel nicht essen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Dialog 1 · Antwort",
           "answers": [
             "Ich hatte keinen Hunger."
           ],
-          "prompt": "Antworten Sie im Präteritum. Thema: Schnitzel · Grund: kein Hunger."
+          "prompt": "Antworten Sie im Präteritum. Thema: Schnitzel · Grund: kein Hunger.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Dialog 2 · Frage",
           "answers": [
             "Warum hast du die E-Mails nicht geschrieben?"
           ],
-          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: die E-Mails nicht schreiben."
+          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: die E-Mails nicht schreiben.",
+          "turn": "A · Frage"
         },
         {
           "label": "Dialog 2 · Antwort",
           "answers": [
             "Ich hatte keine Zeit."
           ],
-          "prompt": "Antworten Sie im Präteritum. Thema: E-Mails · Grund: keine Zeit."
+          "prompt": "Antworten Sie im Präteritum. Thema: E-Mails · Grund: keine Zeit.",
+          "turn": "B · Antwort"
         },
         {
           "label": "Dialog 3 · Frage",
           "answers": [
             "Warum hast du den Bericht nicht gelesen?"
           ],
-          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: den Bericht nicht lesen."
+          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: den Bericht nicht lesen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Dialog 3 · Antwort",
           "answers": [
             "Ich hatte keine Zeit."
           ],
-          "prompt": "Antworten Sie im Präteritum. Thema: Bericht · Grund: keine Zeit."
+          "prompt": "Antworten Sie im Präteritum. Thema: Bericht · Grund: keine Zeit.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Dialog 4 · Frage",
           "answers": [
             "Warum bist du nicht nach Köln gefahren?"
           ],
-          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: nicht nach Köln fahren."
+          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: nicht nach Köln fahren.",
+          "turn": "A · Frage"
         },
         {
           "label": "Dialog 4 · Antwort",
           "answers": [
             "Ich hatte keine Lust."
           ],
-          "prompt": "Antworten Sie im Präteritum. Thema: Fahrt nach Köln · Grund: keine Lust."
+          "prompt": "Antworten Sie im Präteritum. Thema: Fahrt nach Köln · Grund: keine Lust.",
+          "turn": "B · Antwort"
         },
         {
           "label": "Dialog 5 · Frage",
           "answers": [
             "Warum hast du keine Gymnastik gemacht?"
           ],
-          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: keine Gymnastik machen."
+          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: keine Gymnastik machen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Dialog 5 · Antwort",
           "answers": [
             "Ich hatte keine Lust."
           ],
-          "prompt": "Antworten Sie im Präteritum. Thema: Gymnastik · Grund: keine Lust."
+          "prompt": "Antworten Sie im Präteritum. Thema: Gymnastik · Grund: keine Lust.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Dialog 6 · Frage",
           "answers": [
             "Warum hast du nicht gefrühstückt?"
           ],
-          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: nicht frühstücken."
+          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: nicht frühstücken.",
+          "turn": "A · Frage"
         },
         {
           "label": "Dialog 6 · Antwort",
           "answers": [
             "Ich hatte keinen Hunger."
           ],
-          "prompt": "Antworten Sie im Präteritum. Thema: Frühstück · Grund: kein Hunger."
+          "prompt": "Antworten Sie im Präteritum. Thema: Frühstück · Grund: kein Hunger.",
+          "turn": "B · Antwort"
         },
         {
           "label": "Dialog 7 · Frage",
           "answers": [
             "Warum bist du nicht zum Arzt gegangen?"
           ],
-          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: nicht zum Arzt gehen."
+          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: nicht zum Arzt gehen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Dialog 7 · Antwort",
           "answers": [
             "Ich hatte keine Zeit."
           ],
-          "prompt": "Antworten Sie im Präteritum. Thema: Arztbesuch · Grund: keine Zeit."
+          "prompt": "Antworten Sie im Präteritum. Thema: Arztbesuch · Grund: keine Zeit.",
+          "turn": "A · Antwort"
         },
         {
           "label": "Dialog 8 · Frage",
           "answers": [
             "Warum hast du nicht gearbeitet?"
           ],
-          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: nicht arbeiten."
+          "prompt": "Stellen Sie eine Warum-Frage im Perfekt: nicht arbeiten.",
+          "turn": "B · Frage"
         },
         {
           "label": "Dialog 8 · Antwort",
           "answers": [
             "Ich hatte keine Lust."
           ],
-          "prompt": "Antworten Sie im Präteritum. Thema: Arbeit · Grund: keine Lust."
+          "prompt": "Antworten Sie im Präteritum. Thema: Arbeit · Grund: keine Lust.",
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Dialog 6",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Dialog 7",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Dialog 8",
+          "indices": [
+            14,
+            15
+          ]
         }
       ]
     },
@@ -60625,7 +62678,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wann hast du gefrühstückt?"
           ],
-          "prompt": "Fragen Sie mit „wann“ im Perfekt: frühstücken."
+          "prompt": "Fragen Sie mit „wann“ im Perfekt: frühstücken.",
+          "turn": "B · Frage"
         },
         {
           "label": "Frage 2",
@@ -60633,7 +62687,8 @@ window.SPEKTRUM_BANKS={
             "Wann bist du ins Büro gefahren?",
             "Wann bist du in die Uni gefahren?"
           ],
-          "prompt": "Fragen Sie mit „wann“ im Perfekt: ins Büro / in die Uni fahren."
+          "prompt": "Fragen Sie mit „wann“ im Perfekt: ins Büro / in die Uni fahren.",
+          "turn": "A · Frage"
         },
         {
           "label": "Frage 3",
@@ -60641,30 +62696,165 @@ window.SPEKTRUM_BANKS={
             "Wann hast du Mittagspause gemacht?",
             "Wann hast du eine Mittagspause gemacht?"
           ],
-          "prompt": "Fragen Sie mit „wann“ im Perfekt: Mittagspause machen."
+          "prompt": "Fragen Sie mit „wann“ im Perfekt: Mittagspause machen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Frage 4",
           "answers": [
             "Wann hast du im Supermarkt eingekauft?"
           ],
-          "prompt": "Fragen Sie mit „wann“ im Perfekt: im Supermarkt einkaufen."
+          "prompt": "Fragen Sie mit „wann“ im Perfekt: im Supermarkt einkaufen.",
+          "turn": "A · Frage"
         },
         {
           "label": "Frage 5",
           "answers": [
             "Wann hast du deutsche Vokabeln gelernt?"
           ],
-          "prompt": "Fragen Sie mit „wann“ im Perfekt: deutsche Vokabeln lernen."
+          "prompt": "Fragen Sie mit „wann“ im Perfekt: deutsche Vokabeln lernen.",
+          "turn": "B · Frage"
         },
         {
           "label": "Frage 6",
           "answers": [
             "Wann hast du deine Freunde besucht?"
           ],
-          "prompt": "Fragen Sie mit „wann“ im Perfekt: deine Freunde besuchen."
+          "prompt": "Fragen Sie mit „wann“ im Perfekt: deine Freunde besuchen.",
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: frühstücken.",
+          "answers": [
+            "Ich habe um acht Uhr gefrühstückt."
+          ],
+          "timeFrames": [
+            "Ich habe ZEIT gefrühstückt",
+            "ZEIT habe ich gefrühstückt"
+          ],
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: ins Büro / in die Uni fahren.",
+          "answers": [
+            "Ich bin um acht Uhr ins Büro gefahren."
+          ],
+          "timeFrames": [
+            "Ich bin ZEIT ins Büro gefahren",
+            "ZEIT bin ich ins Büro gefahren",
+            "Ich bin ins Büro ZEIT gefahren",
+            "Ich bin ZEIT in die Uni gefahren",
+            "ZEIT bin ich in die Uni gefahren",
+            "Ich bin in die Uni ZEIT gefahren",
+            "Ich bin ZEIT zur Uni gefahren",
+            "ZEIT bin ich zur Uni gefahren",
+            "Ich bin zur Uni ZEIT gefahren",
+            "Ich bin ZEIT zur Universität gefahren",
+            "ZEIT bin ich zur Universität gefahren",
+            "Ich bin zur Universität ZEIT gefahren"
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: Mittagspause machen.",
+          "answers": [
+            "Ich habe um acht Uhr Mittagspause gemacht."
+          ],
+          "timeFrames": [
+            "Ich habe ZEIT Mittagspause gemacht",
+            "ZEIT habe ich Mittagspause gemacht",
+            "Ich habe Mittagspause ZEIT gemacht",
+            "Ich habe ZEIT eine Mittagspause gemacht",
+            "ZEIT habe ich eine Mittagspause gemacht",
+            "Ich habe eine Mittagspause ZEIT gemacht",
+            "Ich habe ZEIT meine Mittagspause gemacht",
+            "ZEIT habe ich meine Mittagspause gemacht",
+            "Ich habe meine Mittagspause ZEIT gemacht"
+          ],
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: im Supermarkt einkaufen.",
+          "answers": [
+            "Ich habe um acht Uhr im Supermarkt eingekauft."
+          ],
+          "timeFrames": [
+            "Ich habe ZEIT im Supermarkt eingekauft",
+            "ZEIT habe ich im Supermarkt eingekauft",
+            "Ich habe im Supermarkt ZEIT eingekauft"
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: deutsche Vokabeln lernen.",
+          "answers": [
+            "Ich habe um acht Uhr deutsche Vokabeln gelernt."
+          ],
+          "timeFrames": [
+            "Ich habe ZEIT deutsche Vokabeln gelernt",
+            "ZEIT habe ich deutsche Vokabeln gelernt",
+            "Ich habe deutsche Vokabeln ZEIT gelernt"
+          ],
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: deine Freunde besuchen.",
+          "answers": [
+            "Ich habe um acht Uhr meine Freunde besucht."
+          ],
+          "timeFrames": [
+            "Ich habe ZEIT meine Freunde besucht",
+            "ZEIT habe ich meine Freunde besucht",
+            "Ich habe meine Freunde ZEIT besucht"
+          ],
+          "turn": "B · Antwort"
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "Dialog 1 · frühstücken",
+          "indices": [
+            0,
+            6
+          ]
+        },
+        {
+          "title": "Dialog 2 · ins Büro / in die Uni fahren",
+          "indices": [
+            1,
+            7
+          ]
+        },
+        {
+          "title": "Dialog 3 · Mittagspause machen",
+          "indices": [
+            2,
+            8
+          ]
+        },
+        {
+          "title": "Dialog 4 · im Supermarkt einkaufen",
+          "indices": [
+            3,
+            9
+          ]
+        },
+        {
+          "title": "Dialog 5 · deutsche Vokabeln lernen",
+          "indices": [
+            4,
+            10
+          ]
+        },
+        {
+          "title": "Dialog 6 · deine Freunde besuchen",
+          "indices": [
+            5,
+            11
+          ]
+        }
+      ],
+      "legacyFieldCount": 6
     },
     "k6-a17-p123-585": {
       "fields": [
@@ -61218,93 +63408,369 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Deutschland",
             "in Deutschland"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Hamburg liegt.",
+          "alternatives": [
+            "Hamburg ist in Deutschland.",
+            "Hamburg liegt in Deutschland."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Leipzig → Land",
           "answers": [
             "Deutschland",
             "in Deutschland"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Leipzig liegt.",
+          "alternatives": [
+            "Leipzig ist in Deutschland.",
+            "Leipzig liegt in Deutschland."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Linz → Land",
           "answers": [
             "Österreich",
             "in Österreich"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Linz liegt.",
+          "alternatives": [
+            "Linz ist in Österreich.",
+            "Linz liegt in Österreich."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Wien → Land",
           "answers": [
             "Österreich",
             "in Österreich"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Wien liegt.",
+          "alternatives": [
+            "Wien ist in Österreich.",
+            "Wien liegt in Österreich."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Zürich → Land",
           "answers": [
             "Schweiz",
             "in der Schweiz"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Zürich liegt.",
+          "alternatives": [
+            "Zürich ist in der Schweiz.",
+            "Zürich liegt in der Schweiz."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Stuttgart → Land",
           "answers": [
             "Deutschland",
             "in Deutschland"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Stuttgart liegt.",
+          "alternatives": [
+            "Stuttgart ist in Deutschland.",
+            "Stuttgart liegt in Deutschland."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Innsbruck → Land",
           "answers": [
             "Österreich",
             "in Österreich"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Innsbruck liegt.",
+          "alternatives": [
+            "Innsbruck ist in Österreich.",
+            "Innsbruck liegt in Österreich."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Berlin → Land",
           "answers": [
             "Deutschland",
             "in Deutschland"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Berlin liegt.",
+          "alternatives": [
+            "Berlin ist in Deutschland.",
+            "Berlin liegt in Deutschland."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Genf → Land",
           "answers": [
             "Schweiz",
             "in der Schweiz"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Genf liegt.",
+          "alternatives": [
+            "Genf ist in der Schweiz.",
+            "Genf liegt in der Schweiz."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Köln → Land",
           "answers": [
             "Deutschland",
             "in Deutschland"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Köln liegt.",
+          "alternatives": [
+            "Köln ist in Deutschland.",
+            "Köln liegt in Deutschland."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Frankfurt → Land",
           "answers": [
             "Deutschland",
             "in Deutschland"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem Frankfurt liegt.",
+          "alternatives": [
+            "Frankfurt ist in Deutschland.",
+            "Frankfurt liegt in Deutschland."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · München → Land",
           "answers": [
             "Deutschland",
             "in Deutschland"
-          ]
+          ],
+          "prompt": "Nennen Sie das Land, in dem München liegt.",
+          "alternatives": [
+            "München ist in Deutschland.",
+            "München liegt in Deutschland."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Basel → Land",
           "answers": [
             "Schweiz",
             "in der Schweiz"
+          ],
+          "prompt": "Nennen Sie das Land, in dem Basel liegt.",
+          "alternatives": [
+            "Basel ist in der Schweiz.",
+            "Basel liegt in der Schweiz."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Hamburg“.",
+          "answers": [
+            "Wo ist Hamburg?",
+            "Wo liegt Hamburg?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Leipzig“.",
+          "answers": [
+            "Wo ist Leipzig?",
+            "Wo liegt Leipzig?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Linz“.",
+          "answers": [
+            "Wo ist Linz?",
+            "Wo liegt Linz?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Wien“.",
+          "answers": [
+            "Wo ist Wien?",
+            "Wo liegt Wien?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Zürich“.",
+          "answers": [
+            "Wo ist Zürich?",
+            "Wo liegt Zürich?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Stuttgart“.",
+          "answers": [
+            "Wo ist Stuttgart?",
+            "Wo liegt Stuttgart?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Innsbruck“.",
+          "answers": [
+            "Wo ist Innsbruck?",
+            "Wo liegt Innsbruck?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Berlin“.",
+          "answers": [
+            "Wo ist Berlin?",
+            "Wo liegt Berlin?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Genf“.",
+          "answers": [
+            "Wo ist Genf?",
+            "Wo liegt Genf?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Köln“.",
+          "answers": [
+            "Wo ist Köln?",
+            "Wo liegt Köln?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Frankfurt“.",
+          "answers": [
+            "Wo ist Frankfurt?",
+            "Wo liegt Frankfurt?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „München“.",
+          "answers": [
+            "Wo ist München?",
+            "Wo liegt München?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Basel“.",
+          "answers": [
+            "Wo ist Basel?",
+            "Wo liegt Basel?"
+          ],
+          "turn": "A · Frage"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "b · Hamburg",
+          "indices": [
+            13,
+            0
+          ]
+        },
+        {
+          "title": "b · Leipzig",
+          "indices": [
+            14,
+            1
+          ]
+        },
+        {
+          "title": "b · Linz",
+          "indices": [
+            15,
+            2
+          ]
+        },
+        {
+          "title": "b · Wien",
+          "indices": [
+            16,
+            3
+          ]
+        },
+        {
+          "title": "b · Zürich",
+          "indices": [
+            17,
+            4
+          ]
+        },
+        {
+          "title": "b · Stuttgart",
+          "indices": [
+            18,
+            5
+          ]
+        },
+        {
+          "title": "b · Innsbruck",
+          "indices": [
+            19,
+            6
+          ]
+        },
+        {
+          "title": "b · Berlin",
+          "indices": [
+            20,
+            7
+          ]
+        },
+        {
+          "title": "b · Genf",
+          "indices": [
+            21,
+            8
+          ]
+        },
+        {
+          "title": "b · Köln",
+          "indices": [
+            22,
+            9
+          ]
+        },
+        {
+          "title": "b · Frankfurt",
+          "indices": [
+            23,
+            10
+          ]
+        },
+        {
+          "title": "b · München",
+          "indices": [
+            24,
+            11
+          ]
+        },
+        {
+          "title": "b · Basel",
+          "indices": [
+            25,
+            12
           ]
         }
-      ]
+      ],
+      "legacyFieldCount": 13
     },
     "k1-a15-p15-55": {
       "fields": [
@@ -61601,40 +64067,76 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "5 26 39 81",
             "5263981"
-          ]
+          ],
+          "alternatives": [
+            "Die Telefonnummer von Martina ist 5 26 39 81.",
+            "Sie lautet 5 26 39 81."
+          ],
+          "prompt": "Nennen Sie die Telefonnummer von Martina.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · Doktor Müller",
           "answers": [
             "6 47 35 27",
             "6473527"
-          ]
+          ],
+          "alternatives": [
+            "Die Telefonnummer von Doktor Müller ist 6 47 35 27.",
+            "Sie lautet 6 47 35 27."
+          ],
+          "prompt": "Nennen Sie die Telefonnummer von Doktor Müller.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · Anton",
           "answers": [
             "2 25 34 71",
             "2253471"
-          ]
+          ],
+          "alternatives": [
+            "Die Telefonnummer von Anton ist 2 25 34 71.",
+            "Sie lautet 2 25 34 71."
+          ],
+          "prompt": "Nennen Sie die Telefonnummer von Anton.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · Eva",
           "answers": [
             "9 98 76 53",
             "9987653"
-          ]
+          ],
+          "alternatives": [
+            "Die Telefonnummer von Eva ist 9 98 76 53.",
+            "Sie lautet 9 98 76 53."
+          ],
+          "prompt": "Nennen Sie die Telefonnummer von Eva.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · Polizei",
           "answers": [
             "110"
-          ]
+          ],
+          "alternatives": [
+            "Die Telefonnummer von der Polizei ist 110.",
+            "Sie lautet 110."
+          ],
+          "prompt": "Nennen Sie die Telefonnummer von der Polizei.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · Feuerwehr",
           "answers": [
             "112"
-          ]
+          ],
+          "alternatives": [
+            "Die Telefonnummer von der Feuerwehr ist 112.",
+            "Sie lautet 112."
+          ],
+          "prompt": "Nennen Sie die Telefonnummer von der Feuerwehr.",
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Kennzeichen 1",
@@ -61643,14 +64145,22 @@ window.SPEKTRUM_BANKS={
             "B OP 3657",
             "B-OP3657"
           ],
-          "prompt": "Wie ist das Autokennzeichen in Dialog 1?"
+          "prompt": "Welches Kennzeichen hat dein Auto?",
+          "alternatives": [
+            "Mein Auto hat das Kennzeichen B-OP 3657."
+          ],
+          "turn": "A · Kennzeichen"
         },
         {
           "label": "b · Stadt 1",
           "answers": [
             "Berlin"
           ],
-          "prompt": "Aus welcher Stadt kommt das Auto in Dialog 1?"
+          "prompt": "Aus welcher Stadt kommt das Auto in Dialog 1?",
+          "alternatives": [
+            "Ja, ich wohne in Berlin."
+          ],
+          "turn": "A · Antwort"
         },
         {
           "label": "b · Kennzeichen 2",
@@ -61659,14 +64169,22 @@ window.SPEKTRUM_BANKS={
             "H FC 865",
             "H-FC865"
           ],
-          "prompt": "Wie ist das Autokennzeichen in Dialog 2?"
+          "prompt": "Welches Kennzeichen hat das Auto von Otto?",
+          "alternatives": [
+            "Das Auto von Otto hat das Kennzeichen H-FC 865."
+          ],
+          "turn": "B · Kennzeichen"
         },
         {
           "label": "b · Stadt 2",
           "answers": [
             "Hannover"
           ],
-          "prompt": "Aus welcher Stadt kommt das Auto in Dialog 2?"
+          "prompt": "Aus welcher Stadt kommt das Auto in Dialog 2?",
+          "alternatives": [
+            "Ja, er wohnt in Hannover."
+          ],
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Kennzeichen 3",
@@ -61675,7 +64193,11 @@ window.SPEKTRUM_BANKS={
             "F MX 354",
             "F-MX354"
           ],
-          "prompt": "Wie ist das Autokennzeichen in Dialog 3?"
+          "prompt": "Welches Kennzeichen hat das Auto von Marie?",
+          "alternatives": [
+            "Das Auto von Marie hat das Kennzeichen F-MX 354."
+          ],
+          "turn": "B · Kennzeichen"
         },
         {
           "label": "b · Stadt 3",
@@ -61683,9 +64205,151 @@ window.SPEKTRUM_BANKS={
             "Frankfurt",
             "Frankfurt am Main"
           ],
-          "prompt": "Aus welcher Stadt kommt das Auto in Dialog 3?"
+          "prompt": "Aus welcher Stadt kommt das Auto in Dialog 3?",
+          "alternatives": [
+            "Ja, sie wohnt in Frankfurt."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Telefonnummer von Martina“.",
+          "answers": [
+            "Wie ist die Telefonnummer von Martina?",
+            "Wie lautet die Telefonnummer von Martina?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Telefonnummer von Doktor Müller“.",
+          "answers": [
+            "Wie ist die Telefonnummer von Doktor Müller?",
+            "Wie lautet die Telefonnummer von Doktor Müller?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Telefonnummer von Anton“.",
+          "answers": [
+            "Wie ist die Telefonnummer von Anton?",
+            "Wie lautet die Telefonnummer von Anton?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Telefonnummer von Eva“.",
+          "answers": [
+            "Wie ist die Telefonnummer von Eva?",
+            "Wie lautet die Telefonnummer von Eva?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Telefonnummer von der Polizei“.",
+          "answers": [
+            "Wie ist die Telefonnummer von der Polizei?",
+            "Wie lautet die Telefonnummer von der Polizei?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Telefonnummer von der Feuerwehr“.",
+          "answers": [
+            "Wie ist die Telefonnummer von der Feuerwehr?",
+            "Wie lautet die Telefonnummer von der Feuerwehr?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Fragen Sie nach dem Wohnort: Berlin.",
+          "answers": [
+            "Wohnst du in Berlin?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Fragen Sie nach dem Wohnort: Hannover.",
+          "answers": [
+            "Wohnt er in Hannover?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Fragen Sie nach dem Wohnort: Frankfurt.",
+          "answers": [
+            "Wohnt sie in Frankfurt?"
+          ],
+          "turn": "A · Frage"
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "a · Martina",
+          "indices": [
+            12,
+            0
+          ]
+        },
+        {
+          "title": "a · Doktor Müller",
+          "indices": [
+            13,
+            1
+          ]
+        },
+        {
+          "title": "a · Anton",
+          "indices": [
+            14,
+            2
+          ]
+        },
+        {
+          "title": "a · Eva",
+          "indices": [
+            15,
+            3
+          ]
+        },
+        {
+          "title": "a · der Polizei",
+          "indices": [
+            16,
+            4
+          ]
+        },
+        {
+          "title": "a · der Feuerwehr",
+          "indices": [
+            17,
+            5
+          ]
+        },
+        {
+          "title": "b · Dialog 1",
+          "indices": [
+            6,
+            18,
+            7
+          ]
+        },
+        {
+          "title": "b · Dialog 2",
+          "indices": [
+            8,
+            19,
+            9
+          ]
+        },
+        {
+          "title": "b · Dialog 3",
+          "indices": [
+            10,
+            20,
+            11
+          ]
+        }
+      ],
+      "legacyFieldCount": 12
     },
     "k2-a17-p37-53": {
       "fields": [
@@ -62264,7 +64928,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Hast du deinen Führerschein schon eingepackt?"
           ],
-          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Führerschein."
+          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Führerschein.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · Eingepackt 1 · Antwort",
@@ -62273,14 +64938,16 @@ window.SPEKTRUM_BANKS={
             "Ja, schon lange.",
             "Nein, noch nicht."
           ],
-          "prompt": "Antworten Sie auf die Frage zum Gepäck: Führerschein · nicht brauchen."
+          "prompt": "Antworten Sie auf die Frage zum Gepäck: Führerschein · nicht brauchen.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · Eingepackt 2 · Frage",
           "answers": [
             "Hast du deinen Laptop schon eingepackt?"
           ],
-          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Laptop."
+          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Laptop.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Eingepackt 2 · Antwort",
@@ -62289,14 +64956,16 @@ window.SPEKTRUM_BANKS={
             "Ja, schon lange.",
             "Nein, noch nicht."
           ],
-          "prompt": "Antworten Sie auf die Frage zum Gepäck: Laptop · nicht brauchen."
+          "prompt": "Antworten Sie auf die Frage zum Gepäck: Laptop · nicht brauchen.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · Eingepackt 3 · Frage",
           "answers": [
             "Hast du deine Medikamente schon eingepackt?"
           ],
-          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Medikamente."
+          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Medikamente.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · Eingepackt 3 · Antwort",
@@ -62304,7 +64973,8 @@ window.SPEKTRUM_BANKS={
             "Ja, schon lange.",
             "Nein, noch nicht."
           ],
-          "prompt": "Antworten Sie auf die Frage zum Gepäck: Medikamente · schon lange."
+          "prompt": "Antworten Sie auf die Frage zum Gepäck: Medikamente · schon lange.",
+          "turn": "A · Antwort"
         },
         {
           "label": "a · Eingepackt 4 · Frage",
@@ -62312,7 +64982,8 @@ window.SPEKTRUM_BANKS={
             "Hast du deinen Bikini schon eingepackt?",
             "Hast du deine Badehose schon eingepackt?"
           ],
-          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Bikini."
+          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Bikini.",
+          "turn": "A · Frage"
         },
         {
           "label": "a · Eingepackt 4 · Antwort",
@@ -62320,14 +64991,16 @@ window.SPEKTRUM_BANKS={
             "Nein, noch nicht.",
             "Ja, schon lange."
           ],
-          "prompt": "Antworten Sie auf die Frage zum Gepäck: Bikini · noch nicht."
+          "prompt": "Antworten Sie auf die Frage zum Gepäck: Bikini · noch nicht.",
+          "turn": "B · Antwort"
         },
         {
           "label": "a · Eingepackt 5 · Frage",
           "answers": [
             "Hast du dein Smartphone schon eingepackt?"
           ],
-          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Smartphone."
+          "prompt": "Fragen Sie im Perfekt nach dem Einpacken: Smartphone.",
+          "turn": "B · Frage"
         },
         {
           "label": "a · Eingepackt 5 · Antwort",
@@ -62335,77 +65008,160 @@ window.SPEKTRUM_BANKS={
             "Ja, schon lange.",
             "Nein, noch nicht."
           ],
-          "prompt": "Antworten Sie auf die Frage zum Gepäck: Smartphone · schon lange."
+          "prompt": "Antworten Sie auf die Frage zum Gepäck: Smartphone · schon lange.",
+          "turn": "A · Antwort"
         },
         {
           "label": "b · Ohne 1 · Frage",
           "answers": [
             "Brauchst du die Sonnenbrille wirklich?"
           ],
-          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Sonnenbrille."
+          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Sonnenbrille.",
+          "turn": "B · Frage"
         },
         {
           "label": "b · Ohne 1 · Antwort",
           "answers": [
             "Ja, ohne Sonnenbrille fahre ich nicht in den Urlaub."
           ],
-          "prompt": "Antworten Sie mit ohne: Sonnenbrille."
+          "prompt": "Antworten Sie mit ohne: Sonnenbrille.",
+          "turn": "A · Antwort"
         },
         {
           "label": "b · Ohne 2 · Frage",
           "answers": [
             "Brauchst du die Mütze wirklich?"
           ],
-          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Mütze."
+          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Mütze.",
+          "turn": "A · Frage"
         },
         {
           "label": "b · Ohne 2 · Antwort",
           "answers": [
             "Ja, ohne Mütze fahre ich nicht in den Urlaub."
           ],
-          "prompt": "Antworten Sie mit ohne: Mütze."
+          "prompt": "Antworten Sie mit ohne: Mütze.",
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Ohne 3 · Frage",
           "answers": [
             "Brauchst du den Fotoapparat wirklich?"
           ],
-          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Fotoapparat."
+          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Fotoapparat.",
+          "turn": "B · Frage"
         },
         {
           "label": "b · Ohne 3 · Antwort",
           "answers": [
             "Ja, ohne Fotoapparat fahre ich nicht in den Urlaub."
           ],
-          "prompt": "Antworten Sie mit ohne: Fotoapparat."
+          "prompt": "Antworten Sie mit ohne: Fotoapparat.",
+          "turn": "A · Antwort"
         },
         {
           "label": "b · Ohne 4 · Frage",
           "answers": [
             "Brauchst du den Rucksack wirklich?"
           ],
-          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Rucksack."
+          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Rucksack.",
+          "turn": "A · Frage"
         },
         {
           "label": "b · Ohne 4 · Antwort",
           "answers": [
             "Ja, ohne Rucksack fahre ich nicht in den Urlaub."
           ],
-          "prompt": "Antworten Sie mit ohne: Rucksack."
+          "prompt": "Antworten Sie mit ohne: Rucksack.",
+          "turn": "B · Antwort"
         },
         {
           "label": "b · Ohne 5 · Frage",
           "answers": [
             "Brauchst du den Terminkalender wirklich?"
           ],
-          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Terminkalender."
+          "prompt": "Fragen Sie, ob der Gegenstand wirklich nötig ist: Terminkalender.",
+          "turn": "B · Frage"
         },
         {
           "label": "b · Ohne 5 · Antwort",
           "answers": [
             "Ja, ohne Terminkalender fahre ich nicht in den Urlaub."
           ],
-          "prompt": "Antworten Sie mit ohne: Terminkalender."
+          "prompt": "Antworten Sie mit ohne: Terminkalender.",
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "a · Dialog 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "a · Dialog 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "a · Dialog 3",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "a · Dialog 4",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "a · Dialog 5",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "b · Dialog 1",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "b · Dialog 2",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "b · Dialog 3",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "b · Dialog 4",
+          "indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "title": "b · Dialog 5",
+          "indices": [
+            18,
+            19
+          ]
         }
       ]
     },
@@ -62939,8 +65695,158 @@ window.SPEKTRUM_BANKS={
             "Er kann nicht mehr so lange fernsehen."
           ],
           "prompt": "Bilden Sie den Satz: er · nicht mehr so lange fernsehen können."
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Kopfschmerzen“.",
+          "answers": [
+            "Hast du manchmal Kopfschmerzen?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie zu „Kopfschmerzen“: nein · nie.",
+          "answers": [
+            "Nein, ich habe nie Kopfschmerzen."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Rücken“.",
+          "answers": [
+            "Hast du manchmal Probleme mit deinem Rücken?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie zu „Rücken“: ja · oft.",
+          "answers": [
+            "Ja, ich habe oft Probleme mit meinem Rücken."
+          ],
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Arm“.",
+          "answers": [
+            "Hast du manchmal Probleme mit deinem Arm?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie zu „Arm“: ja · manchmal.",
+          "answers": [
+            "Ja, ich habe manchmal Probleme mit meinem Arm."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Grippe“.",
+          "answers": [
+            "Hast du oft Grippe?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie zu „Grippe“: nein · nie.",
+          "answers": [
+            "Nein, ich habe nie Grippe."
+          ],
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Zahnschmerzen“.",
+          "answers": [
+            "Hast du manchmal Zahnschmerzen?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie zu „Zahnschmerzen“: nein · nie.",
+          "answers": [
+            "Nein, ich habe nie Zahnschmerzen."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Husten und Schnupfen“.",
+          "answers": [
+            "Hast du oft Husten und Schnupfen?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie zu „Husten und Schnupfen“: ja · im Winter.",
+          "answers": [
+            "Ja, im Winter habe ich Husten und Schnupfen."
+          ],
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Halsschmerzen“.",
+          "answers": [
+            "Hast du manchmal Halsschmerzen?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie zu „Halsschmerzen“: nein · nie.",
+          "answers": [
+            "Nein, ich habe nie Halsschmerzen."
+          ],
+          "turn": "B · Antwort"
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "c · Kopfschmerzen",
+          "indices": [
+            21,
+            22
+          ]
+        },
+        {
+          "title": "c · Rücken",
+          "indices": [
+            23,
+            24
+          ]
+        },
+        {
+          "title": "c · Arm",
+          "indices": [
+            25,
+            26
+          ]
+        },
+        {
+          "title": "c · Grippe",
+          "indices": [
+            27,
+            28
+          ]
+        },
+        {
+          "title": "c · Zahnschmerzen",
+          "indices": [
+            29,
+            30
+          ]
+        },
+        {
+          "title": "c · Husten und Schnupfen",
+          "indices": [
+            31,
+            32
+          ]
+        },
+        {
+          "title": "c · Halsschmerzen",
+          "indices": [
+            33,
+            34
+          ]
+        }
+      ],
+      "legacyFieldCount": 21
     },
     "k10-a13-p200-307": {
       "fields": [
@@ -63204,118 +66110,312 @@ window.SPEKTRUM_BANKS={
     "k10-a18-p203-450": {
       "fields": [
         {
-          "label": "Präsens / früher 1 · Frage",
+          "label": "Heute · Frage 1",
           "answers": [
             "Siehst du stundenlang fern?"
           ],
-          "prompt": "Fragen Sie nach heute: stundenlang fernsehen."
+          "prompt": "Fragen Sie nach heute: stundenlang fernsehen.",
+          "turn": "A · Frage heute"
         },
         {
-          "label": "Präsens / früher 1 · Antwort",
+          "label": "Früher · Frage 1",
           "answers": [
             "Hast du früher stundenlang ferngesehen?"
           ],
-          "prompt": "Fragen Sie nach früher im Perfekt: stundenlang fernsehen."
+          "prompt": "Fragen Sie nach früher im Perfekt: stundenlang fernsehen.",
+          "turn": "A · Frage früher"
         },
         {
-          "label": "Präsens / früher 2 · Frage",
+          "label": "Heute · Frage 2",
           "answers": [
             "Surfst du täglich vier Stunden im Internet?"
           ],
-          "prompt": "Fragen Sie nach heute: täglich vier Stunden im Internet surfen."
+          "prompt": "Fragen Sie nach heute: täglich vier Stunden im Internet surfen.",
+          "turn": "A · Frage heute"
         },
         {
-          "label": "Präsens / früher 2 · Antwort",
+          "label": "Früher · Frage 2",
           "answers": [
             "Hast du früher täglich vier Stunden im Internet gesurft?"
           ],
-          "prompt": "Fragen Sie nach früher im Perfekt: täglich vier Stunden im Internet surfen."
+          "prompt": "Fragen Sie nach früher im Perfekt: täglich vier Stunden im Internet surfen.",
+          "turn": "A · Frage früher"
         },
         {
-          "label": "Präsens / früher 3 · Frage",
+          "label": "Heute · Frage 3",
           "answers": [
             "Gehst du oft ins Kino?"
           ],
-          "prompt": "Fragen Sie nach heute: oft ins Kino gehen."
+          "prompt": "Fragen Sie nach heute: oft ins Kino gehen.",
+          "turn": "A · Frage heute"
         },
         {
-          "label": "Präsens / früher 3 · Antwort",
+          "label": "Früher · Frage 3",
           "answers": [
             "Bist du früher oft ins Kino gegangen?"
           ],
-          "prompt": "Fragen Sie nach früher im Perfekt: oft ins Kino gehen."
+          "prompt": "Fragen Sie nach früher im Perfekt: oft ins Kino gehen.",
+          "turn": "A · Frage früher"
         },
         {
-          "label": "Präsens / früher 4 · Frage",
+          "label": "Heute · Frage 4",
           "answers": [
             "Fährst du gern Rad?"
           ],
-          "prompt": "Fragen Sie nach heute: gern Rad fahren."
+          "prompt": "Fragen Sie nach heute: gern Rad fahren.",
+          "turn": "A · Frage heute"
         },
         {
-          "label": "Präsens / früher 4 · Antwort",
+          "label": "Früher · Frage 4",
           "answers": [
             "Bist du früher gern Rad gefahren?"
           ],
-          "prompt": "Fragen Sie nach früher im Perfekt: gern Rad fahren."
+          "prompt": "Fragen Sie nach früher im Perfekt: gern Rad fahren.",
+          "turn": "A · Frage früher"
         },
         {
-          "label": "Präsens / früher 5 · Frage",
+          "label": "Heute · Frage 5",
           "answers": [
             "Arbeitest du im Garten?"
           ],
-          "prompt": "Fragen Sie nach heute: im Garten arbeiten."
+          "prompt": "Fragen Sie nach heute: im Garten arbeiten.",
+          "turn": "A · Frage heute"
         },
         {
-          "label": "Präsens / früher 5 · Antwort",
+          "label": "Früher · Frage 5",
           "answers": [
             "Hast du früher im Garten gearbeitet?"
           ],
-          "prompt": "Fragen Sie nach früher im Perfekt: im Garten arbeiten."
+          "prompt": "Fragen Sie nach früher im Perfekt: im Garten arbeiten.",
+          "turn": "A · Frage früher"
         },
         {
-          "label": "Präsens / früher 6 · Frage",
+          "label": "Heute · Frage 6",
           "answers": [
             "Machst du Yoga?"
           ],
-          "prompt": "Fragen Sie nach heute: Yoga machen."
+          "prompt": "Fragen Sie nach heute: Yoga machen.",
+          "turn": "A · Frage heute"
         },
         {
-          "label": "Präsens / früher 6 · Antwort",
+          "label": "Früher · Frage 6",
           "answers": [
             "Hast du früher Yoga gemacht?"
           ],
-          "prompt": "Fragen Sie nach früher im Perfekt: Yoga machen."
+          "prompt": "Fragen Sie nach früher im Perfekt: Yoga machen.",
+          "turn": "A · Frage früher"
         },
         {
-          "label": "Präsens / früher 7 · Frage",
+          "label": "Heute · Frage 7",
           "answers": [
             "Spielst du Fußball?"
           ],
-          "prompt": "Fragen Sie nach heute: Fußball spielen."
+          "prompt": "Fragen Sie nach heute: Fußball spielen.",
+          "turn": "A · Frage heute"
         },
         {
-          "label": "Präsens / früher 7 · Antwort",
+          "label": "Früher · Frage 7",
           "answers": [
             "Hast du früher Fußball gespielt?"
           ],
-          "prompt": "Fragen Sie nach früher im Perfekt: Fußball spielen."
+          "prompt": "Fragen Sie nach früher im Perfekt: Fußball spielen.",
+          "turn": "A · Frage früher"
         },
         {
-          "label": "Präsens / früher 8 · Frage",
+          "label": "Heute · Frage 8",
           "answers": [
             "Chattest du oft mit Freunden?"
           ],
-          "prompt": "Fragen Sie nach heute: oft mit Freunden chatten."
+          "prompt": "Fragen Sie nach heute: oft mit Freunden chatten.",
+          "turn": "A · Frage heute"
         },
         {
-          "label": "Präsens / früher 8 · Antwort",
+          "label": "Früher · Frage 8",
           "answers": [
             "Hast du früher oft mit Freunden gechattet?"
           ],
-          "prompt": "Fragen Sie nach früher im Perfekt: oft mit Freunden chatten."
+          "prompt": "Fragen Sie nach früher im Perfekt: oft mit Freunden chatten.",
+          "turn": "A · Frage früher"
+        },
+        {
+          "prompt": "Beschreiben Sie im Präsens, was Sie heute machen: stundenlang fernsehen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort heute"
+        },
+        {
+          "prompt": "Beschreiben Sie im Perfekt, was Sie früher gemacht haben: stundenlang fernsehen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort früher"
+        },
+        {
+          "prompt": "Beschreiben Sie im Präsens, was Sie heute machen: täglich vier Stunden im Internet surfen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort heute"
+        },
+        {
+          "prompt": "Beschreiben Sie im Perfekt, was Sie früher gemacht haben: täglich vier Stunden im Internet surfen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort früher"
+        },
+        {
+          "prompt": "Beschreiben Sie im Präsens, was Sie heute machen: oft ins Kino gehen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort heute"
+        },
+        {
+          "prompt": "Beschreiben Sie im Perfekt, was Sie früher gemacht haben: oft ins Kino gehen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort früher"
+        },
+        {
+          "prompt": "Beschreiben Sie im Präsens, was Sie heute machen: gern Rad fahren.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort heute"
+        },
+        {
+          "prompt": "Beschreiben Sie im Perfekt, was Sie früher gemacht haben: gern Rad fahren.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort früher"
+        },
+        {
+          "prompt": "Beschreiben Sie im Präsens, was Sie heute machen: im Garten arbeiten.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort heute"
+        },
+        {
+          "prompt": "Beschreiben Sie im Perfekt, was Sie früher gemacht haben: im Garten arbeiten.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort früher"
+        },
+        {
+          "prompt": "Beschreiben Sie im Präsens, was Sie heute machen: Yoga machen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort heute"
+        },
+        {
+          "prompt": "Beschreiben Sie im Perfekt, was Sie früher gemacht haben: Yoga machen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort früher"
+        },
+        {
+          "prompt": "Beschreiben Sie im Präsens, was Sie heute machen: Fußball spielen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort heute"
+        },
+        {
+          "prompt": "Beschreiben Sie im Perfekt, was Sie früher gemacht haben: Fußball spielen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort früher"
+        },
+        {
+          "prompt": "Beschreiben Sie im Präsens, was Sie heute machen: oft mit Freunden chatten.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort heute"
+        },
+        {
+          "prompt": "Beschreiben Sie im Perfekt, was Sie früher gemacht haben: oft mit Freunden chatten.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort früher"
+        },
+        {
+          "prompt": "Welche Gemeinsamkeiten und Unterschiede gibt es zwischen Ihren Antworten? Vergleichen Sie heute und früher.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "b · Vergleich",
+          "multiline": true
         }
-      ]
+      ],
+      "dialogues": [
+        {
+          "title": "Interview 1 · stundenlang fernsehen",
+          "indices": [
+            0,
+            1,
+            16,
+            17
+          ]
+        },
+        {
+          "title": "Interview 2 · täglich vier Stunden im Internet surfen",
+          "indices": [
+            2,
+            3,
+            18,
+            19
+          ]
+        },
+        {
+          "title": "Interview 3 · oft ins Kino gehen",
+          "indices": [
+            4,
+            5,
+            20,
+            21
+          ]
+        },
+        {
+          "title": "Interview 4 · gern Rad fahren",
+          "indices": [
+            6,
+            7,
+            22,
+            23
+          ]
+        },
+        {
+          "title": "Interview 5 · im Garten arbeiten",
+          "indices": [
+            8,
+            9,
+            24,
+            25
+          ]
+        },
+        {
+          "title": "Interview 6 · Yoga machen",
+          "indices": [
+            10,
+            11,
+            26,
+            27
+          ]
+        },
+        {
+          "title": "Interview 7 · Fußball spielen",
+          "indices": [
+            12,
+            13,
+            28,
+            29
+          ]
+        },
+        {
+          "title": "Interview 8 · oft mit Freunden chatten",
+          "indices": [
+            14,
+            15,
+            30,
+            31
+          ]
+        }
+      ],
+      "legacyFieldCount": 16
     },
     "k10-u1-p205-97": {
       "fields": [
@@ -65888,6 +68988,5217 @@ window.SPEKTRUM_BANKS={
             "Mit der Kreditkarte",
             "Per Kreditkarte",
             "Sie möchte mit Kreditkarte bezahlen."
+          ]
+        }
+      ]
+    },
+    "k1-a14-p14-562": {
+      "fields": [
+        {
+          "prompt": "Spielst du gern Tennis?",
+          "answers": [
+            "Ja, ich spiele gern Tennis.",
+            "Nein, ich spiele nicht gern Tennis.",
+            "Nein, ich spiele nicht so gern Tennis."
+          ],
+          "turn": "B · Antwort",
+          "label": "1"
+        },
+        {
+          "prompt": "Hörst du gern Musik?",
+          "answers": [
+            "Ja, ich höre gern Musik.",
+            "Nein, ich höre nicht gern Musik.",
+            "Nein, ich höre nicht so gern Musik."
+          ],
+          "turn": "A · Antwort",
+          "label": "2"
+        },
+        {
+          "prompt": "Lernst du gern Deutsch?",
+          "answers": [
+            "Ja, ich lerne gern Deutsch.",
+            "Nein, ich lerne nicht gern Deutsch.",
+            "Nein, ich lerne nicht so gern Deutsch."
+          ],
+          "turn": "B · Antwort",
+          "label": "3"
+        },
+        {
+          "prompt": "Spielst du gern Fußball?",
+          "answers": [
+            "Ja, ich spiele gern Fußball.",
+            "Nein, ich spiele nicht gern Fußball.",
+            "Nein, ich spiele nicht so gern Fußball."
+          ],
+          "turn": "A · Antwort",
+          "label": "4"
+        },
+        {
+          "prompt": "Tanzt du gern?",
+          "answers": [
+            "Ja, ich tanze gern.",
+            "Nein, ich tanze nicht gern.",
+            "Nein, ich tanze nicht so gern."
+          ],
+          "turn": "B · Antwort",
+          "label": "5"
+        },
+        {
+          "prompt": "Wohnst du gern in deiner Stadt?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort",
+          "label": "6"
+        },
+        {
+          "prompt": "Fotografierst du gern?",
+          "answers": [
+            "Ja, ich fotografiere gern.",
+            "Nein, ich fotografiere nicht gern.",
+            "Nein, ich fotografiere nicht so gern."
+          ],
+          "turn": "B · Antwort",
+          "label": "7"
+        },
+        {
+          "prompt": "Kochst du gern?",
+          "answers": [
+            "Ja, ich koche gern.",
+            "Nein, ich koche nicht gern.",
+            "Nein, ich koche nicht so gern."
+          ],
+          "turn": "A · Antwort",
+          "label": "8"
+        },
+        {
+          "prompt": "Spielst du gern Computerspiele?",
+          "answers": [
+            "Ja, ich spiele gern Computerspiele.",
+            "Nein, ich spiele nicht gern Computerspiele.",
+            "Nein, ich spiele nicht so gern Computerspiele."
+          ],
+          "turn": "A · Antwort",
+          "label": "Beispiel"
+        }
+      ],
+      "keepNotes": true,
+      "displayFirst": [
+        8
+      ]
+    },
+    "k2-a23-p40-54": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Name“.",
+          "answers": [
+            "Wie heißen Sie?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Wohnort“.",
+          "answers": [
+            "Wo wohnen Sie?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Wohnort“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Adresse“.",
+          "answers": [
+            "Wie ist Ihre Adresse?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Adresse“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Familienstand“.",
+          "answers": [
+            "Sind Sie verheiratet?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Familienstand“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf“.",
+          "answers": [
+            "Was sind Sie von Beruf?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Tätigkeit“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Tätigkeit“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Muttersprache“.",
+          "answers": [
+            "Was ist Ihre Muttersprache?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Muttersprache“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Sprachen“.",
+          "answers": [
+            "Welche Sprachen sprechen Sie noch?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Sprachen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Hobbys“.",
+          "answers": [
+            "Was machen Sie gern?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Hobbys“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "a · Name",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "a · Wohnort",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "a · Adresse",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "a · Familienstand",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "a · Beruf",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "a · Tätigkeit",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "a · Muttersprache",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "a · Sprachen",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "a · Hobbys",
+          "indices": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "k3-a4-p51-407": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „das Bier“.",
+          "answers": [
+            "Was kostet das Bier?",
+            "Wie viel kostet das Bier?",
+            "Wie teuer ist das Bier?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: das Bier.",
+          "answers": [
+            "Das Bier kostet 2,80 Euro.",
+            "2,80 Euro"
+          ],
+          "answerFormat": "price",
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „der Tee“.",
+          "answers": [
+            "Was kostet der Tee?",
+            "Wie viel kostet der Tee?",
+            "Wie teuer ist der Tee?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: der Tee.",
+          "answers": [
+            "Der Tee kostet 1,80 Euro.",
+            "1,80 Euro"
+          ],
+          "answerFormat": "price",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „die Suppe / die Suppe des Tages“.",
+          "answers": [
+            "Was kostet die Suppe?",
+            "Wie viel kostet die Suppe?",
+            "Wie teuer ist die Suppe?",
+            "Was kostet die Suppe des Tages?",
+            "Wie viel kostet die Suppe des Tages?",
+            "Wie teuer ist die Suppe des Tages?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: die Suppe / die Suppe des Tages.",
+          "answers": [
+            "Die Suppe kostet 4,10 Euro.",
+            "4,10 Euro",
+            "Die Suppe des Tages kostet 4,10 Euro."
+          ],
+          "answerFormat": "price",
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „die Cola / die Limonade“.",
+          "answers": [
+            "Was kostet die Cola?",
+            "Wie viel kostet die Cola?",
+            "Wie teuer ist die Cola?",
+            "Was kostet die Limonade?",
+            "Wie viel kostet die Limonade?",
+            "Wie teuer ist die Limonade?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: die Cola / die Limonade.",
+          "answers": [
+            "Die Cola kostet 2,60 Euro.",
+            "2,60 Euro",
+            "Die Limonade kostet 2,60 Euro."
+          ],
+          "answerFormat": "price",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „das Brötchen / das Brötchen mit Käse“.",
+          "answers": [
+            "Was kostet das Brötchen?",
+            "Wie viel kostet das Brötchen?",
+            "Wie teuer ist das Brötchen?",
+            "Was kostet das Brötchen mit Käse?",
+            "Wie viel kostet das Brötchen mit Käse?",
+            "Wie teuer ist das Brötchen mit Käse?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: das Brötchen / das Brötchen mit Käse.",
+          "answers": [
+            "Das Brötchen kostet 3,20 Euro.",
+            "3,20 Euro",
+            "Das Brötchen mit Käse kostet 3,20 Euro."
+          ],
+          "answerFormat": "price",
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „der Saft / der Orangensaft“.",
+          "answers": [
+            "Was kostet der Saft?",
+            "Wie viel kostet der Saft?",
+            "Wie teuer ist der Saft?",
+            "Was kostet der Orangensaft?",
+            "Wie viel kostet der Orangensaft?",
+            "Wie teuer ist der Orangensaft?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: der Saft / der Orangensaft.",
+          "answers": [
+            "Der Saft kostet 2,70 Euro.",
+            "2,70 Euro",
+            "Der Orangensaft kostet 2,70 Euro."
+          ],
+          "answerFormat": "price",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „der Kuchen / das Stück Kuchen / der Schokoladenkuchen / der Käsekuchen“.",
+          "answers": [
+            "Was kostet der Kuchen?",
+            "Wie viel kostet der Kuchen?",
+            "Wie teuer ist der Kuchen?",
+            "Was kostet das Stück Kuchen?",
+            "Wie viel kostet das Stück Kuchen?",
+            "Wie teuer ist das Stück Kuchen?",
+            "Was kostet der Schokoladenkuchen?",
+            "Wie viel kostet der Schokoladenkuchen?",
+            "Wie teuer ist der Schokoladenkuchen?",
+            "Was kostet der Käsekuchen?",
+            "Wie viel kostet der Käsekuchen?",
+            "Wie teuer ist der Käsekuchen?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: der Kuchen / das Stück Kuchen / der Schokoladenkuchen / der Käsekuchen.",
+          "answers": [
+            "Der Kuchen kostet 2,80 Euro.",
+            "2,80 Euro",
+            "Der Kuchen kostet 2,60 Euro.",
+            "2,60 Euro",
+            "Das Stück Kuchen kostet 2,80 Euro.",
+            "Das Stück Kuchen kostet 2,60 Euro.",
+            "Der Schokoladenkuchen kostet 2,80 Euro.",
+            "Der Käsekuchen kostet 2,60 Euro."
+          ],
+          "answerFormat": "price",
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „das Wasser / das Mineralwasser“.",
+          "answers": [
+            "Was kostet das Wasser?",
+            "Wie viel kostet das Wasser?",
+            "Wie teuer ist das Wasser?",
+            "Was kostet das Mineralwasser?",
+            "Wie viel kostet das Mineralwasser?",
+            "Wie teuer ist das Mineralwasser?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: das Wasser / das Mineralwasser.",
+          "answers": [
+            "Das Wasser kostet 2,60 Euro.",
+            "2,60 Euro",
+            "Das Mineralwasser kostet 2,60 Euro."
+          ],
+          "answerFormat": "price",
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „die Currywurst“.",
+          "answers": [
+            "Was kostet die Currywurst?",
+            "Wie viel kostet die Currywurst?",
+            "Wie teuer ist die Currywurst?"
+          ],
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Nennen Sie den Preis auf der Speisekarte: die Currywurst.",
+          "answers": [
+            "Die Currywurst kostet 3,90 Euro.",
+            "3,90 Euro"
+          ],
+          "answerFormat": "price",
+          "turn": "A · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Nr. 1 · das Bier",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Nr. 2 · der Tee",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Nr. 3 · die Suppe / die Suppe des Tages",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Nr. 4 · die Cola / die Limonade",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Nr. 5 · das Brötchen / das Brötchen mit Käse",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Nr. 6 · der Saft / der Orangensaft",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Nr. 7 · der Kuchen / das Stück Kuchen / der Schokoladenkuchen / der Käsekuchen",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Nr. 8 · das Wasser / das Mineralwasser",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "Nr. 9 · die Currywurst",
+          "indices": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "k4-a13-p78-633": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „schwimmen“.",
+          "answers": [
+            "Kannst du gut schwimmen?",
+            "Können Sie gut schwimmen?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „schwimmen“.",
+          "answers": [
+            "Ja, ich kann gut schwimmen.",
+            "Ja, ich kann sehr gut schwimmen.",
+            "Nein, ich kann nicht gut schwimmen.",
+            "Nein, ich kann nicht so gut schwimmen."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Fußball spielen“.",
+          "answers": [
+            "Kannst du gut Fußball spielen?",
+            "Können Sie gut Fußball spielen?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Fußball spielen“.",
+          "answers": [
+            "Ja, ich kann gut Fußball spielen.",
+            "Ja, ich kann sehr gut Fußball spielen.",
+            "Nein, ich kann nicht gut Fußball spielen.",
+            "Nein, ich kann nicht so gut Fußball spielen."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Gitarre spielen“.",
+          "answers": [
+            "Kannst du gut Gitarre spielen?",
+            "Können Sie gut Gitarre spielen?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Gitarre spielen“.",
+          "answers": [
+            "Ja, ich kann gut Gitarre spielen.",
+            "Ja, ich kann sehr gut Gitarre spielen.",
+            "Nein, ich kann nicht gut Gitarre spielen.",
+            "Nein, ich kann nicht so gut Gitarre spielen."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Englisch sprechen“.",
+          "answers": [
+            "Kannst du gut Englisch sprechen?",
+            "Können Sie gut Englisch sprechen?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Englisch sprechen“.",
+          "answers": [
+            "Ja, ich kann gut Englisch sprechen.",
+            "Ja, ich kann sehr gut Englisch sprechen.",
+            "Nein, ich kann nicht gut Englisch sprechen.",
+            "Nein, ich kann nicht so gut Englisch sprechen."
+          ],
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „tanzen“.",
+          "answers": [
+            "Kannst du gut tanzen?",
+            "Können Sie gut tanzen?"
+          ],
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „tanzen“.",
+          "answers": [
+            "Ja, ich kann gut tanzen.",
+            "Ja, ich kann sehr gut tanzen.",
+            "Nein, ich kann nicht gut tanzen.",
+            "Nein, ich kann nicht so gut tanzen."
+          ],
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "schwimmen",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Fußball spielen",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gitarre spielen",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Englisch sprechen",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "tanzen",
+          "indices": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    "k1-a12-p14-55": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was machst du gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was machst du gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was machst du gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "k5-a4-p96-57": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was isst du am liebsten?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was isst du oft oder viel?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was isst du selten oder wenig?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was magst du nicht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was isst du am liebsten?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was isst du oft oder viel?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was isst du selten oder wenig?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was magst du nicht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was isst du am liebsten?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was isst du oft oder viel?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was isst du selten oder wenig?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was magst du nicht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ]
+    },
+    "k5-a2-p94-330": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was trinkt man in deinem Heimatland zum Frühstück, mittags und abends?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trinkst du gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was trinkt man in deinem Heimatland zum Frühstück, mittags und abends?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trinkst du gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was trinkt man in deinem Heimatland zum Frühstück, mittags und abends?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trinkst du gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    "k6-a10-p119-58": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was hast du letzte Woche gemacht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was hast du letzte Woche gemacht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was hast du letzte Woche gemacht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "k7-a4-p135-204": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Mit welchen Verkehrsmitteln fährst du täglich, oft, am Wochenende oder manchmal?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Womit fährst du in den Urlaub?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Mit welchem Verkehrsmittel fährst du am liebsten?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Mit welchen Verkehrsmitteln fährst du täglich, oft, am Wochenende oder manchmal?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Womit fährst du in den Urlaub?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Mit welchem Verkehrsmittel fährst du am liebsten?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Mit welchen Verkehrsmitteln fährst du täglich, oft, am Wochenende oder manchmal?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Womit fährst du in den Urlaub?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Mit welchem Verkehrsmittel fährst du am liebsten?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "k7-a19-p142-408": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Wann willst du in den Urlaub fahren?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wohin willst du fahren?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie lange willst du bleiben?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was willst du im Urlaub machen?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Wann willst du in den Urlaub fahren?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wohin willst du fahren?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie lange willst du bleiben?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was willst du im Urlaub machen?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Wann willst du in den Urlaub fahren?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wohin willst du fahren?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie lange willst du bleiben?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was willst du im Urlaub machen?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ]
+    },
+    "k8-a6-p156-489": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was trägst du gern oder nicht so gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was ist dein Lieblingskleidungsstück?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du an der Uni oder im Büro?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du im Sommer und im Winter?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du zu Hause?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Welche Farben magst du, welche nicht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was trägst du gern oder nicht so gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was ist dein Lieblingskleidungsstück?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du an der Uni oder im Büro?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du im Sommer und im Winter?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du zu Hause?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Welche Farben magst du, welche nicht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was trägst du gern oder nicht so gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was ist dein Lieblingskleidungsstück?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du an der Uni oder im Büro?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du im Sommer und im Winter?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was trägst du zu Hause?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Welche Farben magst du, welche nicht?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    "k9-a5-p176-293": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was sind deine wichtigsten Tätigkeiten am Arbeitsplatz, an der Universität oder in der Ausbildung?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was musst du fast jeden Tag machen?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Welche Tätigkeiten magst du?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was machst du nicht so gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wo gibt es manchmal Probleme? Was ist schon einmal schiefgegangen?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was sind deine wichtigsten Tätigkeiten am Arbeitsplatz, an der Universität oder in der Ausbildung?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was musst du fast jeden Tag machen?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Welche Tätigkeiten magst du?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was machst du nicht so gern?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wo gibt es manchmal Probleme? Was ist schon einmal schiefgegangen?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "k10-a2-p194-231": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was machst du in deiner Freizeit?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was machst du in deiner Freizeit?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Was machst du in deiner Freizeit?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "k11-a8-p218-55": {
+      "fields": [
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Wo wohnst du?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie viele Personen wohnen in deinem Haushalt?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie viele Zimmer hat deine Wohnung oder dein Haus?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Welche Zimmer sind das?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Hast du ein Lieblingszimmer oder einen Lieblingsort?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was hat deine Wohnung oder dein Haus noch?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Wo wohnst du?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie viele Personen wohnen in deinem Haushalt?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie viele Zimmer hat deine Wohnung oder dein Haus?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Welche Zimmer sind das?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Hast du ein Lieblingszimmer oder einen Lieblingsort?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was hat deine Wohnung oder dein Haus noch?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie heißt die befragte Person?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Name"
+        },
+        {
+          "prompt": "Wo wohnst du?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie viele Personen wohnen in deinem Haushalt?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Wie viele Zimmer hat deine Wohnung oder dein Haus?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Welche Zimmer sind das?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Hast du ein Lieblingszimmer oder einen Lieblingsort?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        },
+        {
+          "prompt": "Was hat deine Wohnung oder dein Haus noch?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Interview · Person 1",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Interview · Person 2",
+          "indices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Interview · Person 3",
+          "indices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    "k4-a20-manual": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „einkaufen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „einkaufen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Wochenende“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Wochenende“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Mittagspause“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Mittagspause“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Sport“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Sport“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „fernsehen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „fernsehen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „kochen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „kochen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Karte 1 · einkaufen",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Karte 2 · Wochenende",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Karte 3 · Mittagspause",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Karte 4 · Sport",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Karte 5 · fernsehen",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Karte 6 · kochen",
+          "indices": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "k5-a16-p101-419": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Lieblingsrestaurant“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Lieblingsrestaurant“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Gemüse“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Gemüse“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „abends“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „abends“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Fisch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Fisch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Frühstück“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Frühstück“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Sonntag“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Sonntag“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Karte 1 · Lieblingsrestaurant",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Karte 2 · Gemüse",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Karte 3 · abends",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Karte 4 · Fisch",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Karte 5 · Frühstück",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Karte 6 · Sonntag",
+          "indices": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "k8-a17-p164-401": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „online“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „online“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Supermarkt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Supermarkt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „oft“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „oft“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „wann“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „wann“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Schuhe“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Schuhe“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Filme“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Filme“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Karte 1 · online",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Karte 2 · Supermarkt",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Karte 3 · oft",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Karte 4 · wann",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Karte 5 · Schuhe",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Karte 6 · Filme",
+          "indices": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "k10-a20-p204-403": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Lieblingshobby“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Lieblingshobby“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Sport“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Sport“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Internet“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Internet“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Fußball“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Fußball“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „abends“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „abends“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Restaurant“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Restaurant“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Karte 1 · Lieblingshobby",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Karte 2 · Sport",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Karte 3 · Internet",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Karte 4 · Fußball",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Karte 5 · abends",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Karte 6 · Restaurant",
+          "indices": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "exam-p261": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Sommer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Sommer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Flugzeug“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Flugzeug“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Wohin?“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Wohin?“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Österreich“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Österreich“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Urlaub“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Urlaub“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Fotos“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Fotos“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Karte 1 · Sommer",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Karte 2 · Flugzeug",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Karte 3 · Wohin?",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Karte 4 · Österreich",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Karte 5 · Urlaub",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Karte 6 · Fotos",
+          "indices": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "k5-a15-p101-61": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Wasser“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Wasser“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Salz und Pfeffer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Salz und Pfeffer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Milch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Milch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Kuchen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Kuchen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Kaffee“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Kaffee“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Schokolade“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Schokolade“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Karte 1 · Wasser",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Karte 2 · Salz und Pfeffer",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Karte 3 · Milch",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Karte 4 · Kuchen",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Karte 5 · Kaffee",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Karte 6 · Schokolade",
+          "indices": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "k11-a22-p226-388": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Kuchen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Kuchen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Laptop“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Laptop“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Tasche“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Tasche“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Wörterbuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Wörterbuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Geld“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Geld“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Uhrzeit“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Uhrzeit“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Karte 1 · Kuchen",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Karte 2 · Laptop",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Karte 3 · Tasche",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Karte 4 · Wörterbuch",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Karte 5 · Geld",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Karte 6 · Uhrzeit",
+          "indices": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "exam-p262": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Kalender“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Kalender“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Telefon“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Telefon“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Geld“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Geld“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Schokolade“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Schokolade“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Stift“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Stift“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Kuchen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Kuchen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Auto“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Auto“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Computer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Computer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Bier“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Bier“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Drucker“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Drucker“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Wörterbuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Wörterbuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Reaktion"
+        },
+        {
+          "prompt": "Formulieren Sie eine Bitte zur Karte „Handy“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Bitte"
+        },
+        {
+          "prompt": "Reagieren Sie auf die Bitte zu „Handy“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Reaktion"
+        }
+      ],
+      "dialogues": [
+        {
+          "title": "Karte 1 · Kalender",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Karte 2 · Telefon",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Karte 3 · Geld",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Karte 4 · Schokolade",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Karte 5 · Stift",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Karte 6 · Kuchen",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Karte 7 · Auto",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Karte 8 · Computer",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "Karte 9 · Bier",
+          "indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "title": "Karte 10 · Drucker",
+          "indices": [
+            18,
+            19
+          ]
+        },
+        {
+          "title": "Karte 11 · Wörterbuch",
+          "indices": [
+            20,
+            21
+          ]
+        },
+        {
+          "title": "Karte 12 · Handy",
+          "indices": [
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    "k1-a3-p10-313": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Name und Herkunft“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Name und Herkunft“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Name und Herkunft",
+          "indices": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "k1-a16-p15-368": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Sprachen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Sprachen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Name",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Sprachen",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "k2-a3-p28-617": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Tätigkeiten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Tätigkeiten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Beruf",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Tätigkeiten",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "k2-a4-p29-54": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Begrüßung und Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Begrüßung und Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Herkunft“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Herkunft“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Wohnort“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Wohnort“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Beruf und Tätigkeiten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Beruf und Tätigkeiten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Sprachen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Sprachen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Begrüßung und Name",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Herkunft",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · Wohnort",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Gespräch · Beruf und Tätigkeiten",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Gespräch · Sprachen",
+          "indices": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    "k2-a11-p32-545": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Computer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Computer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Brille“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Brille“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Kalender“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Kalender“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Bildschirm“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Bildschirm“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Drucker“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Drucker“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Stift“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Stift“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Tasse“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Tasse“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Kaffeemaschine“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Kaffeemaschine“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Telefon“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Telefon“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Schreibtisch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Schreibtisch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Handy“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Handy“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Regenschirm“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Regenschirm“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Laptop“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Laptop“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Lampe“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Lampe“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Computer",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Brille",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · Kalender",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Gespräch · Bildschirm",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Gespräch · Drucker",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Gespräch · Stift",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Gespräch · Tasse",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Gespräch · Kaffeemaschine",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "Gespräch · Telefon",
+          "indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "title": "Gespräch · Schreibtisch",
+          "indices": [
+            18,
+            19
+          ]
+        },
+        {
+          "title": "Gespräch · Handy",
+          "indices": [
+            20,
+            21
+          ]
+        },
+        {
+          "title": "Gespräch · Regenschirm",
+          "indices": [
+            22,
+            23
+          ]
+        },
+        {
+          "title": "Gespräch · Laptop",
+          "indices": [
+            24,
+            25
+          ]
+        },
+        {
+          "title": "Gespräch · Lampe",
+          "indices": [
+            26,
+            27
+          ]
+        }
+      ]
+    },
+    "k3-a3-p51-56": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Bestellung“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Bestellung“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Milch und Zucker“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Milch und Zucker“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „weitere Getränke“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „weitere Getränke“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Bestellung bestätigen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Bestellung bestätigen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Käsekuchen und Preis“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Käsekuchen und Preis“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „bezahlen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „bezahlen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Bestellung",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Milch und Zucker",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · weitere Getränke",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Gespräch · Bestellung bestätigen",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Gespräch · Käsekuchen und Preis",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Gespräch · bezahlen",
+          "indices": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "k3-a16-p59-545": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „freies Zimmer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „freies Zimmer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Einzelzimmer oder Doppelzimmer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Einzelzimmer oder Doppelzimmer“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Zahl der Nächte“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Zahl der Nächte“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „WLAN“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „WLAN“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Preis pro Nacht“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Preis pro Nacht“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Frühstück“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Frühstück“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Zahlungsart“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Zahlungsart“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „persönliche Angaben“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „persönliche Angaben“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · freies Zimmer",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Einzelzimmer oder Doppelzimmer",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · Zahl der Nächte",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Gespräch · WLAN",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Gespräch · Preis pro Nacht",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Gespräch · Frühstück",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Gespräch · Zahlungsart",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Gespräch · persönliche Angaben",
+          "indices": [
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    "k4-a7-p75-472": {
+      "fields": [
+        {
+          "prompt": "Fragen Sie, was die andere Person am Montag macht.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie für Montag und fragen Sie zurück.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie, was die andere Person am Dienstag macht.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie für Dienstag und fragen Sie zurück.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie, was die andere Person am Mittwoch macht.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie für Mittwoch und fragen Sie zurück.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie, was die andere Person am Donnerstag macht.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie für Donnerstag und fragen Sie zurück.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie, was die andere Person am Freitag macht.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie für Freitag und fragen Sie zurück.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie, was die andere Person am Samstag macht.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie für Samstag und fragen Sie zurück.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie, was die andere Person am Sonntag macht.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie für Sonntag und fragen Sie zurück.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Was machen Sie selbst am Montag?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie nach freier Zeit am Montag.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Sagen Sie, ob Sie am Montag Zeit haben.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Was machen Sie selbst am Dienstag?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie nach freier Zeit am Dienstag.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Sagen Sie, ob Sie am Dienstag Zeit haben.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Was machen Sie selbst am Mittwoch?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie nach freier Zeit am Mittwoch.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Sagen Sie, ob Sie am Mittwoch Zeit haben.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Was machen Sie selbst am Donnerstag?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie nach freier Zeit am Donnerstag.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Sagen Sie, ob Sie am Donnerstag Zeit haben.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Was machen Sie selbst am Freitag?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie nach freier Zeit am Freitag.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Sagen Sie, ob Sie am Freitag Zeit haben.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Was machen Sie selbst am Samstag?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie nach freier Zeit am Samstag.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Sagen Sie, ob Sie am Samstag Zeit haben.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Was machen Sie selbst am Sonntag?",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Antwort"
+        },
+        {
+          "prompt": "Fragen Sie nach freier Zeit am Sonntag.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Sagen Sie, ob Sie am Sonntag Zeit haben.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Montag",
+          "indices": [
+            0,
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "title": "Gespräch · Dienstag",
+          "indices": [
+            2,
+            3,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "title": "Gespräch · Mittwoch",
+          "indices": [
+            4,
+            5,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "title": "Gespräch · Donnerstag",
+          "indices": [
+            6,
+            7,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "title": "Gespräch · Freitag",
+          "indices": [
+            8,
+            9,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "title": "Gespräch · Samstag",
+          "indices": [
+            10,
+            11,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "title": "Gespräch · Sonntag",
+          "indices": [
+            12,
+            13,
+            32,
+            33,
+            34
+          ]
+        }
+      ]
+    },
+    "k4-a11-p77-597": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „gemeinsame Aktivität vorschlagen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „gemeinsame Aktivität vorschlagen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „anderen Tag vereinbaren“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „anderen Tag vereinbaren“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · gemeinsame Aktivität vorschlagen",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · anderen Tag vereinbaren",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "k4-a23-p84-55": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Anruf und Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Anruf und Name“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Anliegen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Anliegen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Termin finden“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Termin finden“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Telefonnummer und Rückruf“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Telefonnummer und Rückruf“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Anruf und Name",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Anliegen",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · Termin finden",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Gespräch · Telefonnummer und Rückruf",
+          "indices": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "k5-a19-p102-582": {
+      "fields": [
+        {
+          "prompt": "Begrüßen Sie den Gast am Telefon.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Restaurant"
+        },
+        {
+          "prompt": "Bitten Sie um eine Tischreservierung.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Gast"
+        },
+        {
+          "prompt": "Fragen Sie nach Tag und Uhrzeit.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Restaurant"
+        },
+        {
+          "prompt": "Nennen Sie einen Tag und eine Uhrzeit.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Gast"
+        },
+        {
+          "prompt": "Fragen Sie nach der Anzahl der Personen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Restaurant"
+        },
+        {
+          "prompt": "Sagen Sie, für wie viele Personen der Tisch ist.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Gast"
+        },
+        {
+          "prompt": "Fragen Sie nach dem Namen und bitten Sie um die Schreibweise.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Restaurant"
+        },
+        {
+          "prompt": "Nennen und buchstabieren Sie Ihren Namen.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Gast"
+        },
+        {
+          "prompt": "Bestätigen Sie die Reservierung und verabschieden Sie sich.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Restaurant"
+        },
+        {
+          "prompt": "Bedanken und verabschieden Sie sich.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Gast"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Tisch reservieren",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Tag und Uhrzeit",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · Anzahl der Personen",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Gespräch · Name und Buchstabieren",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Gespräch · Reservierung bestätigen",
+          "indices": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    "k7-a10-p138-223": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Verkehrsmittel auf dem Weg zur Arbeit, zur Schule oder in den Urlaub“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Verkehrsmittel auf dem Weg zur Arbeit, zur Schule oder in den Urlaub“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Tätigkeiten unterwegs“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Tätigkeiten unterwegs“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Verkehrsmittel auf dem Weg zur Arbeit, zur Schule oder in den Urlaub",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Tätigkeiten unterwegs",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "k8-a4-p155-502": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Reiseziel“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Reiseziel“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Gepäck“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Gepäck“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Grund für die Auswahl“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Grund für die Auswahl“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Reiseziel",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Gepäck",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · Grund für die Auswahl",
+          "indices": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "k9-a2-p174-603": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „ein Protokoll schreiben“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „ein Protokoll schreiben“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „E-Mails beantworten und weiterleiten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „E-Mails beantworten und weiterleiten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „viele Telefongespräche führen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „viele Telefongespräche führen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Termine vereinbaren“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Termine vereinbaren“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „ein Referat oder einen Vortrag halten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „ein Referat oder einen Vortrag halten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „mit Mitarbeitern oder Freunden sprechen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „mit Mitarbeitern oder Freunden sprechen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Dokumente kopieren oder ausdrucken“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Dokumente kopieren oder ausdrucken“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Gäste vom Bahnhof oder Flughafen abholen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Gäste vom Bahnhof oder Flughafen abholen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „ein Projekt präsentieren“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „ein Projekt präsentieren“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · ein Protokoll schreiben",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · E-Mails beantworten und weiterleiten",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · viele Telefongespräche führen",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Gespräch · Termine vereinbaren",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Gespräch · ein Referat oder einen Vortrag halten",
+          "indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Gespräch · mit Mitarbeitern oder Freunden sprechen",
+          "indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Gespräch · Dokumente kopieren oder ausdrucken",
+          "indices": [
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Gespräch · Gäste vom Bahnhof oder Flughafen abholen",
+          "indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "title": "Gespräch · ein Projekt präsentieren",
+          "indices": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    "k10-a7-p197-59": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Tätigkeiten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Tätigkeiten“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Hobbys“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Hobbys“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Tätigkeiten",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Hobbys",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "k11-a15-p222-283": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Weg auf dem Stadtplan“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Weg auf dem Stadtplan“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Haltestelle und Richtung“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Haltestelle und Richtung“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Weg auf dem Stadtplan",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Haltestelle und Richtung",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "k11-a17-p224-59": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Hausarbeit gern machen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Hausarbeit gern machen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Hausarbeit nicht gern machen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Hausarbeit nicht gern machen“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Aufgaben im Haushalt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Aufgaben im Haushalt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Verbote im Haus“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Verbote im Haus“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Gespräch · Hausarbeit gern machen",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Gespräch · Hausarbeit nicht gern machen",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Gespräch · Aufgaben im Haushalt",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Gespräch · Verbote im Haus",
+          "indices": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "k3-a11-p56-487": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Lieblingsmaler, Lieblingsautor, Lieblingssänger, Lieblingsfilm, Lieblingsbuch, Lieblingsstadt oder Lieblingsmuseum“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Lieblingsmaler, Lieblingsautor, Lieblingssänger, Lieblingsfilm, Lieblingsbuch, Lieblingsstadt oder Lieblingsmuseum“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Lieblingsmaler, Lieblingsautor, Lieblingssänger, Lieblingsfilm, Lieblingsbuch, Lieblingsstadt oder Lieblingsmuseum“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Lieblingsmaler, Lieblingsautor, Lieblingssänger, Lieblingsfilm, Lieblingsbuch, Lieblingsstadt oder Lieblingsmuseum“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Lieblingsmaler, Lieblingsautor, Lieblingssänger, Lieblingsfilm, Lieblingsbuch, Lieblingsstadt oder Lieblingsmuseum“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Lieblingsmaler, Lieblingsautor, Lieblingssänger, Lieblingsfilm, Lieblingsbuch, Lieblingsstadt oder Lieblingsmuseum“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Frage 1",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Frage 2",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Frage 3",
+          "indices": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "k3-a13-p57-430": {
+      "fields": [
+        {
+          "prompt": "Formulieren Sie die Frage zu „Besuch in einer Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Besuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Eindruck von der Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Eindruck“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort auf die Rückfrage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Besuch in einer Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Besuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Eindruck von der Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Eindruck“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort auf die Rückfrage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Besuch in einer Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Besuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Eindruck von der Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Eindruck“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort auf die Rückfrage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Besuch in einer Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Besuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Eindruck von der Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Eindruck“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort auf die Rückfrage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Besuch in einer Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Besuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Eindruck von der Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Eindruck“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort auf die Rückfrage"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Besuch in einer Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "A · Frage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Besuch“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "B · Antwort"
+        },
+        {
+          "prompt": "Formulieren Sie die Frage zu „Eindruck von der Stadt“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Rückfrage"
+        },
+        {
+          "prompt": "Antworten Sie in einem ganzen Satz zu „Eindruck“.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "Antwort auf die Rückfrage"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Deutschland · Stadt 1",
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Deutschland · Stadt 2",
+          "indices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Österreich · Stadt 1",
+          "indices": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Österreich · Stadt 2",
+          "indices": [
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "title": "die Schweiz · Stadt 1",
+          "indices": [
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "title": "die Schweiz · Stadt 2",
+          "indices": [
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    "k8-a14-p162-57": {
+      "fields": [
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Äpfel und Birnen.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Verkäufer/in? Situation: Äpfel und Birnen.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Verkäufer/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Käse.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Verkäufer/in? Situation: Käse.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Verkäufer/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Bonbons.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Verkäufer/in? Situation: Bonbons.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Verkäufer/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Kuchen.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Verkäufer/in? Situation: Kuchen.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Verkäufer/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Blumen.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Verkäufer/in? Situation: Blumen.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Verkäufer/in"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Äpfel und Birnen",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Käse",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Bonbons",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Kuchen",
+          "indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Blumen",
+          "indices": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    "k9-a10-p179-420": {
+      "fields": [
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Internetverbindung.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundenservice? Situation: Internetverbindung.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundenservice"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Waschmaschine.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundenservice? Situation: Waschmaschine.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundenservice"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Geschirrspüler.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundenservice? Situation: Geschirrspüler.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundenservice"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundin/Kunde? Situation: Kühlschrank.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundin/Kunde"
+        },
+        {
+          "prompt": "Was sagen Sie als Kundenservice? Situation: Kühlschrank.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Kundenservice"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Internetverbindung",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Waschmaschine",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Geschirrspüler",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Kühlschrank",
+          "indices": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "k10-a10-p199-56": {
+      "fields": [
+        {
+          "prompt": "Was sagen Sie als Patient/in? Situation: Zahnschmerzen.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Patient/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Arztpraxis? Situation: Zahnschmerzen.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Arztpraxis"
+        },
+        {
+          "prompt": "Was sagen Sie als Patient/in? Situation: Probleme mit dem rechten Knie.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Patient/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Arztpraxis? Situation: Probleme mit dem rechten Knie.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Arztpraxis"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Zahnschmerzen",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Probleme mit dem rechten Knie",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "k12-a5-p238-55": {
+      "fields": [
+        {
+          "prompt": "Was sagen Sie als Anrufer/in? Situation: Neues Museum.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Anrufer/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Touristeninformation? Situation: Neues Museum.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Touristeninformation"
+        },
+        {
+          "prompt": "Was sagen Sie als Anrufer/in? Situation: Länderspiel im Olympiastadion.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Anrufer/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Touristeninformation? Situation: Länderspiel im Olympiastadion.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Touristeninformation"
+        },
+        {
+          "prompt": "Was sagen Sie als Anrufer/in? Situation: Konzert in der Philharmonie und Restaurant.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Anrufer/in"
+        },
+        {
+          "prompt": "Was sagen Sie als Touristeninformation? Situation: Konzert in der Philharmonie und Restaurant.",
+          "answers": [],
+          "multiline": true,
+          "selfReview": true,
+          "turn": "Touristeninformation"
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Neues Museum",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Länderspiel im Olympiastadion",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Konzert in der Philharmonie und Restaurant",
+          "indices": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "k12-a12-p241-56": {
+      "fields": [
+        {
+          "prompt": "Laden Sie eine Freundin oder einen Freund zu Ihrem Geburtstag ein.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "a · Einladung",
+          "multiline": true
+        },
+        {
+          "prompt": "Nehmen Sie die Einladung schriftlich an.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "b · Zusage",
+          "multiline": true
+        },
+        {
+          "prompt": "Sagen Sie schriftlich ab und nennen Sie einen Grund.",
+          "answers": [],
+          "selfReview": true,
+          "turn": "b · Absage",
+          "multiline": true
+        }
+      ],
+      "keepNotes": true,
+      "dialogues": [
+        {
+          "title": "Geburtstag · Einladung und Reaktionen",
+          "indices": [
+            0,
+            1,
+            2
           ]
         }
       ]
