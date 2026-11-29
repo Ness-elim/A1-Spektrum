@@ -35145,28 +35145,32 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "14.30 Uhr"
           ],
-          "prompt": "Welche Uhrzeit hören Sie als Erstes? Schreiben Sie sie in Ziffern."
+          "prompt": "Welche Uhrzeit hören Sie als Erstes? Schreiben Sie sie in Ziffern.",
+          "answerFormat": "time"
         },
         {
           "label": "2",
           "answers": [
             "10.15 Uhr"
           ],
-          "prompt": "Welche Uhrzeit hören Sie als Zweites? Schreiben Sie sie in Ziffern."
+          "prompt": "Welche Uhrzeit hören Sie als Zweites? Schreiben Sie sie in Ziffern.",
+          "answerFormat": "time"
         },
         {
           "label": "3",
           "answers": [
             "15.40 Uhr"
           ],
-          "prompt": "Welche Uhrzeit hören Sie als Drittes? Schreiben Sie sie in Ziffern."
+          "prompt": "Welche Uhrzeit hören Sie als Drittes? Schreiben Sie sie in Ziffern.",
+          "answerFormat": "time"
         },
         {
           "label": "4",
           "answers": [
             "13.45 Uhr"
           ],
-          "prompt": "Welche Uhrzeit hören Sie als Viertes? Schreiben Sie sie in Ziffern."
+          "prompt": "Welche Uhrzeit hören Sie als Viertes? Schreiben Sie sie in Ziffern.",
+          "answerFormat": "time"
         }
       ]
     },
@@ -35243,28 +35247,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Monate"
           ],
-          "prompt": "Ein Jahr hat 12 ___. Ergänzen Sie das Nomen im Plural."
+          "prompt": "Ein Jahr hat 12 ___. Ergänzen Sie das Nomen im Plural.",
+          "alternatives": [
+            "Ein Jahr hat 12 Monate."
+          ]
         },
         {
           "label": "52 …",
           "answers": [
             "Wochen"
           ],
-          "prompt": "Ein Jahr hat 52 ___. Ergänzen Sie das Nomen im Plural."
+          "prompt": "Ein Jahr hat 52 ___. Ergänzen Sie das Nomen im Plural.",
+          "alternatives": [
+            "Ein Jahr hat 52 Wochen."
+          ]
         },
         {
           "label": "525 600 …",
           "answers": [
             "Minuten"
           ],
-          "prompt": "Ein Jahr hat 525 600 ___. Ergänzen Sie das Nomen im Plural."
+          "prompt": "Ein Jahr hat 525 600 ___. Ergänzen Sie das Nomen im Plural.",
+          "alternatives": [
+            "Ein Jahr hat 525 600 Minuten."
+          ]
         },
         {
           "label": "31 536 000 …",
           "answers": [
             "Sekunden"
           ],
-          "prompt": "Ein Jahr hat 31 536 000 ___. Ergänzen Sie das Nomen im Plural."
+          "prompt": "Ein Jahr hat 31 536 000 ___. Ergänzen Sie das Nomen im Plural.",
+          "alternatives": [
+            "Ein Jahr hat 31 536 000 Sekunden."
+          ]
         }
       ]
     },
@@ -35275,21 +35291,30 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Um 8.30 Uhr frühstückt sie"
           ],
-          "prompt": "Was macht Anna? 8.30 Uhr · frühstücken. Bilden Sie einen Satz."
+          "prompt": "Was macht Anna? 8.30 Uhr · frühstücken. Bilden Sie einen Satz.",
+          "alternatives": [
+            "Sie frühstückt um 8.30 Uhr"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Um 9.00 Uhr fährt sie ins Büro"
           ],
-          "prompt": "Was macht Anna? 9.00 Uhr · ins Büro fahren. Bilden Sie einen Satz."
+          "prompt": "Was macht Anna? 9.00 Uhr · ins Büro fahren. Bilden Sie einen Satz.",
+          "alternatives": [
+            "Sie fährt um 9.00 Uhr ins Büro"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Von 9.30 Uhr bis 18.00 Uhr arbeitet sie"
           ],
-          "prompt": "Was macht Anna? 9.30 bis 18.00 Uhr · arbeiten. Bilden Sie einen Satz."
+          "prompt": "Was macht Anna? 9.30 bis 18.00 Uhr · arbeiten. Bilden Sie einen Satz.",
+          "alternatives": [
+            "Sie arbeitet von 9.30 Uhr bis 18.00 Uhr"
+          ]
         },
         {
           "label": "4",
@@ -35317,28 +35342,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Um 12.00 Uhr macht sie Pause"
           ],
-          "prompt": "Was macht Anna? 12.00 Uhr · Pause machen. Bilden Sie einen Satz."
+          "prompt": "Was macht Anna? 12.00 Uhr · Pause machen. Bilden Sie einen Satz.",
+          "alternatives": [
+            "Sie macht um 12.00 Uhr Pause"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "Nachmittags präsentiert sie ein Projekt"
           ],
-          "prompt": "Was macht Anna? nachmittags · ein Projekt präsentieren. Bilden Sie einen Satz."
+          "prompt": "Was macht Anna? nachmittags · ein Projekt präsentieren. Bilden Sie einen Satz.",
+          "alternatives": [
+            "Sie präsentiert nachmittags ein Projekt"
+          ]
         },
         {
           "label": "9",
           "answers": [
             "Abends sieht sie fern"
           ],
-          "prompt": "Was macht Anna? abends · fernsehen. Bilden Sie einen Satz."
+          "prompt": "Was macht Anna? abends · fernsehen. Bilden Sie einen Satz.",
+          "alternatives": [
+            "Sie sieht abends fern"
+          ]
         },
         {
           "label": "10",
           "answers": [
             "Um 23.00 Uhr geht sie ins Bett"
           ],
-          "prompt": "Was macht Anna? 23.00 Uhr · ins Bett gehen. Bilden Sie einen Satz."
+          "prompt": "Was macht Anna? 23.00 Uhr · ins Bett gehen. Bilden Sie einen Satz.",
+          "alternatives": [
+            "Sie geht um 23.00 Uhr ins Bett"
+          ]
         }
       ]
     },
@@ -35448,7 +35485,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wir gehen heute nicht ins Restaurant"
           ],
-          "prompt": "Bilden Sie einen Satz: wir · ins Restaurant · heute · gehen · nicht"
+          "prompt": "Bilden Sie einen Satz: wir · ins Restaurant · heute · gehen · nicht",
+          "alternatives": [
+            "Heute gehen wir nicht ins Restaurant"
+          ]
         },
         {
           "label": "3",
@@ -35475,7 +35515,16 @@ window.SPEKTRUM_BANKS={
             "nehme",
             "trinke"
           ],
-          "prompt": "Ich ___ ein Mineralwasser ohne Sprudel."
+          "prompt": "Ich ___ ein Mineralwasser ohne Sprudel.",
+          "alternatives": [
+            "Ich möchte ein Mineralwasser ohne Sprudel.",
+            "Ich nehme ein Mineralwasser ohne Sprudel.",
+            "Ich trinke ein Mineralwasser ohne Sprudel.",
+            "bestelle",
+            "Ich bestelle ein Mineralwasser ohne Sprudel.",
+            "hätte gern",
+            "Ich hätte gern ein Mineralwasser ohne Sprudel."
+          ]
         },
         {
           "label": "2",
@@ -35484,7 +35533,16 @@ window.SPEKTRUM_BANKS={
             "esse",
             "möchte"
           ],
-          "prompt": "Ich ___ als Vorspeise die Tomatensuppe."
+          "prompt": "Ich ___ als Vorspeise die Tomatensuppe.",
+          "alternatives": [
+            "Ich nehme als Vorspeise die Tomatensuppe.",
+            "Ich esse als Vorspeise die Tomatensuppe.",
+            "Ich möchte als Vorspeise die Tomatensuppe.",
+            "bestelle",
+            "Ich bestelle als Vorspeise die Tomatensuppe.",
+            "wähle",
+            "Ich wähle als Vorspeise die Tomatensuppe."
+          ]
         },
         {
           "label": "3",
@@ -35493,7 +35551,14 @@ window.SPEKTRUM_BANKS={
             "nehme",
             "möchte"
           ],
-          "prompt": "Ich ___ Nudeln mit Hühnerfleisch."
+          "prompt": "Ich ___ Nudeln mit Hühnerfleisch.",
+          "alternatives": [
+            "Ich esse Nudeln mit Hühnerfleisch.",
+            "Ich nehme Nudeln mit Hühnerfleisch.",
+            "Ich möchte Nudeln mit Hühnerfleisch.",
+            "bestelle",
+            "Ich bestelle Nudeln mit Hühnerfleisch."
+          ]
         },
         {
           "label": "4",
@@ -35503,7 +35568,13 @@ window.SPEKTRUM_BANKS={
             "Isst",
             "Nimmst"
           ],
-          "prompt": "___ du keine Vorspeise?"
+          "prompt": "___ du keine Vorspeise?",
+          "alternatives": [
+            "Magst du keine Vorspeise?",
+            "Möchtest du keine Vorspeise?",
+            "Isst du keine Vorspeise?",
+            "Nimmst du keine Vorspeise?"
+          ]
         }
       ]
     },
@@ -35514,49 +35585,70 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Er ist in den Park gegangen"
           ],
-          "prompt": "Was hat Adam gestern gemacht? (in den Park)"
+          "prompt": "Was hat Adam gestern gemacht? (in den Park)",
+          "alternatives": [
+            "Adam ist in den Park gegangen"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Er hat ein Brötchen gegessen"
           ],
-          "prompt": "Was hat Adam gegessen? (ein Brötchen)"
+          "prompt": "Was hat Adam gegessen? (ein Brötchen)",
+          "alternatives": [
+            "Adam hat ein Brötchen gegessen"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Er hat einen Bericht gelesen"
           ],
-          "prompt": "Was hat er gelesen? (Bericht)"
+          "prompt": "Was hat er gelesen? (Bericht)",
+          "alternatives": [
+            "Adam hat einen Bericht gelesen"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Er hat Kaffee getrunken"
           ],
-          "prompt": "Was hat er getrunken? (Kaffee)"
+          "prompt": "Was hat er getrunken? (Kaffee)",
+          "alternatives": [
+            "Adam hat Kaffee getrunken"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Er hat mit Lisa gesprochen"
           ],
-          "prompt": "Mit wem hat er gesprochen? (mit Lisa)"
+          "prompt": "Mit wem hat er gesprochen? (mit Lisa)",
+          "alternatives": [
+            "Adam hat mit Lisa gesprochen"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Er hat für eine Prüfung gelernt"
           ],
-          "prompt": "Wofür hat Adam gelernt? (für eine Prüfung)"
+          "prompt": "Wofür hat Adam gelernt? (für eine Prüfung)",
+          "alternatives": [
+            "Adam hat für eine Prüfung gelernt"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "Er hat gut geschlafen"
           ],
-          "prompt": "Wie hat er geschlafen? (gut)"
+          "prompt": "Wie hat er geschlafen? (gut)",
+          "alternatives": [
+            "Adam hat gut geschlafen"
+          ]
         }
       ]
     },
@@ -35567,63 +35659,90 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "war"
           ],
-          "prompt": "Mein Wochenende ___ prima. (sein)"
+          "prompt": "Mein Wochenende ___ prima. (sein)",
+          "alternatives": [
+            "Mein Wochenende war prima."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "besucht"
           ],
-          "prompt": "Ich habe Franz in München ___. (besuchen)"
+          "prompt": "Ich habe Franz in München ___. (besuchen)",
+          "alternatives": [
+            "Ich habe Franz in München besucht."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "gespielt"
           ],
-          "prompt": "Wir haben am Samstag drei Stunden Fußball ___. (spielen)"
+          "prompt": "Wir haben am Samstag drei Stunden Fußball ___. (spielen)",
+          "alternatives": [
+            "Wir haben am Samstag drei Stunden Fußball gespielt."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "hatten"
           ],
-          "prompt": "Wir ___ großen Spaß. (haben)"
+          "prompt": "Wir ___ großen Spaß. (haben)",
+          "alternatives": [
+            "Wir hatten großen Spaß."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "ferngesehen"
           ],
-          "prompt": "Am Abend haben wir ___. (fernsehen)"
+          "prompt": "Am Abend haben wir ___. (fernsehen)",
+          "alternatives": [
+            "Am Abend haben wir ferngesehen."
+          ]
         },
         {
           "label": "6",
           "answers": [
             "geschlafen"
           ],
-          "prompt": "Am Sonntag haben wir lange ___. (schlafen)"
+          "prompt": "Am Sonntag haben wir lange ___. (schlafen)",
+          "alternatives": [
+            "Am Sonntag haben wir lange geschlafen."
+          ]
         },
         {
           "label": "7",
           "answers": [
             "gegessen"
           ],
-          "prompt": "Mittags haben wir in einem spanischen Restaurant ___. (essen)"
+          "prompt": "Mittags haben wir in einem spanischen Restaurant ___. (essen)",
+          "alternatives": [
+            "Mittags haben wir in einem spanischen Restaurant gegessen."
+          ]
         },
         {
           "label": "8",
           "answers": [
             "gegangen"
           ],
-          "prompt": "Nachmittags sind wir ins Kino ___. (gehen)"
+          "prompt": "Nachmittags sind wir ins Kino ___. (gehen)",
+          "alternatives": [
+            "Nachmittags sind wir ins Kino gegangen."
+          ]
         },
         {
           "label": "9",
           "answers": [
             "gesehen"
           ],
-          "prompt": "Wir haben Terminator 10 ___. (sehen)"
+          "prompt": "Wir haben Terminator 10 ___. (sehen)",
+          "alternatives": [
+            "Wir haben Terminator 10 gesehen."
+          ]
         }
       ]
     },
@@ -35634,7 +35753,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Ich lerne viel und ich habe gute Noten"
           ],
-          "prompt": "Verbinden Sie mit und: ich · viel lernen + gute Noten · haben · ich"
+          "prompt": "Verbinden Sie mit und: ich · viel lernen + gute Noten · haben · ich",
+          "alternatives": [
+            "Ich lerne viel und habe gute Noten."
+          ]
         },
         {
           "label": "2",
@@ -35652,28 +35774,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "surfen"
           ],
-          "prompt": "Sie ___ im Internet."
+          "prompt": "Sie ___ im Internet.",
+          "alternatives": [
+            "Sie surfen im Internet."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "kommunizieren"
           ],
-          "prompt": "Sie ___ in sozialen Netzwerken."
+          "prompt": "Sie ___ in sozialen Netzwerken.",
+          "alternatives": [
+            "Sie kommunizieren in sozialen Netzwerken."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "unternehmen"
           ],
-          "prompt": "Sie ___ etwas mit der Familie."
+          "prompt": "Sie ___ etwas mit der Familie.",
+          "alternatives": [
+            "Sie unternehmen etwas mit der Familie."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "tun"
           ],
-          "prompt": "Sie ___ nichts."
+          "prompt": "Sie ___ nichts.",
+          "alternatives": [
+            "Sie tun nichts."
+          ]
         },
         {
           "label": "5",
@@ -35681,28 +35815,41 @@ window.SPEKTRUM_BANKS={
             "treiben",
             "machen"
           ],
-          "prompt": "Sie ___ nicht so viel Sport."
+          "prompt": "Sie ___ nicht so viel Sport.",
+          "alternatives": [
+            "Sie treiben nicht so viel Sport.",
+            "Sie machen nicht so viel Sport."
+          ]
         },
         {
           "label": "6",
           "answers": [
             "arbeiten"
           ],
-          "prompt": "Sie ___ im Garten."
+          "prompt": "Sie ___ im Garten.",
+          "alternatives": [
+            "Sie arbeiten im Garten."
+          ]
         },
         {
           "label": "7",
           "answers": [
             "fahren"
           ],
-          "prompt": "Sie ___ Rad."
+          "prompt": "Sie ___ Rad.",
+          "alternatives": [
+            "Sie fahren Rad."
+          ]
         },
         {
           "label": "8",
           "answers": [
             "gehen"
           ],
-          "prompt": "Sie ___ spazieren."
+          "prompt": "Sie ___ spazieren.",
+          "alternatives": [
+            "Sie gehen spazieren."
+          ]
         }
       ]
     },
@@ -35713,28 +35860,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Arzt"
           ],
-          "prompt": "Ich bin krank. Ich gehe zum ___"
+          "prompt": "Ich bin krank. Ich gehe zum ___",
+          "alternatives": [
+            "Ich gehe zum Arzt"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Kopfschmerzen"
           ],
-          "prompt": "Mein Kopf tut weh. Ich habe ___"
+          "prompt": "Mein Kopf tut weh. Ich habe ___",
+          "alternatives": [
+            "Ich habe Kopfschmerzen"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Apotheke"
           ],
-          "prompt": "Die Medikamente hole ich aus der ___"
+          "prompt": "Die Medikamente hole ich aus der ___",
+          "alternatives": [
+            "Die Medikamente hole ich aus der Apotheke"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Krankenversicherung"
           ],
-          "prompt": "Ich habe eine gesetzliche ___"
+          "prompt": "Ich habe eine gesetzliche ___",
+          "alternatives": [
+            "Ich habe eine gesetzliche Krankenversicherung"
+          ]
         }
       ]
     },
@@ -35799,7 +35958,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Treib keinen Sport"
           ],
-          "prompt": "Geben Sie den Tipp in der du-Form: keinen Sport treiben."
+          "prompt": "Geben Sie den Tipp in der du-Form: keinen Sport treiben.",
+          "alternatives": [
+            "Treibe keinen Sport"
+          ]
         },
         {
           "label": "5",
@@ -35827,7 +35989,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Bleib drei Tage im Bett"
           ],
-          "prompt": "Geben Sie den Tipp in der du-Form: drei Tage im Bett bleiben."
+          "prompt": "Geben Sie den Tipp in der du-Form: drei Tage im Bett bleiben.",
+          "alternatives": [
+            "Bleibe drei Tage im Bett"
+          ]
         }
       ]
     },
@@ -35838,28 +36003,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "höchsten"
           ],
-          "prompt": "hoch In Spanien ist der Anteil an Wohneigentum am ___"
+          "prompt": "hoch In Spanien ist der Anteil an Wohneigentum am ___",
+          "alternatives": [
+            "In Spanien ist der Anteil an Wohneigentum am höchsten"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "meisten"
           ],
-          "prompt": "viel Die ___ Menschen wohnen zur Miete."
+          "prompt": "viel Die ___ Menschen wohnen zur Miete.",
+          "alternatives": [
+            "Die meisten Menschen wohnen zur Miete."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "teuerste"
           ],
-          "prompt": "teuer Die ___ Stadt in Österreich ist Innsbruck."
+          "prompt": "teuer Die ___ Stadt in Österreich ist Innsbruck.",
+          "alternatives": [
+            "Die teuerste Stadt in Österreich ist Innsbruck."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "lautesten"
           ],
-          "prompt": "laut Direkt in der Innenstadt ist es am ___"
+          "prompt": "laut Direkt in der Innenstadt ist es am ___",
+          "alternatives": [
+            "Direkt in der Innenstadt ist es am lautesten"
+          ]
         }
       ]
     },
@@ -35870,7 +36047,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Peter liegt auf dem Sofa"
           ],
-          "prompt": "Wo liegt Peter?"
+          "prompt": "Wo liegt Peter?",
+          "alternatives": [
+            "Auf dem Sofa liegt Peter."
+          ]
         },
         {
           "label": "2",
@@ -35878,21 +36058,30 @@ window.SPEKTRUM_BANKS={
             "Die Stiefel stehen vor der Tür",
             "Die Stiefel stehen im Flur"
           ],
-          "prompt": "Wo stehen die Stiefel?"
+          "prompt": "Wo stehen die Stiefel?",
+          "alternatives": [
+            "Vor der Tür stehen die Stiefel."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Der Spiegel hängt über dem Waschbecken"
           ],
-          "prompt": "Wo hängt der Spiegel?"
+          "prompt": "Wo hängt der Spiegel?",
+          "alternatives": [
+            "Über dem Waschbecken hängt der Spiegel."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Der Saft ist im Kühlschrank"
           ],
-          "prompt": "Wo ist der Saft?"
+          "prompt": "Wo ist der Saft?",
+          "alternatives": [
+            "Im Kühlschrank ist der Saft."
+          ]
         }
       ]
     },
@@ -35903,56 +36092,87 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Etage"
           ],
-          "prompt": "Die Wohnung liegt in der 15. E___."
+          "prompt": "Die Wohnung liegt in der 15. E___.",
+          "alternatives": [
+            "Tage"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Westen"
           ],
-          "prompt": "Sie liegt im Wes___ von Berlin."
+          "prompt": "Sie liegt im Wes___ von Berlin.",
+          "alternatives": [
+            "Sie liegt im Westen von Berlin.",
+            "Ten"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Stadtrand"
           ],
-          "prompt": "Das Haus ist am Stadtra___."
+          "prompt": "Das Haus ist am Stadtra___.",
+          "alternatives": [
+            "Das Haus ist am Stadtrand.",
+            "Nd"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Garten"
           ],
-          "prompt": "Es hat einen schönen Ga___."
+          "prompt": "Es hat einen schönen Ga___.",
+          "alternatives": [
+            "Es hat einen schönen Garten.",
+            "Rten"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Einkaufsmöglichkeiten"
           ],
-          "prompt": "Im Stadtzentrum gibt es gute Einkaufs___."
+          "prompt": "Im Stadtzentrum gibt es gute Einkaufs___.",
+          "alternatives": [
+            "Im Stadtzentrum gibt es gute Einkaufsmöglichkeiten.",
+            "Möglichkeiten"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Lärm"
           ],
-          "prompt": "Es gibt aber auch viel Lä___."
+          "prompt": "Es gibt aber auch viel Lä___.",
+          "alternatives": [
+            "Es gibt aber auch viel Lärm.",
+            "Rm"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "Land"
           ],
-          "prompt": "Peters Einfamilienhaus ist auf dem La___."
+          "prompt": "Peters Einfamilienhaus ist auf dem La___.",
+          "alternatives": [
+            "Peters Einfamilienhaus ist auf dem Land.",
+            "Nd"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "Vorteil"
           ],
-          "prompt": "Dort ist es schön ruhig. Das ist ein Vor___."
+          "prompt": "Dort ist es schön ruhig. Das ist ein Vor___.",
+          "alternatives": [
+            "Das ist ein Vorteil.",
+            "Teil"
+          ]
         }
       ]
     },
@@ -35964,7 +36184,11 @@ window.SPEKTRUM_BANKS={
             "putzen",
             "sauber machen"
           ],
-          "prompt": "Ich muss noch das Bad ___."
+          "prompt": "Ich muss noch das Bad ___.",
+          "alternatives": [
+            "Ich muss noch das Bad putzen.",
+            "Ich muss noch das Bad sauber machen."
+          ]
         },
         {
           "label": "2",
@@ -35972,14 +36196,21 @@ window.SPEKTRUM_BANKS={
             "waschen",
             "bügeln"
           ],
-          "prompt": "Ich muss noch die Wäsche ___."
+          "prompt": "Ich muss noch die Wäsche ___.",
+          "alternatives": [
+            "Ich muss noch die Wäsche waschen.",
+            "Ich muss noch die Wäsche bügeln."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "saugen"
           ],
-          "prompt": "Ich muss noch Staub ___."
+          "prompt": "Ich muss noch Staub ___.",
+          "alternatives": [
+            "Ich muss noch Staub saugen."
+          ]
         },
         {
           "label": "4",
@@ -35988,7 +36219,12 @@ window.SPEKTRUM_BANKS={
             "abspülen",
             "abwaschen"
           ],
-          "prompt": "Ich muss noch Geschirr ___."
+          "prompt": "Ich muss noch Geschirr ___.",
+          "alternatives": [
+            "Ich muss noch Geschirr spülen.",
+            "Ich muss noch Geschirr abspülen.",
+            "Ich muss noch Geschirr abwaschen."
+          ]
         }
       ]
     },
@@ -35999,42 +36235,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "geöffnet"
           ],
-          "prompt": "Wann hat das Kunstmuseum ___? - Von 10.00 bis 18.00 Uhr."
+          "prompt": "Wann hat das Kunstmuseum ___? - Von 10.00 bis 18.00 Uhr.",
+          "alternatives": [
+            "Wann hat das Kunstmuseum geöffnet?"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "beginnt"
           ],
-          "prompt": "Wann ___ das Konzert? - Um 20.00 Uhr."
+          "prompt": "Wann ___ das Konzert? - Um 20.00 Uhr.",
+          "alternatives": [
+            "Wann beginnt das Konzert?"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "kostet"
           ],
-          "prompt": "Wie viel ___ eine Eintrittskarte? - 55 Euro."
+          "prompt": "Wie viel ___ eine Eintrittskarte? - 55 Euro.",
+          "alternatives": [
+            "Wie viel kostet eine Eintrittskarte?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "kaufen"
           ],
-          "prompt": "Wo kann ich die Karten ___? -An der Abendkasse."
+          "prompt": "Wo kann ich die Karten ___? -An der Abendkasse.",
+          "alternatives": [
+            "Wo kann ich die Karten kaufen?"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "komme"
           ],
-          "prompt": "Wie ___ ich zur Philharmonie? - Mit der S-Bahn oder der Buslinie 100."
+          "prompt": "Wie ___ ich zur Philharmonie? - Mit der S-Bahn oder der Buslinie 100.",
+          "alternatives": [
+            "Wie komme ich zur Philharmonie?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Gibt"
           ],
-          "prompt": "___ es in der Nähe der Philharmonie ein Restaurant? - Ja, sehr viele."
+          "prompt": "___ es in der Nähe der Philharmonie ein Restaurant? - Ja, sehr viele.",
+          "alternatives": [
+            "Gibt es in der Nähe der Philharmonie ein Restaurant?"
+          ]
         }
       ]
     },
@@ -36045,42 +36299,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "am"
           ],
-          "prompt": "Ich habe ___ 22. Mai Geburtstag."
+          "prompt": "Ich habe ___ 22. Mai Geburtstag.",
+          "alternatives": [
+            "Ich habe am 22."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "dich"
           ],
-          "prompt": "Ich möchte ___ gerne zu einer kleinen Party einladen."
+          "prompt": "Ich möchte ___ gerne zu einer kleinen Party einladen.",
+          "alternatives": [
+            "Ich möchte dich gerne zu einer kleinen Party einladen."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "einladen"
           ],
-          "prompt": "Ich möchte dich gerne zu einer kleinen Party ___."
+          "prompt": "Ich möchte dich gerne zu einer kleinen Party ___.",
+          "alternatives": [
+            "Ich möchte dich gerne zu einer kleinen Party einladen."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "um"
           ],
-          "prompt": "Die Party beginnt ___ 19.00 Uhr."
+          "prompt": "Die Party beginnt ___ 19.00 Uhr.",
+          "alternatives": [
+            "Die Party beginnt um 19.00 Uhr."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "freue"
           ],
-          "prompt": "Ich ___ mich auf dich."
+          "prompt": "Ich ___ mich auf dich.",
+          "alternatives": [
+            "Ich freue mich auf dich."
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Liebe"
           ],
-          "prompt": "___ Marie,"
+          "prompt": "___ Marie,",
+          "alternatives": [
+            "Liebe Marie,"
+          ]
         },
         {
           "label": "7",
@@ -36088,28 +36360,41 @@ window.SPEKTRUM_BANKS={
             "gern",
             "gerne"
           ],
-          "prompt": "Ich komme ___."
+          "prompt": "Ich komme ___.",
+          "alternatives": [
+            "Ich komme gern.",
+            "Ich komme gerne."
+          ]
         },
         {
           "label": "8",
           "answers": [
             "Wunsch"
           ],
-          "prompt": "Hast du einen besonderen ___?"
+          "prompt": "Hast du einen besonderen ___?",
+          "alternatives": [
+            "Hast du einen besonderen Wunsch?"
+          ]
         },
         {
           "label": "9",
           "answers": [
             "Soll"
           ],
-          "prompt": "___ ich etwas mitbringen?"
+          "prompt": "___ ich etwas mitbringen?",
+          "alternatives": [
+            "Soll ich etwas mitbringen?"
+          ]
         },
         {
           "label": "10",
           "answers": [
             "einen"
           ],
-          "prompt": "Zum Beispiel ___ leckeren Schokoladenkuchen von unserem Bäcker?"
+          "prompt": "Zum Beispiel ___ leckeren Schokoladenkuchen von unserem Bäcker?",
+          "alternatives": [
+            "Zum Beispiel einen leckeren Schokoladenkuchen von unserem Bäcker?"
+          ]
         }
       ]
     },
@@ -36120,28 +36405,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "musste"
           ],
-          "prompt": "Ich wollte wirklich kommen, aber ich ___ noch arbeiten. (müssen)"
+          "prompt": "Ich wollte wirklich kommen, aber ich ___ noch arbeiten. (müssen)",
+          "alternatives": [
+            "Ich wollte wirklich kommen, aber ich musste noch arbeiten."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "konnte"
           ],
-          "prompt": "Paul ___ leider auch nicht kommen. (können)"
+          "prompt": "Paul ___ leider auch nicht kommen. (können)",
+          "alternatives": [
+            "Paul konnte leider auch nicht kommen."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "musste"
           ],
-          "prompt": "Er ___ noch für seine Prüfung lernen. (müssen)"
+          "prompt": "Er ___ noch für seine Prüfung lernen. (müssen)",
+          "alternatives": [
+            "Er musste noch für seine Prüfung lernen."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "durfte"
           ],
-          "prompt": "Otto ___ nicht kommen, sein Arzt hat es verboten. (dürfen)"
+          "prompt": "Otto ___ nicht kommen, sein Arzt hat es verboten. (dürfen)",
+          "alternatives": [
+            "Otto durfte nicht kommen, sein Arzt hat es verboten."
+          ]
         }
       ]
     },
@@ -36152,35 +36449,55 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "interessant"
           ],
-          "prompt": "Die Touristen finden die Themen Zeitgeschichte und Kultur besonders in___."
+          "prompt": "Die Touristen finden die Themen Zeitgeschichte und Kultur besonders in___.",
+          "alternatives": [
+            "Die Touristen finden die Themen Zeitgeschichte und Kultur besonders interessant.",
+            "Teressant"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "streiken"
           ],
-          "prompt": "Heute str___ die Piloten der Lufthansa."
+          "prompt": "Heute str___ die Piloten der Lufthansa.",
+          "alternatives": [
+            "Heute streiken die Piloten der Lufthansa.",
+            "Eiken"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Ministerpräsident"
           ],
-          "prompt": "Der chinesische Minist___ besucht Deutschland."
+          "prompt": "Der chinesische Minist___ besucht Deutschland.",
+          "alternatives": [
+            "Der chinesische Ministerpräsident besucht Deutschland.",
+            "Erpräsident"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Gespräche"
           ],
-          "prompt": "Es finden Ge___ im Bundeskanzleramt statt."
+          "prompt": "Es finden Ge___ im Bundeskanzleramt statt.",
+          "alternatives": [
+            "Es finden Gespräche im Bundeskanzleramt statt.",
+            "Spräche"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Zusammenarbeit"
           ],
-          "prompt": "Ein Thema ist die wirtschaftliche Zu___."
+          "prompt": "Ein Thema ist die wirtschaftliche Zu___.",
+          "alternatives": [
+            "Ein Thema ist die wirtschaftliche Zusammenarbeit.",
+            "Sammenarbeit"
+          ]
         }
       ]
     },
@@ -36192,7 +36509,10 @@ window.SPEKTRUM_BANKS={
             "t",
             "heißt"
           ],
-          "prompt": "Wie heiß__ du?"
+          "prompt": "Wie heiß__ du?",
+          "alternatives": [
+            "Wie heißt du?"
+          ]
         },
         {
           "label": "2",
@@ -36200,7 +36520,10 @@ window.SPEKTRUM_BANKS={
             "en",
             "heißen"
           ],
-          "prompt": "Wie heiß__ Sie?"
+          "prompt": "Wie heiß__ Sie?",
+          "alternatives": [
+            "Wie heißen Sie?"
+          ]
         },
         {
           "label": "3",
@@ -36208,7 +36531,10 @@ window.SPEKTRUM_BANKS={
             "e",
             "komme"
           ],
-          "prompt": "Ich komm__ aus Spanien."
+          "prompt": "Ich komm__ aus Spanien.",
+          "alternatives": [
+            "Ich komme aus Spanien."
+          ]
         },
         {
           "label": "4",
@@ -36216,7 +36542,10 @@ window.SPEKTRUM_BANKS={
             "st",
             "kommst"
           ],
-          "prompt": "Woher komm__ du?"
+          "prompt": "Woher komm__ du?",
+          "alternatives": [
+            "Woher kommst du?"
+          ]
         },
         {
           "label": "5",
@@ -36224,7 +36553,10 @@ window.SPEKTRUM_BANKS={
             "en",
             "kommen"
           ],
-          "prompt": "Woher komm__ Sie?"
+          "prompt": "Woher komm__ Sie?",
+          "alternatives": [
+            "Woher kommen Sie?"
+          ]
         },
         {
           "label": "6",
@@ -36232,7 +36564,10 @@ window.SPEKTRUM_BANKS={
             "e",
             "wohne"
           ],
-          "prompt": "Ich wohn__ in Madrid."
+          "prompt": "Ich wohn__ in Madrid.",
+          "alternatives": [
+            "Ich wohne in Madrid."
+          ]
         },
         {
           "label": "7",
@@ -36240,7 +36575,10 @@ window.SPEKTRUM_BANKS={
             "st",
             "wohnst"
           ],
-          "prompt": "Wo wohn__ du?"
+          "prompt": "Wo wohn__ du?",
+          "alternatives": [
+            "Wo wohnst du?"
+          ]
         },
         {
           "label": "8",
@@ -36248,7 +36586,10 @@ window.SPEKTRUM_BANKS={
             "en",
             "wohnen"
           ],
-          "prompt": "Wo wohn__ Sie?"
+          "prompt": "Wo wohn__ Sie?",
+          "alternatives": [
+            "Wo wohnen Sie?"
+          ]
         }
       ]
     },
@@ -36259,56 +36600,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tag"
           ],
-          "prompt": "Eva: Guten ___!"
+          "prompt": "Eva: Guten ___!",
+          "alternatives": [
+            "Guten Tag!"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Name"
           ],
-          "prompt": "Eva: Mein ___ ist Eva."
+          "prompt": "Eva: Mein ___ ist Eva.",
+          "alternatives": [
+            "Mein Name ist Eva."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "heißt"
           ],
-          "prompt": "Wie ___ du?"
+          "prompt": "Wie ___ du?",
+          "alternatives": [
+            "Wie heißt du?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Ich"
           ],
-          "prompt": "Eduardo: ___ heiße Eduardo."
+          "prompt": "Eduardo: ___ heiße Eduardo.",
+          "alternatives": [
+            "Ich heiße Eduardo."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "kommst"
           ],
-          "prompt": "Eva: Woher ___ du, Eduardo?"
+          "prompt": "Eva: Woher ___ du, Eduardo?",
+          "alternatives": [
+            "Woher kommst du, Eduardo?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "aus"
           ],
-          "prompt": "Eduardo: Ich komme ___ Spanien."
+          "prompt": "Eduardo: Ich komme ___ Spanien.",
+          "alternatives": [
+            "Ich komme aus Spanien."
+          ]
         },
         {
           "label": "7",
           "answers": [
             "wohnst"
           ],
-          "prompt": "Eva: Und wo ___ du?"
+          "prompt": "Eva: Und wo ___ du?",
+          "alternatives": [
+            "Und wo wohnst du?"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "in"
           ],
-          "prompt": "Eduardo: Ich wohne ___ Sevilla."
+          "prompt": "Eduardo: Ich wohne ___ Sevilla.",
+          "alternatives": [
+            "Ich wohne in Sevilla."
+          ]
         }
       ]
     },
@@ -36319,56 +36684,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "heißt"
           ],
-          "prompt": "Florian: Wie ___ du?"
+          "prompt": "Florian: Wie ___ du?",
+          "alternatives": [
+            "Wie heißt du?"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "heiße"
           ],
-          "prompt": "Lena: Ich ___ Lena."
+          "prompt": "Lena: Ich ___ Lena.",
+          "alternatives": [
+            "Ich heiße Lena."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "kommst"
           ],
-          "prompt": "Florian: Woher ___ du, Lena?"
+          "prompt": "Florian: Woher ___ du, Lena?",
+          "alternatives": [
+            "Woher kommst du, Lena?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "komme"
           ],
-          "prompt": "Lena: Ich ___ aus Polen."
+          "prompt": "Lena: Ich ___ aus Polen.",
+          "alternatives": [
+            "Ich komme aus Polen."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "komme"
           ],
-          "prompt": "Florian: Ich ___ aus der Schweiz."
+          "prompt": "Florian: Ich ___ aus der Schweiz.",
+          "alternatives": [
+            "Ich komme aus der Schweiz."
+          ]
         },
         {
           "label": "6",
           "answers": [
             "wohne"
           ],
-          "prompt": "Florian: Ich ___ in Basel."
+          "prompt": "Florian: Ich ___ in Basel.",
+          "alternatives": [
+            "Ich wohne in Basel."
+          ]
         },
         {
           "label": "7",
           "answers": [
             "wohnst"
           ],
-          "prompt": "Florian: Und wo ___ du?"
+          "prompt": "Florian: Und wo ___ du?",
+          "alternatives": [
+            "Und wo wohnst du?"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "wohne"
           ],
-          "prompt": "Lena: Ich ___ in Warschau."
+          "prompt": "Lena: Ich ___ in Warschau.",
+          "alternatives": [
+            "Ich wohne in Warschau."
+          ]
         }
       ]
     },
@@ -36379,98 +36768,140 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "bin"
           ],
-          "prompt": "Hallo, ich ___ (sein) Marie."
+          "prompt": "Hallo, ich ___ (sein) Marie.",
+          "alternatives": [
+            "Hallo, ich bin Marie."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "ist"
           ],
-          "prompt": "Das ___ (sein) Adam."
+          "prompt": "Das ___ (sein) Adam.",
+          "alternatives": [
+            "Das ist Adam."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "kommst"
           ],
-          "prompt": "Woher ___ (kommen) du, Susanne?"
+          "prompt": "Woher ___ (kommen) du, Susanne?",
+          "alternatives": [
+            "Woher kommst du, Susanne?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "komme"
           ],
-          "prompt": "Ich ___ (kommen) aus Österreich."
+          "prompt": "Ich ___ (kommen) aus Österreich.",
+          "alternatives": [
+            "Ich komme aus Österreich."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "kommt"
           ],
-          "prompt": "Woher ___ (kommen) ihr?"
+          "prompt": "Woher ___ (kommen) ihr?",
+          "alternatives": [
+            "Woher kommt ihr?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "kommen"
           ],
-          "prompt": "Wir ___ (kommen) aus Tschechien."
+          "prompt": "Wir ___ (kommen) aus Tschechien.",
+          "alternatives": [
+            "Wir kommen aus Tschechien."
+          ]
         },
         {
           "label": "7",
           "answers": [
             "Wohnt"
           ],
-          "prompt": "___ (wohnen) ihr in Prag?"
+          "prompt": "___ (wohnen) ihr in Prag?",
+          "alternatives": [
+            "Wohnt ihr in Prag?"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "wohnen"
           ],
-          "prompt": "Ja, wir ___ (wohnen) in Prag."
+          "prompt": "Ja, wir ___ (wohnen) in Prag.",
+          "alternatives": [
+            "Ja, wir wohnen in Prag."
+          ]
         },
         {
           "label": "9",
           "answers": [
             "macht"
           ],
-          "prompt": "Was ___ (machen) ihr hier in Berlin?"
+          "prompt": "Was ___ (machen) ihr hier in Berlin?",
+          "alternatives": [
+            "Was macht ihr hier in Berlin?"
+          ]
         },
         {
           "label": "10",
           "answers": [
             "lernen"
           ],
-          "prompt": "Wir ___ (lernen) Deutsch."
+          "prompt": "Wir ___ (lernen) Deutsch.",
+          "alternatives": [
+            "Wir lernen Deutsch."
+          ]
         },
         {
           "label": "11",
           "answers": [
             "sprecht"
           ],
-          "prompt": "Welche Sprachen ___ (sprechen) ihr noch?"
+          "prompt": "Welche Sprachen ___ (sprechen) ihr noch?",
+          "alternatives": [
+            "Welche Sprachen sprecht ihr noch?"
+          ]
         },
         {
           "label": "12",
           "answers": [
             "sprechen"
           ],
-          "prompt": "Wir ___ (sprechen) Tschechisch, Englisch und ein bisschen Russisch."
+          "prompt": "Wir ___ (sprechen) Tschechisch, Englisch und ein bisschen Russisch.",
+          "alternatives": [
+            "Wir sprechen Tschechisch, Englisch und ein bisschen Russisch."
+          ]
         },
         {
           "label": "13",
           "answers": [
             "spreche"
           ],
-          "prompt": "Ich ___ (sprechen) Deutsch, Englisch und auch ein bisschen Russisch."
+          "prompt": "Ich ___ (sprechen) Deutsch, Englisch und auch ein bisschen Russisch.",
+          "alternatives": [
+            "Ich spreche Deutsch, Englisch und auch ein bisschen Russisch."
+          ]
         },
         {
           "label": "14",
           "answers": [
             "sprichst"
           ],
-          "prompt": "Du ___ (sprechen) Russisch!"
+          "prompt": "Du ___ (sprechen) Russisch!",
+          "alternatives": [
+            "Du sprichst Russisch!"
+          ]
         }
       ]
     },
@@ -36481,98 +36912,140 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Woher"
           ],
-          "prompt": "___ kommst du?"
+          "prompt": "___ kommst du?",
+          "alternatives": [
+            "Woher kommst du?"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "du"
           ],
-          "prompt": "Sprichst ___ Englisch?"
+          "prompt": "Sprichst ___ Englisch?",
+          "alternatives": [
+            "Sprichst du Englisch?"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Welche"
           ],
-          "prompt": "___ Sprache lernst du?"
+          "prompt": "___ Sprache lernst du?",
+          "alternatives": [
+            "Welche Sprache lernst du?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Was"
           ],
-          "prompt": "___ machst du hier in Berlin?"
+          "prompt": "___ machst du hier in Berlin?",
+          "alternatives": [
+            "Was machst du hier in Berlin?"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "in"
           ],
-          "prompt": "Wohnt ihr auch ___ Wien?"
+          "prompt": "Wohnt ihr auch ___ Wien?",
+          "alternatives": [
+            "Wohnt ihr auch in Wien?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "ihr"
           ],
-          "prompt": "Hört ___ gern Musik?"
+          "prompt": "Hört ___ gern Musik?",
+          "alternatives": [
+            "Hört ihr gern Musik?"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "sprecht"
           ],
-          "prompt": "Welche Sprachen ___ ihr?"
+          "prompt": "Welche Sprachen ___ ihr?",
+          "alternatives": [
+            "Welche Sprachen sprecht ihr?"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "ihr"
           ],
-          "prompt": "Fotografiert ___ gern?"
+          "prompt": "Fotografiert ___ gern?",
+          "alternatives": [
+            "Fotografiert ihr gern?"
+          ]
         },
         {
           "label": "9",
           "answers": [
             "Spielt"
           ],
-          "prompt": "___ ihr gern Fußball?"
+          "prompt": "___ ihr gern Fußball?",
+          "alternatives": [
+            "Spielt ihr gern Fußball?"
+          ]
         },
         {
           "label": "10",
           "answers": [
             "heißen"
           ],
-          "prompt": "Guten Tag. Wie ___ Sie?"
+          "prompt": "Guten Tag. Wie ___ Sie?",
+          "alternatives": [
+            "Wie heißen Sie?"
+          ]
         },
         {
           "label": "11",
           "answers": [
             "Sie"
           ],
-          "prompt": "Wohnen ___ auch im Hotel Merkur?"
+          "prompt": "Wohnen ___ auch im Hotel Merkur?",
+          "alternatives": [
+            "Wohnen Sie auch im Hotel Merkur?"
+          ]
         },
         {
           "label": "12",
           "answers": [
             "machen"
           ],
-          "prompt": "Was ___ Sie hier in Wien?"
+          "prompt": "Was ___ Sie hier in Wien?",
+          "alternatives": [
+            "Was machen Sie hier in Wien?"
+          ]
         },
         {
           "label": "13",
           "answers": [
             "kommen"
           ],
-          "prompt": "Woher ___ Sie?"
+          "prompt": "Woher ___ Sie?",
+          "alternatives": [
+            "Woher kommen Sie?"
+          ]
         },
         {
           "label": "14",
           "answers": [
             "gern"
           ],
-          "prompt": "Tanzen Sie ___?"
+          "prompt": "Tanzen Sie ___?",
+          "alternatives": [
+            "Tanzen Sie gern?"
+          ]
         }
       ]
     },
@@ -36583,7 +37056,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Woher"
           ],
-          "label": "1q"
+          "label": "1q",
+          "alternatives": [
+            "Woher kommen Sie?"
+          ]
         },
         {
           "prompt": "Antworten Sie mit einem ganzen Satz zur Herkunft. (Österreich)",
@@ -36597,7 +37073,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wo"
           ],
-          "label": "2q"
+          "label": "2q",
+          "alternatives": [
+            "Wo wohnen Sie?"
+          ]
         },
         {
           "prompt": "Antworten Sie mit einem ganzen Satz zum Wohnort. (Wien)",
@@ -36611,7 +37090,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Welche"
           ],
-          "label": "3q"
+          "label": "3q",
+          "alternatives": [
+            "Welche Sprachen sprechen Sie?"
+          ]
         },
         {
           "prompt": "Antworten Sie mit beiden Sprachen. (Deutsch und Englisch)",
@@ -36625,7 +37107,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Was"
           ],
-          "label": "4q"
+          "label": "4q",
+          "alternatives": [
+            "Was lernen Sie jetzt?"
+          ]
         },
         {
           "prompt": "Antworten Sie mit der Sprache, die Sie jetzt lernen. (Japanisch)",
@@ -36633,14 +37118,20 @@ window.SPEKTRUM_BANKS={
             "Ich lerne jetzt Japanisch",
             "Ich lerne Japanisch"
           ],
-          "label": "4a"
+          "label": "4a",
+          "alternatives": [
+            "Jetzt lerne ich Japanisch"
+          ]
         },
         {
           "prompt": "___ machen Sie gern?",
           "answers": [
             "Was"
           ],
-          "label": "5q"
+          "label": "5q",
+          "alternatives": [
+            "Was machen Sie gern?"
+          ]
         },
         {
           "prompt": "Antworten Sie mit den beiden Hobbys. (kochen und schwimmen)",
@@ -36658,56 +37149,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "ist"
           ],
-          "prompt": "Mein Name ___ Christian."
+          "prompt": "Mein Name ___ Christian.",
+          "alternatives": [
+            "Mein Name ist Christian."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Woher"
           ],
-          "prompt": "___ kommst du?"
+          "prompt": "___ kommst du?",
+          "alternatives": [
+            "Woher kommst du?"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "wohnt"
           ],
-          "prompt": "Wo ___ Paola?"
+          "prompt": "Wo ___ Paola?",
+          "alternatives": [
+            "Wo wohnt Paola?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "lernen"
           ],
-          "prompt": "Lara und Anne ___ jetzt Englisch."
+          "prompt": "Lara und Anne ___ jetzt Englisch.",
+          "alternatives": [
+            "Lara und Anne lernen jetzt Englisch."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "du"
           ],
-          "prompt": "Welche Sprachen sprichst ___?"
+          "prompt": "Welche Sprachen sprichst ___?",
+          "alternatives": [
+            "Welche Sprachen sprichst du?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Tanzt"
           ],
-          "prompt": "___ ihr gern?"
+          "prompt": "___ ihr gern?",
+          "alternatives": [
+            "Tanzt ihr gern?"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "Wir"
           ],
-          "prompt": "___ spielen gern Fußball."
+          "prompt": "___ spielen gern Fußball.",
+          "alternatives": [
+            "Wir spielen gern Fußball."
+          ]
         },
         {
           "label": "8",
           "answers": [
             "Welche"
           ],
-          "prompt": "___ Sprachen sprechen Sie?"
+          "prompt": "___ Sprachen sprechen Sie?",
+          "alternatives": [
+            "Welche Sprachen sprechen Sie?"
+          ]
         }
       ]
     },
@@ -36718,28 +37233,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie"
           ],
-          "prompt": "Wie heißen ___?"
+          "prompt": "Wie heißen ___?",
+          "alternatives": [
+            "Wie heißen Sie?"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Woher"
           ],
-          "prompt": "___ kommen Sie?"
+          "prompt": "___ kommen Sie?",
+          "alternatives": [
+            "Woher kommen Sie?"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Wo"
           ],
-          "prompt": "___ wohnen Sie?"
+          "prompt": "___ wohnen Sie?",
+          "alternatives": [
+            "Wo wohnen Sie?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Was"
           ],
-          "prompt": "___ machen Sie gern?"
+          "prompt": "___ machen Sie gern?",
+          "alternatives": [
+            "Was machen Sie gern?"
+          ]
         },
         {
           "label": "5",
@@ -36747,28 +37274,41 @@ window.SPEKTRUM_BANKS={
             "Hören",
             "Machen"
           ],
-          "prompt": "___ Sie gern Musik?"
+          "prompt": "___ Sie gern Musik?",
+          "alternatives": [
+            "Hören Sie gern Musik?",
+            "Machen Sie gern Musik?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Welche"
           ],
-          "prompt": "___ Sprachen sprechen Sie?"
+          "prompt": "___ Sprachen sprechen Sie?",
+          "alternatives": [
+            "Welche Sprachen sprechen Sie?"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "Sprechen"
           ],
-          "prompt": "___ Sie Deutsch?"
+          "prompt": "___ Sie Deutsch?",
+          "alternatives": [
+            "Sprechen Sie Deutsch?"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "Spielen"
           ],
-          "prompt": "___ Sie gern Tennis?"
+          "prompt": "___ Sie gern Tennis?",
+          "alternatives": [
+            "Spielen Sie gern Tennis?"
+          ]
         }
       ]
     },
@@ -36800,7 +37340,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie lernt jetzt Französisch"
           ],
-          "prompt": "lernen · Französisch · sie · jetzt"
+          "prompt": "lernen · Französisch · sie · jetzt",
+          "alternatives": [
+            "Jetzt lernt sie Französisch"
+          ]
         }
       ]
     },
@@ -36811,42 +37354,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "schreibe"
           ],
-          "prompt": "Ich ___ viele E-Mails."
+          "prompt": "Ich ___ viele E-Mails.",
+          "alternatives": [
+            "Ich schreibe viele E-Mails."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "arbeitet"
           ],
-          "prompt": "Otto Wichtig ___ als Manager."
+          "prompt": "Otto Wichtig ___ als Manager.",
+          "alternatives": [
+            "Otto Wichtig arbeitet als Manager."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "präsentiert"
           ],
-          "prompt": "Er ___ oft Projekte."
+          "prompt": "Er ___ oft Projekte.",
+          "alternatives": [
+            "Er präsentiert oft Projekte."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "malt"
           ],
-          "prompt": "Die Künstlerin ___ Bilder."
+          "prompt": "Die Künstlerin ___ Bilder.",
+          "alternatives": [
+            "Die Künstlerin malt Bilder."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "ist"
           ],
-          "prompt": "Knut ___ Student."
+          "prompt": "Knut ___ Student.",
+          "alternatives": [
+            "Knut ist Student."
+          ]
         },
         {
           "label": "6",
           "answers": [
             "entwickelt"
           ],
-          "prompt": "Der Informatiker ___ Computerspiele."
+          "prompt": "Der Informatiker ___ Computerspiele.",
+          "alternatives": [
+            "Der Informatiker entwickelt Computerspiele."
+          ]
         }
       ]
     },
@@ -36945,28 +37506,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "deine"
           ],
-          "prompt": "du: Wie ist ___ Adresse? (die Adresse)"
+          "prompt": "du: Wie ist ___ Adresse? (die Adresse)",
+          "alternatives": [
+            "Wie ist deine Adresse?"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "seine"
           ],
-          "prompt": "Max: Wie ist ___ Telefonnummer? (die Telefonnummer)"
+          "prompt": "Max: Wie ist ___ Telefonnummer? (die Telefonnummer)",
+          "alternatives": [
+            "Wie ist seine Telefonnummer?"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Ihre"
           ],
-          "prompt": "Sie: Was sind ___ Hobbys? (die Hobbys, Pl.)"
+          "prompt": "Sie: Was sind ___ Hobbys? (die Hobbys, Pl.)",
+          "alternatives": [
+            "Was sind Ihre Hobbys?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "ihre"
           ],
-          "prompt": "sie: Was ist ___ Muttersprache? (die Muttersprache)"
+          "prompt": "sie: Was ist ___ Muttersprache? (die Muttersprache)",
+          "alternatives": [
+            "Was ist ihre Muttersprache?"
+          ]
         }
       ]
     },
@@ -37050,7 +37623,12 @@ window.SPEKTRUM_BANKS={
             "Ich nehme einen Kaffee",
             "Ich trinke einen Kaffee"
           ],
-          "prompt": "Bestellen Sie einen Kaffee."
+          "prompt": "Bestellen Sie einen Kaffee.",
+          "alternatives": [
+            "Einen Kaffee, bitte.",
+            "Ich hätte gern einen Kaffee.",
+            "Ich hätte bitte gern einen Kaffee."
+          ]
         },
         {
           "label": "2",
@@ -37059,7 +37637,11 @@ window.SPEKTRUM_BANKS={
             "Ich nehme noch einen Orangensaft",
             "Ich trinke noch einen Orangensaft"
           ],
-          "prompt": "Bestellen Sie zusätzlich einen Orangensaft."
+          "prompt": "Bestellen Sie zusätzlich einen Orangensaft.",
+          "alternatives": [
+            "Noch einen Orangensaft, bitte.",
+            "Ich hätte gern noch einen Orangensaft."
+          ]
         },
         {
           "label": "3",
@@ -37067,21 +37649,35 @@ window.SPEKTRUM_BANKS={
             "Wie viel kostet ein Käsebrötchen",
             "Was kostet ein Käsebrötchen"
           ],
-          "prompt": "Fragen Sie nach dem Preis eines Käsebrötchens."
+          "prompt": "Fragen Sie nach dem Preis eines Käsebrötchens.",
+          "alternatives": [
+            "Wie teuer ist ein Käsebrötchen?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Dann nehme ich auch noch ein Käsebrötchen"
           ],
-          "prompt": "Bestellen Sie auch noch ein Käsebrötchen."
+          "prompt": "Bestellen Sie auch noch ein Käsebrötchen.",
+          "alternatives": [
+            "Ich nehme dann auch noch ein Käsebrötchen",
+            "Ich hätte auch noch gern ein Käsebrötchen.",
+            "Auch noch ein Käsebrötchen, bitte."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Ich möchte bitte zahlen"
           ],
-          "prompt": "Bitten Sie um die Rechnung."
+          "prompt": "Bitten Sie um die Rechnung.",
+          "alternatives": [
+            "Die Rechnung, bitte.",
+            "Kann ich bitte bezahlen?",
+            "Ich hätte gern die Rechnung.",
+            "Ich möchte bitte bezahlen."
+          ]
         }
       ]
     },
@@ -37092,49 +37688,70 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "war"
           ],
-          "prompt": "Ich ___ heute mit Klaus in einem Restaurant."
+          "prompt": "Ich ___ heute mit Klaus in einem Restaurant.",
+          "alternatives": [
+            "Ich war heute mit Klaus in einem Restaurant."
+          ]
         },
         {
           "label": "Verb 2",
           "answers": [
             "war"
           ],
-          "prompt": "Das Essen ___ sehr lecker!"
+          "prompt": "Das Essen ___ sehr lecker!",
+          "alternatives": [
+            "Das Essen war sehr lecker!"
+          ]
         },
         {
           "label": "Verb 3",
           "answers": [
             "besuchen"
           ],
-          "prompt": "Wir ___ jetzt noch ein Museum, die Hamburger Kunsthalle."
+          "prompt": "Wir ___ jetzt noch ein Museum, die Hamburger Kunsthalle.",
+          "alternatives": [
+            "Wir besuchen jetzt noch ein Museum, die Hamburger Kunsthalle."
+          ]
         },
         {
           "label": "Verb 4",
           "answers": [
             "wohne"
           ],
-          "prompt": "Ich ___ im Hotel Atlantik."
+          "prompt": "Ich ___ im Hotel Atlantik.",
+          "alternatives": [
+            "Ich wohne im Hotel Atlantik."
+          ]
         },
         {
           "label": "Verb 5",
           "answers": [
             "ist"
           ],
-          "prompt": "Das Zimmer ___ sehr schön."
+          "prompt": "Das Zimmer ___ sehr schön.",
+          "alternatives": [
+            "Das Zimmer ist sehr schön."
+          ]
         },
         {
           "label": "Verb 6",
           "answers": [
             "Möchtest"
           ],
-          "prompt": "___ du heute Abend ein Glas Wein trinken?"
+          "prompt": "___ du heute Abend ein Glas Wein trinken?",
+          "alternatives": [
+            "Möchtest du heute Abend ein Glas Wein trinken?"
+          ]
         },
         {
           "label": "Verb 7",
           "answers": [
             "fahre"
           ],
-          "prompt": "Morgen ___ ich zurück nach Berlin."
+          "prompt": "Morgen ___ ich zurück nach Berlin.",
+          "alternatives": [
+            "Morgen fahre ich zurück nach Berlin."
+          ]
         }
       ]
     },
@@ -37146,7 +37763,11 @@ window.SPEKTRUM_BANKS={
             "Wie lange möchten Sie bleiben",
             "Wie lange bleiben Sie"
           ],
-          "prompt": "Wie fragen Sie nach der Dauer des Aufenthalts?"
+          "prompt": "Wie fragen Sie nach der Dauer des Aufenthalts?",
+          "alternatives": [
+            "Wie lange bleiben Sie bei uns?",
+            "Für wie viele Nächte möchten Sie bleiben?"
+          ]
         },
         {
           "label": "2",
@@ -37154,7 +37775,11 @@ window.SPEKTRUM_BANKS={
             "Was kostet das Zimmer",
             "Wie viel kostet das Zimmer"
           ],
-          "prompt": "Wie fragen Sie nach dem Zimmerpreis?"
+          "prompt": "Wie fragen Sie nach dem Zimmerpreis?",
+          "alternatives": [
+            "Wie teuer ist das Zimmer?",
+            "Wie hoch ist der Zimmerpreis?"
+          ]
         },
         {
           "label": "3",
@@ -37162,7 +37787,11 @@ window.SPEKTRUM_BANKS={
             "Wie möchten Sie zahlen",
             "Wie möchten Sie bezahlen"
           ],
-          "prompt": "Wie fragen Sie nach der Zahlungsweise?"
+          "prompt": "Wie fragen Sie nach der Zahlungsweise?",
+          "alternatives": [
+            "Wie wollen Sie bezahlen?",
+            "Wie möchten Sie die Rechnung bezahlen?"
+          ]
         }
       ]
     },
@@ -37172,96 +37801,144 @@ window.SPEKTRUM_BANKS={
           "prompt": "Steffi ___ aus Deutschland.",
           "answers": [
             "kommt"
+          ],
+          "alternatives": [
+            "Steffi kommt aus Deutschland."
           ]
         },
         {
           "prompt": "Sie wohnt ___ München.",
           "answers": [
             "in"
+          ],
+          "alternatives": [
+            "Sie wohnt in München."
           ]
         },
         {
           "prompt": "Viktor kommt ___ Schweden.",
           "answers": [
             "aus"
+          ],
+          "alternatives": [
+            "Viktor kommt aus Schweden."
           ]
         },
         {
           "prompt": "___ wohnt in Stockholm.",
           "answers": [
             "Er"
+          ],
+          "alternatives": [
+            "Er wohnt in Stockholm."
           ]
         },
         {
           "prompt": "Jetzt ___ er Chinesisch.",
           "answers": [
             "lernt"
+          ],
+          "alternatives": [
+            "Jetzt lernt er Chinesisch."
           ]
         },
         {
           "prompt": "Das ___ Max.",
           "answers": [
             "ist"
+          ],
+          "alternatives": [
+            "Das ist Max."
           ]
         },
         {
           "prompt": "Max kommt ___ Österreich.",
           "answers": [
             "aus"
+          ],
+          "alternatives": [
+            "Max kommt aus Österreich."
           ]
         },
         {
           "prompt": "Er ___ Deutsch und Italienisch.",
           "answers": [
             "spricht"
+          ],
+          "alternatives": [
+            "Er spricht Deutsch und Italienisch."
           ]
         },
         {
           "prompt": "Lara und Anna ___ aus der Schweiz.",
           "answers": [
             "kommen"
+          ],
+          "alternatives": [
+            "Lara und Anna kommen aus der Schweiz."
           ]
         },
         {
           "prompt": "Sie ___ in Bern.",
           "answers": [
             "wohnen"
+          ],
+          "alternatives": [
+            "Sie wohnen in Bern."
           ]
         },
         {
           "prompt": "Sie ___ jetzt Englisch.",
           "answers": [
             "lernen"
+          ],
+          "alternatives": [
+            "Sie lernen jetzt Englisch."
           ]
         },
         {
           "prompt": "Lara und Anna schwimmen ___.",
           "answers": [
             "gern"
+          ],
+          "alternatives": [
+            "Lara und Anna schwimmen gern."
           ]
         },
         {
           "prompt": "Das ___ Dávid, Lili, Dóra, Fanni und Levente.",
           "answers": [
             "sind"
+          ],
+          "alternatives": [
+            "Das sind Dávid, Lili, Dóra, Fanni und Levente."
           ]
         },
         {
           "prompt": "Sie kommen aus Ungarn ___ wohnen in Budapest.",
           "answers": [
             "und"
+          ],
+          "alternatives": [
+            "Sie kommen aus Ungarn und wohnen in Budapest."
           ]
         },
         {
           "prompt": "Sie ___ Ungarisch, Englisch und Französisch.",
           "answers": [
             "sprechen"
+          ],
+          "alternatives": [
+            "Sie sprechen Ungarisch, Englisch und Französisch."
           ]
         },
         {
           "prompt": "___ tanzen gern.",
           "answers": [
             "Sie"
+          ],
+          "alternatives": [
+            "Sie tanzen gern."
           ]
         }
       ]
@@ -37414,36 +38091,60 @@ window.SPEKTRUM_BANKS={
           "prompt": "___rechen Sie Russisch? · Anfang",
           "answers": [
             "Sp"
+          ],
+          "alternatives": [
+            "Sprechen Sie Russisch?",
+            "Sprechen"
           ]
         },
         {
           "prompt": "Sprechen Sie Russi___? · Ende",
           "answers": [
             "sch"
+          ],
+          "alternatives": [
+            "Sprechen Sie Russisch?",
+            "Russisch"
           ]
         },
         {
           "prompt": "Welche ___rachen sprechen Sie? · 1",
           "answers": [
             "Sp"
+          ],
+          "alternatives": [
+            "Welche Sprachen sprechen Sie?",
+            "Sprachen"
           ]
         },
         {
           "prompt": "Welche Sprachen ___rechen Sie? · 2",
           "answers": [
             "sp"
+          ],
+          "alternatives": [
+            "Welche Sprachen sprechen Sie?",
+            "Sprechen"
           ]
         },
         {
           "prompt": "___richst du Polnisch? · Anfang",
           "answers": [
             "Sp"
+          ],
+          "alternatives": [
+            "Sprichst du Polnisch?",
+            "Sprichst"
           ]
         },
         {
           "prompt": "Sprichst du Polni___? · Ende",
           "answers": [
             "sch"
+          ],
+          "alternatives": [
+            "Sprichst du Polnisch?",
+            "Polnisch"
           ]
         }
       ]
@@ -37510,12 +38211,18 @@ window.SPEKTRUM_BANKS={
           "prompt": "d1. lernst ___ auch Deutsch?",
           "answers": [
             "du"
+          ],
+          "alternatives": [
+            "Lernst du auch Deutsch?"
           ]
         },
         {
           "prompt": "d2. Spielt ___ gern Tennis?",
           "answers": [
             "ihr"
+          ],
+          "alternatives": [
+            "Spielt ihr gern Tennis?"
           ]
         },
         {
@@ -37523,6 +38230,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Er",
             "er"
+          ],
+          "alternatives": [
+            "Er kocht gern."
           ]
         },
         {
@@ -37530,6 +38240,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wir",
             "wir"
+          ],
+          "alternatives": [
+            "Wir wohnen in München."
           ]
         },
         {
@@ -37537,6 +38250,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie",
             "sie"
+          ],
+          "alternatives": [
+            "Welche Sprachen sprechen Sie?"
           ]
         },
         {
@@ -37544,6 +38260,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Ich",
             "ich"
+          ],
+          "alternatives": [
+            "Ich tanze nicht gern."
           ]
         }
       ]
@@ -37600,6 +38319,9 @@ window.SPEKTRUM_BANKS={
           "prompt": "c4. jetzt · wir · Deutsch · lernen",
           "answers": [
             "Wir lernen jetzt Deutsch"
+          ],
+          "alternatives": [
+            "Jetzt lernen wir Deutsch"
           ]
         },
         {
@@ -38336,77 +39058,110 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "die Kinder"
           ],
-          "label": "a1"
+          "label": "a1",
+          "alternatives": [
+            "Sarah und Felix sind die Kinder von Peter und Lucie."
+          ]
         },
         {
           "prompt": "Susanne ist ___ von Sarah und Felix.",
           "answers": [
             "die Tante"
           ],
-          "label": "a2"
+          "label": "a2",
+          "alternatives": [
+            "Susanne ist die Tante von Sarah und Felix."
+          ]
         },
         {
           "prompt": "Lucie ist ___ von Peter.",
           "answers": [
             "die Frau"
           ],
-          "label": "a3"
+          "label": "a3",
+          "alternatives": [
+            "Lucie ist die Frau von Peter."
+          ]
         },
         {
           "prompt": "Felix ist ___ von Peter und Lucie.",
           "answers": [
             "der Sohn"
           ],
-          "label": "a4"
+          "label": "a4",
+          "alternatives": [
+            "Felix ist der Sohn von Peter und Lucie."
+          ]
         },
         {
           "prompt": "Susanne ist ___ von Peter.",
           "answers": [
             "die Schwester"
           ],
-          "label": "a5"
+          "label": "a5",
+          "alternatives": [
+            "Susanne ist die Schwester von Peter."
+          ]
         },
         {
           "prompt": "Peter und Lucie sind ___ von Sarah und Felix.",
           "answers": [
             "die Eltern"
           ],
-          "label": "a6"
+          "label": "a6",
+          "alternatives": [
+            "Peter und Lucie sind die Eltern von Sarah und Felix."
+          ]
         },
         {
           "prompt": "Felix ist ___ von Sarah.",
           "answers": [
             "der Bruder"
           ],
-          "label": "a7"
+          "label": "a7",
+          "alternatives": [
+            "Felix ist der Bruder von Sarah."
+          ]
         },
         {
           "prompt": "Ben ist ___ von Sarah und Felix.",
           "answers": [
             "der Onkel"
           ],
-          "label": "a8"
+          "label": "a8",
+          "alternatives": [
+            "Ben ist der Onkel von Sarah und Felix."
+          ]
         },
         {
           "prompt": "Sarah ist ___ von Peter und Lucie.",
           "answers": [
             "die Tochter"
           ],
-          "label": "a9"
+          "label": "a9",
+          "alternatives": [
+            "Sarah ist die Tochter von Peter und Lucie."
+          ]
         },
         {
           "prompt": "Ben ist ___ von Peter.",
           "answers": [
             "der Bruder"
           ],
-          "label": "a10"
+          "label": "a10",
+          "alternatives": [
+            "Ben ist der Bruder von Peter."
+          ]
         },
         {
           "prompt": "Peter ist ___ von Lucie.",
           "answers": [
             "der Mann"
           ],
-          "label": "a11"
+          "label": "a11",
+          "alternatives": [
+            "Peter ist der Mann von Lucie."
+          ]
         },
         {
           "prompt": "die Frau → ?",
@@ -38449,35 +39204,50 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "zusammen in Berlin"
           ],
-          "label": "1a"
+          "label": "1a",
+          "alternatives": [
+            "Susanne lebt jetzt mit Edwin zusammen in Berlin."
+          ]
         },
         {
           "prompt": "Familienstand: Peter und Lucie sind ___.",
           "answers": [
             "verheiratet"
           ],
-          "label": "1b"
+          "label": "1b",
+          "alternatives": [
+            "Peter und Lucie sind verheiratet."
+          ]
         },
         {
           "prompt": "Familienstand: Ben ist ___.",
           "answers": [
             "geschieden"
           ],
-          "label": "1c1"
+          "label": "1c1",
+          "alternatives": [
+            "Ben ist geschieden."
+          ]
         },
         {
           "prompt": "Wo und mit wem lebt Ben? Er lebt ___.",
           "answers": [
             "allein in Köln"
           ],
-          "label": "1c2"
+          "label": "1c2",
+          "alternatives": [
+            "Er lebt allein in Köln."
+          ]
         },
         {
           "prompt": "Beruf: Peter arbeitet als ___.",
           "answers": [
             "Ingenieur bei Siemens"
           ],
-          "label": "2a"
+          "label": "2a",
+          "alternatives": [
+            "Peter arbeitet als Ingenieur bei Siemens."
+          ]
         },
         {
           "prompt": "Was macht Lucie beruflich? Lucie ___.",
@@ -38485,7 +39255,11 @@ window.SPEKTRUM_BANKS={
             "ist Französischlehrerin",
             "Französischlehrerin"
           ],
-          "label": "2b"
+          "label": "2b",
+          "alternatives": [
+            "Lucie ist Französischlehrerin.",
+            "Lucie Französischlehrerin."
+          ]
         },
         {
           "prompt": "Was macht Susanne beruflich? Susanne ___.",
@@ -38493,7 +39267,11 @@ window.SPEKTRUM_BANKS={
             "ist Journalistin",
             "Journalistin"
           ],
-          "label": "2c"
+          "label": "2c",
+          "alternatives": [
+            "Susanne ist Journalistin.",
+            "Susanne Journalistin."
+          ]
         },
         {
           "prompt": "Was macht Ben beruflich? Ben ___.",
@@ -38501,35 +39279,50 @@ window.SPEKTRUM_BANKS={
             "arbeitet als Kommissar bei der Polizei",
             "Kommissar bei der Polizei"
           ],
-          "label": "2d"
+          "label": "2d",
+          "alternatives": [
+            "Ben Kommissar bei der Polizei."
+          ]
         },
         {
           "prompt": "Welche Fremdsprachen spricht Peter? Peter spricht ___.",
           "answers": [
             "Englisch und Französisch"
           ],
-          "label": "3a1"
+          "label": "3a1",
+          "alternatives": [
+            "Peter spricht Englisch und Französisch."
+          ]
         },
         {
           "prompt": "Welche Muttersprache hat Peter? Seine Muttersprache ist ___.",
           "answers": [
             "Deutsch"
           ],
-          "label": "3a2"
+          "label": "3a2",
+          "alternatives": [
+            "Seine Muttersprache ist Deutsch."
+          ]
         },
         {
           "prompt": "Welche Fremdsprachen spricht Lucie? Lucie spricht ___.",
           "answers": [
             "Deutsch und Italienisch"
           ],
-          "label": "3b1"
+          "label": "3b1",
+          "alternatives": [
+            "Lucie spricht Deutsch und Italienisch."
+          ]
         },
         {
           "prompt": "Welche Muttersprache hat Lucie? Ihre Muttersprache ist ___.",
           "answers": [
             "Französisch"
           ],
-          "label": "3b2"
+          "label": "3b2",
+          "alternatives": [
+            "Ihre Muttersprache ist Französisch."
+          ]
         },
         {
           "prompt": "Welche Sprache spricht Felix besonders gut? Felix spricht ___.",
@@ -38537,21 +39330,31 @@ window.SPEKTRUM_BANKS={
             "perfekt Französisch",
             "Französisch perfekt"
           ],
-          "label": "3c"
+          "label": "3c",
+          "alternatives": [
+            "Felix spricht perfekt Französisch.",
+            "Felix spricht Französisch perfekt."
+          ]
         },
         {
           "prompt": "Was macht Peter gern? Peter ___.",
           "answers": [
             "kocht gern"
           ],
-          "label": "4a"
+          "label": "4a",
+          "alternatives": [
+            "Peter kocht gern."
+          ]
         },
         {
           "prompt": "Was macht Lucie gern? Lucie ___.",
           "answers": [
             "liest gern Liebesromane"
           ],
-          "label": "4b"
+          "label": "4b",
+          "alternatives": [
+            "Lucie liest gern Liebesromane."
+          ]
         },
         {
           "prompt": "Welche Hobbys hat Sarah? Sarah ___.",
@@ -38565,14 +39368,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "spielt gern am Computer"
           ],
-          "label": "4d"
+          "label": "4d",
+          "alternatives": [
+            "Felix spielt gern am Computer."
+          ]
         },
         {
           "prompt": "Welches Hobby hat Ben? Ben ___.",
           "answers": [
             "spielt gern Gitarre"
           ],
-          "label": "4e"
+          "label": "4e",
+          "alternatives": [
+            "Ben spielt gern Gitarre."
+          ]
         }
       ]
     },
@@ -38583,42 +39392,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Seine"
           ],
-          "label": "1"
+          "label": "1",
+          "alternatives": [
+            "Seine Muttersprache ist Deutsch."
+          ]
         },
         {
           "prompt": "Er liebt ___ Frau sehr.",
           "answers": [
             "seine"
           ],
-          "label": "2"
+          "label": "2",
+          "alternatives": [
+            "Er liebt seine Frau sehr."
+          ]
         },
         {
           "prompt": "___ Muttersprache ist Französisch.",
           "answers": [
             "ihre"
           ],
-          "label": "3"
+          "label": "3",
+          "alternatives": [
+            "Ihre Muttersprache ist Französisch."
+          ]
         },
         {
           "prompt": "___ Kinder heißen Sarah und Felix.",
           "answers": [
             "Ihre"
           ],
-          "label": "4"
+          "label": "4",
+          "alternatives": [
+            "Ihre Kinder heißen Sarah und Felix."
+          ]
         },
         {
           "prompt": "wie ___ Mutter",
           "answers": [
             "seine"
           ],
-          "label": "5"
+          "label": "5",
+          "alternatives": [
+            "Wie seine Mutter"
+          ]
         },
         {
           "prompt": "wie ___ Vater",
           "answers": [
             "ihr"
           ],
-          "label": "6"
+          "label": "6",
+          "alternatives": [
+            "Wie ihr Vater"
+          ]
         }
       ]
     },
@@ -38770,28 +39597,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Ihr"
           ],
-          "label": "1"
+          "label": "1",
+          "alternatives": [
+            "Wie ist Ihr Name?"
+          ]
         },
         {
           "prompt": "er: Ist das ___ Computer? (der Computer)",
           "answers": [
             "sein"
           ],
-          "label": "2"
+          "label": "2",
+          "alternatives": [
+            "Ist das sein Computer?"
+          ]
         },
         {
           "prompt": "du: Was ist ___ Hobby? (das Hobby)",
           "answers": [
             "dein"
           ],
-          "label": "3"
+          "label": "3",
+          "alternatives": [
+            "Was ist dein Hobby?"
+          ]
         },
         {
           "prompt": "sie: Wie ist ___ Adresse? (die Adresse)",
           "answers": [
             "ihre"
           ],
-          "label": "4"
+          "label": "4",
+          "alternatives": [
+            "Wie ist ihre Adresse?"
+          ]
         },
         {
           "prompt": "ich: ___ Schwester ist Lehrerin. (die Schwester)",
@@ -38799,42 +39638,60 @@ window.SPEKTRUM_BANKS={
             "Meine",
             "meine"
           ],
-          "label": "5"
+          "label": "5",
+          "alternatives": [
+            "Meine Schwester ist Lehrerin."
+          ]
         },
         {
           "prompt": "du: Was ist ___ Muttersprache? (die Muttersprache)",
           "answers": [
             "deine"
           ],
-          "label": "6"
+          "label": "6",
+          "alternatives": [
+            "Was ist deine Muttersprache?"
+          ]
         },
         {
           "prompt": "Sie: Ist das ___ Schlüssel? (der Schlüssel)",
           "answers": [
             "Ihr"
           ],
-          "label": "7"
+          "label": "7",
+          "alternatives": [
+            "Ist das Ihr Schlüssel?"
+          ]
         },
         {
           "prompt": "ich: Das ist ___ Stift. (der Stift)",
           "answers": [
             "mein"
           ],
-          "label": "8"
+          "label": "8",
+          "alternatives": [
+            "Das ist mein Stift."
+          ]
         },
         {
           "prompt": "er: Wie ist ___ Telefonnummer? (die Telefonnummer)",
           "answers": [
             "seine"
           ],
-          "label": "9"
+          "label": "9",
+          "alternatives": [
+            "Wie ist seine Telefonnummer?"
+          ]
         },
         {
           "prompt": "Sie: Was ist ___ Autokennzeichen? (das Autokennzeichen)",
           "answers": [
             "Ihr"
           ],
-          "label": "10"
+          "label": "10",
+          "alternatives": [
+            "Was ist Ihr Autokennzeichen?"
+          ]
         }
       ]
     },
@@ -39067,21 +39924,30 @@ window.SPEKTRUM_BANKS={
             "ledig"
           ],
           "label": "1",
-          "prompt": "Susanne lebt allein. Sie ist ___."
+          "prompt": "Susanne lebt allein. Sie ist ___.",
+          "alternatives": [
+            "Sie ist ledig."
+          ]
         },
         {
           "answers": [
             "geschieden"
           ],
           "label": "2",
-          "prompt": "Ben wohnt nicht mehr bei seiner Frau. Er ist ___."
+          "prompt": "Ben wohnt nicht mehr bei seiner Frau. Er ist ___.",
+          "alternatives": [
+            "Er ist geschieden."
+          ]
         },
         {
           "answers": [
             "verheiratet"
           ],
           "label": "3",
-          "prompt": "Peter und Lucie sind ein Ehepaar. Sie sind ___."
+          "prompt": "Peter und Lucie sind ein Ehepaar. Sie sind ___.",
+          "alternatives": [
+            "Sie sind verheiratet."
+          ]
         }
       ]
     },
@@ -39092,42 +39958,60 @@ window.SPEKTRUM_BANKS={
             "kommst du"
           ],
           "label": "1",
-          "prompt": "Woher ___, Orsola?"
+          "prompt": "Woher ___, Orsola?",
+          "alternatives": [
+            "Woher kommst du, Orsola?"
+          ]
         },
         {
           "answers": [
             "machst du"
           ],
           "label": "2",
-          "prompt": "Was ___ in Wien?"
+          "prompt": "Was ___ in Wien?",
+          "alternatives": [
+            "Was machst du in Wien?"
+          ]
         },
         {
           "answers": [
             "Ist"
           ],
           "label": "3",
-          "prompt": "___ dein Studium auf Deutsch?"
+          "prompt": "___ dein Studium auf Deutsch?",
+          "alternatives": [
+            "Ist dein Studium auf Deutsch?"
+          ]
         },
         {
           "answers": [
             "lernst du"
           ],
           "label": "4",
-          "prompt": "Wie lange ___ schon Deutsch?"
+          "prompt": "Wie lange ___ schon Deutsch?",
+          "alternatives": [
+            "Wie lange lernst du schon Deutsch?"
+          ]
         },
         {
           "answers": [
             "Sprachen sprichst du"
           ],
           "label": "5",
-          "prompt": "Welche ___ noch?"
+          "prompt": "Welche ___ noch?",
+          "alternatives": [
+            "Welche Sprachen sprichst du noch?"
+          ]
         },
         {
           "answers": [
             "Und du"
           ],
           "label": "6",
-          "prompt": "Ich spreche auch Französisch und Englisch. ___?"
+          "prompt": "Ich spreche auch Französisch und Englisch. ___?",
+          "alternatives": [
+            "Ich spreche auch Französisch und Englisch. Und du?"
+          ]
         }
       ]
     },
@@ -39138,63 +40022,90 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "einen"
           ],
-          "label": "a1.1"
+          "label": "a1.1",
+          "alternatives": [
+            "Ich trinke vielleicht einen Tee."
+          ]
         },
         {
           "prompt": "… oder ___ Orangensaft.",
           "answers": [
             "einen"
           ],
-          "label": "a1.2"
+          "label": "a1.2",
+          "alternatives": [
+            "Oder einen Orangensaft."
+          ]
         },
         {
           "prompt": "… oder vielleicht auch ___ Kaffee.",
           "answers": [
             "einen"
           ],
-          "label": "a1.3"
+          "label": "a1.3",
+          "alternatives": [
+            "Oder vielleicht auch einen Kaffee."
+          ]
         },
         {
           "prompt": "Ich möchte gern ___ Kaffee.",
           "answers": [
             "einen"
           ],
-          "label": "a2"
+          "label": "a2",
+          "alternatives": [
+            "Ich möchte gern einen Kaffee."
+          ]
         },
         {
           "prompt": "Ich nehme ___ Tee.",
           "answers": [
             "einen"
           ],
-          "label": "a3.1"
+          "label": "a3.1",
+          "alternatives": [
+            "Ich nehme einen Tee."
+          ]
         },
         {
           "prompt": "… lieber ___ Kaffee.",
           "answers": [
             "einen"
           ],
-          "label": "a3.2"
+          "label": "a3.2",
+          "alternatives": [
+            "Lieber einen Kaffee."
+          ]
         },
         {
           "prompt": "… ich trinke ___ Wasser.",
           "answers": [
             "ein"
           ],
-          "label": "a3.3"
+          "label": "a3.3",
+          "alternatives": [
+            "Ich trinke ein Wasser."
+          ]
         },
         {
           "prompt": "___ Stück Schokoladenkuchen",
           "answers": [
             "ein"
           ],
-          "label": "a4"
+          "label": "a4",
+          "alternatives": [
+            "Ein Stück Schokoladenkuchen"
+          ]
         },
         {
           "prompt": "wirklich ___ Schokoladenkuchen",
           "answers": [
             "keinen"
           ],
-          "label": "a5"
+          "label": "a5",
+          "alternatives": [
+            "Wirklich keinen Schokoladenkuchen"
+          ]
         },
         {
           "prompt": "Akkusativ maskulin: ein__ Kaffee",
@@ -39202,7 +40113,10 @@ window.SPEKTRUM_BANKS={
             "en",
             "einen"
           ],
-          "label": "c1"
+          "label": "c1",
+          "alternatives": [
+            "Einen Kaffee"
+          ]
         },
         {
           "prompt": "Akkusativ maskulin: kein__ Kaffee",
@@ -39210,7 +40124,10 @@ window.SPEKTRUM_BANKS={
             "en",
             "keinen"
           ],
-          "label": "c2"
+          "label": "c2",
+          "alternatives": [
+            "Keinen Kaffee"
+          ]
         },
         {
           "prompt": "Akkusativ feminin: ein__ Limonade",
@@ -39218,7 +40135,10 @@ window.SPEKTRUM_BANKS={
             "e",
             "eine"
           ],
-          "label": "c3"
+          "label": "c3",
+          "alternatives": [
+            "Eine Limonade"
+          ]
         },
         {
           "prompt": "Akkusativ feminin: kein__ Limonade",
@@ -39226,7 +40146,10 @@ window.SPEKTRUM_BANKS={
             "e",
             "keine"
           ],
-          "label": "c4"
+          "label": "c4",
+          "alternatives": [
+            "Keine Limonade"
+          ]
         }
       ]
     },
@@ -39237,182 +40160,260 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "eine"
           ],
-          "label": "a1"
+          "label": "a1",
+          "alternatives": [
+            "Ich trinke eine Limonade."
+          ]
         },
         {
           "prompt": "Ich esse ___ Suppe.",
           "answers": [
             "eine"
           ],
-          "label": "a2"
+          "label": "a2",
+          "alternatives": [
+            "Ich esse eine Suppe."
+          ]
         },
         {
           "prompt": "Ich möchte ___ Tee.",
           "answers": [
             "einen"
           ],
-          "label": "a3"
+          "label": "a3",
+          "alternatives": [
+            "Ich möchte einen Tee."
+          ]
         },
         {
           "prompt": "Ich esse ___ Brötchen.",
           "answers": [
             "ein"
           ],
-          "label": "a4"
+          "label": "a4",
+          "alternatives": [
+            "Ich esse ein Brötchen."
+          ]
         },
         {
           "prompt": "Ich nehme ___ Schokoladenkuchen.",
           "answers": [
             "einen"
           ],
-          "label": "a5"
+          "label": "a5",
+          "alternatives": [
+            "Ich nehme einen Schokoladenkuchen."
+          ]
         },
         {
           "prompt": "Ich trinke ___ Orangensaft.",
           "answers": [
             "einen"
           ],
-          "label": "a6"
+          "label": "a6",
+          "alternatives": [
+            "Ich trinke einen Orangensaft."
+          ]
         },
         {
           "prompt": "Ich möchte ___ Mineralwasser.",
           "answers": [
             "ein"
           ],
-          "label": "a7"
+          "label": "a7",
+          "alternatives": [
+            "Ich möchte ein Mineralwasser."
+          ]
         },
         {
           "prompt": "Ich nehme ___ Bier.",
           "answers": [
             "ein"
           ],
-          "label": "a8"
+          "label": "a8",
+          "alternatives": [
+            "Ich nehme ein Bier."
+          ]
         },
         {
           "prompt": "Ich trinke ___ Cola.",
           "answers": [
             "eine"
           ],
-          "label": "a9"
+          "label": "a9",
+          "alternatives": [
+            "Ich trinke eine Cola."
+          ]
         },
         {
           "prompt": "Ich esse ___ Currywurst.",
           "answers": [
             "eine"
           ],
-          "label": "a10"
+          "label": "a10",
+          "alternatives": [
+            "Ich esse eine Currywurst."
+          ]
         },
         {
           "prompt": "Ich brauche ___ Brille.",
           "answers": [
             "eine"
           ],
-          "label": "b1a"
+          "label": "b1a",
+          "alternatives": [
+            "Ich brauche eine Brille."
+          ]
         },
         {
           "prompt": "Ich habe ___ Brille.",
           "answers": [
             "keine"
           ],
-          "label": "b1b"
+          "label": "b1b",
+          "alternatives": [
+            "Ich habe keine Brille."
+          ]
         },
         {
           "prompt": "Ich brauche ___ Handy.",
           "answers": [
             "ein"
           ],
-          "label": "b2a"
+          "label": "b2a",
+          "alternatives": [
+            "Ich brauche ein Handy."
+          ]
         },
         {
           "prompt": "Ich habe ___ Handy.",
           "answers": [
             "kein"
           ],
-          "label": "b2b"
+          "label": "b2b",
+          "alternatives": [
+            "Ich habe kein Handy."
+          ]
         },
         {
           "prompt": "Ich brauche ___ Tasche.",
           "answers": [
             "eine"
           ],
-          "label": "b3a"
+          "label": "b3a",
+          "alternatives": [
+            "Ich brauche eine Tasche."
+          ]
         },
         {
           "prompt": "Ich habe ___ Tasche.",
           "answers": [
             "keine"
           ],
-          "label": "b3b"
+          "label": "b3b",
+          "alternatives": [
+            "Ich habe keine Tasche."
+          ]
         },
         {
           "prompt": "Ich brauche ___ Uhr.",
           "answers": [
             "eine"
           ],
-          "label": "b4a"
+          "label": "b4a",
+          "alternatives": [
+            "Ich brauche eine Uhr."
+          ]
         },
         {
           "prompt": "Ich habe ___ Uhr.",
           "answers": [
             "keine"
           ],
-          "label": "b4b"
+          "label": "b4b",
+          "alternatives": [
+            "Ich habe keine Uhr."
+          ]
         },
         {
           "prompt": "Ich brauche ___ Computer.",
           "answers": [
             "einen"
           ],
-          "label": "b5a"
+          "label": "b5a",
+          "alternatives": [
+            "Ich brauche einen Computer."
+          ]
         },
         {
           "prompt": "Ich habe ___ Computer.",
           "answers": [
             "keinen"
           ],
-          "label": "b5b"
+          "label": "b5b",
+          "alternatives": [
+            "Ich habe keinen Computer."
+          ]
         },
         {
           "prompt": "Ich brauche ___ Regenschirm.",
           "answers": [
             "einen"
           ],
-          "label": "b6a"
+          "label": "b6a",
+          "alternatives": [
+            "Ich brauche einen Regenschirm."
+          ]
         },
         {
           "prompt": "Ich habe ___ Regenschirm.",
           "answers": [
             "keinen"
           ],
-          "label": "b6b"
+          "label": "b6b",
+          "alternatives": [
+            "Ich habe keinen Regenschirm."
+          ]
         },
         {
           "prompt": "Ich brauche ___ Lehrbuch.",
           "answers": [
             "ein"
           ],
-          "label": "b7a"
+          "label": "b7a",
+          "alternatives": [
+            "Ich brauche ein Lehrbuch."
+          ]
         },
         {
           "prompt": "Ich habe ___ Lehrbuch.",
           "answers": [
             "kein"
           ],
-          "label": "b7b"
+          "label": "b7b",
+          "alternatives": [
+            "Ich habe kein Lehrbuch."
+          ]
         },
         {
           "prompt": "Ich brauche ___ Drucker.",
           "answers": [
             "einen"
           ],
-          "label": "b8a"
+          "label": "b8a",
+          "alternatives": [
+            "Ich brauche einen Drucker."
+          ]
         },
         {
           "prompt": "Ich habe ___ Drucker.",
           "answers": [
             "keinen"
           ],
-          "label": "b8b"
+          "label": "b8b",
+          "alternatives": [
+            "Ich habe keinen Drucker."
+          ]
         },
         {
           "prompt": "Fragen Sie nach der Meinung: die Brille.",
@@ -39536,14 +40537,20 @@ window.SPEKTRUM_BANKS={
             "2",
             "Position 2"
           ],
-          "label": "a1"
+          "label": "a1",
+          "alternatives": [
+            "Das konjugierte Verb steht auf Position 2 oder 1."
+          ]
         },
         {
           "prompt": "Der Infinitiv steht am ___.",
           "answers": [
             "Satzende"
           ],
-          "label": "a2"
+          "label": "a2",
+          "alternatives": [
+            "Der Infinitiv steht am Satzende."
+          ]
         },
         {
           "prompt": "Das Subjekt steht oft auf Position ___.",
@@ -39551,7 +40558,10 @@ window.SPEKTRUM_BANKS={
             "1",
             "Position 1"
           ],
-          "label": "a3"
+          "label": "a3",
+          "alternatives": [
+            "Das Subjekt steht oft auf Position 1."
+          ]
         },
         {
           "prompt": "Sie · einen Kaffee · trinken · möchten?",
@@ -39584,56 +40594,80 @@ window.SPEKTRUM_BANKS={
             "Andreas"
           ],
           "label": "1",
-          "prompt": "___ ist beruflich in Frankfurt."
+          "prompt": "___ ist beruflich in Frankfurt.",
+          "alternatives": [
+            "Andreas ist beruflich in Frankfurt."
+          ]
         },
         {
           "answers": [
             "Petra"
           ],
           "label": "2",
-          "prompt": "___ war noch nie in Basel."
+          "prompt": "___ war noch nie in Basel.",
+          "alternatives": [
+            "Petra war noch nie in Basel."
+          ]
         },
         {
           "answers": [
             "Andreas"
           ],
           "label": "3",
-          "prompt": "___ besucht eine Konferenz in Frankfurt."
+          "prompt": "___ besucht eine Konferenz in Frankfurt.",
+          "alternatives": [
+            "Andreas besucht eine Konferenz in Frankfurt."
+          ]
         },
         {
           "answers": [
             "Andreas"
           ],
           "label": "4",
-          "prompt": "___ ist verheiratet und hat einen Sohn."
+          "prompt": "___ ist verheiratet und hat einen Sohn.",
+          "alternatives": [
+            "Andreas ist verheiratet und hat einen Sohn."
+          ]
         },
         {
           "answers": [
             "Petra"
           ],
           "label": "5",
-          "prompt": "___ ist Single."
+          "prompt": "___ ist Single.",
+          "alternatives": [
+            "Petra ist Single."
+          ]
         },
         {
           "answers": [
             "Petra"
           ],
           "label": "6",
-          "prompt": "___ arbeitet bei der Deutschen Bank."
+          "prompt": "___ arbeitet bei der Deutschen Bank.",
+          "alternatives": [
+            "Petra arbeitet bei der Deutschen Bank."
+          ]
         },
         {
           "answers": [
             "Andreas"
           ],
           "label": "7",
-          "prompt": "___ präsentiert morgen ein Projekt."
+          "prompt": "___ präsentiert morgen ein Projekt.",
+          "alternatives": [
+            "Andreas präsentiert morgen ein Projekt."
+          ]
         },
         {
           "answers": [
             "Andreas"
           ],
           "label": "8",
-          "prompt": "___ möchte gern ins Museum gehen."
+          "prompt": "___ möchte gern ins Museum gehen.",
+          "alternatives": [
+            "Andreas möchte gern ins Museum gehen."
+          ]
         },
         {
           "label": "e · Andreas wohnt in",
@@ -39749,7 +40783,10 @@ window.SPEKTRUM_BANKS={
             "geht"
           ],
           "label": "1",
-          "prompt": "Und wie ___ es dir? - Danke, auch gut."
+          "prompt": "Und wie ___ es dir? - Danke, auch gut.",
+          "alternatives": [
+            "Und wie geht es dir?"
+          ]
         },
         {
           "answers": [
@@ -39758,14 +40795,24 @@ window.SPEKTRUM_BANKS={
             "trinke"
           ],
           "label": "2",
-          "prompt": "Ich ___ jetzt einen Kaffee."
+          "prompt": "Ich ___ jetzt einen Kaffee.",
+          "alternatives": [
+            "Ich brauche jetzt einen Kaffee.",
+            "Ich nehme jetzt einen Kaffee.",
+            "Ich trinke jetzt einen Kaffee.",
+            "möchte",
+            "Ich möchte jetzt einen Kaffee."
+          ]
         },
         {
           "answers": [
             "möchtest"
           ],
           "label": "3",
-          "prompt": "Was ___ du trinken?"
+          "prompt": "Was ___ du trinken?",
+          "alternatives": [
+            "Was möchtest du trinken?"
+          ]
         },
         {
           "answers": [
@@ -39773,7 +40820,13 @@ window.SPEKTRUM_BANKS={
             "trinke"
           ],
           "label": "4",
-          "prompt": "Ich ___ vielleicht einen Tee oder einen Orangensaft."
+          "prompt": "Ich ___ vielleicht einen Tee oder einen Orangensaft.",
+          "alternatives": [
+            "Ich nehme vielleicht einen Tee oder einen Orangensaft.",
+            "Ich trinke vielleicht einen Tee oder einen Orangensaft.",
+            "möchte",
+            "Ich möchte vielleicht einen Tee oder einen Orangensaft."
+          ]
         },
         {
           "answers": [
@@ -39782,7 +40835,12 @@ window.SPEKTRUM_BANKS={
             "möchte"
           ],
           "label": "5",
-          "prompt": "Ich ___ einen Tee."
+          "prompt": "Ich ___ einen Tee.",
+          "alternatives": [
+            "Ich trinke einen Tee.",
+            "Ich nehme einen Tee.",
+            "Ich möchte einen Tee."
+          ]
         },
         {
           "answers": [
@@ -39790,7 +40848,11 @@ window.SPEKTRUM_BANKS={
             "Nehmen"
           ],
           "label": "6",
-          "prompt": "___ Sie auch ein Stück Schokoladenkuchen?"
+          "prompt": "___ Sie auch ein Stück Schokoladenkuchen?",
+          "alternatives": [
+            "Möchten Sie auch ein Stück Schokoladenkuchen?",
+            "Nehmen Sie auch ein Stück Schokoladenkuchen?"
+          ]
         },
         {
           "answers": [
@@ -39798,7 +40860,11 @@ window.SPEKTRUM_BANKS={
             "Nimmst"
           ],
           "label": "7",
-          "prompt": "___ du wirklich keinen Schokoladenkuchen?"
+          "prompt": "___ du wirklich keinen Schokoladenkuchen?",
+          "alternatives": [
+            "Möchtest du wirklich keinen Schokoladenkuchen?",
+            "Nimmst du wirklich keinen Schokoladenkuchen?"
+          ]
         },
         {
           "answers": [
@@ -39806,21 +40872,31 @@ window.SPEKTRUM_BANKS={
             "möchte"
           ],
           "label": "8",
-          "prompt": "Ach doch, ich ___ auch ein Stück."
+          "prompt": "Ach doch, ich ___ auch ein Stück.",
+          "alternatives": [
+            "Ach doch, ich nehme auch ein Stück.",
+            "Ach doch, ich möchte auch ein Stück."
+          ]
         },
         {
           "answers": [
             "zahlen"
           ],
           "label": "9",
-          "prompt": "Wir möchten gern ___"
+          "prompt": "Wir möchten gern ___",
+          "alternatives": [
+            "Wir möchten gern zahlen"
+          ]
         },
         {
           "answers": [
             "macht"
           ],
           "label": "10",
-          "prompt": "Zwei Kaffee und zwei Schokoladenkuchen, das ___ 8,60 Euro."
+          "prompt": "Zwei Kaffee und zwei Schokoladenkuchen, das ___ 8,60 Euro.",
+          "alternatives": [
+            "Zwei Kaffee und zwei Schokoladenkuchen, das macht 8,60 Euro."
+          ]
         }
       ]
     },
@@ -39831,35 +40907,50 @@ window.SPEKTRUM_BANKS={
             "ein Wasser"
           ],
           "label": "1",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Wasser)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Wasser).",
+          "alternatives": [
+            "Ich möchte ein Wasser"
+          ]
         },
         {
           "answers": [
             "eine Cola"
           ],
           "label": "2",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Cola)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Cola).",
+          "alternatives": [
+            "Ich möchte eine Cola"
+          ]
         },
         {
           "answers": [
             "einen Tee"
           ],
           "label": "3",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Tee)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Tee).",
+          "alternatives": [
+            "Ich möchte einen Tee"
+          ]
         },
         {
           "answers": [
             "eine Suppe"
           ],
           "label": "4",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Suppe)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Suppe).",
+          "alternatives": [
+            "Ich möchte eine Suppe"
+          ]
         },
         {
           "answers": [
             "ein Brötchen"
           ],
           "label": "5",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Brötchen)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Brötchen).",
+          "alternatives": [
+            "Ich möchte ein Brötchen"
+          ]
         },
         {
           "answers": [
@@ -39867,42 +40958,61 @@ window.SPEKTRUM_BANKS={
             "einen Kuchen"
           ],
           "label": "6",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Stück Kuchen)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Stück Kuchen).",
+          "alternatives": [
+            "Ich möchte ein Stück Kuchen",
+            "Ich möchte einen Kuchen"
+          ]
         },
         {
           "answers": [
             "einen Orangensaft"
           ],
           "label": "7",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Orangensaft)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Orangensaft).",
+          "alternatives": [
+            "Ich möchte einen Orangensaft"
+          ]
         },
         {
           "answers": [
             "einen Apfel"
           ],
           "label": "8",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Apfel)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Apfel).",
+          "alternatives": [
+            "Ich möchte einen Apfel"
+          ]
         },
         {
           "answers": [
             "eine Currywurst"
           ],
           "label": "9",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Currywurst)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Currywurst).",
+          "alternatives": [
+            "Ich möchte eine Currywurst"
+          ]
         },
         {
           "answers": [
             "einen Salat"
           ],
           "label": "10",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Salat)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Salat).",
+          "alternatives": [
+            "Ich möchte einen Salat"
+          ]
         },
         {
           "answers": [
             "ein Schnitzel"
           ],
           "label": "11",
-          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Schnitzel)."
+          "prompt": "Ich möchte ___ (Nomen mit Artikel im Akkusativ: Schnitzel).",
+          "alternatives": [
+            "Ich möchte ein Schnitzel"
+          ]
         }
       ]
     },
@@ -40070,105 +41180,150 @@ window.SPEKTRUM_BANKS={
             "Konferenz"
           ],
           "label": "1",
-          "prompt": "Ich bin beruflich hier. Ich besuche eine ___."
+          "prompt": "Ich bin beruflich hier. Ich besuche eine ___.",
+          "alternatives": [
+            "Ich besuche eine Konferenz."
+          ]
         },
         {
           "answers": [
             "Frau"
           ],
           "label": "2",
-          "prompt": "Meine ___ arbeitet dort als Ärztin."
+          "prompt": "Meine ___ arbeitet dort als Ärztin.",
+          "alternatives": [
+            "Meine Frau arbeitet dort als Ärztin."
+          ]
         },
         {
           "answers": [
             "Ärztin"
           ],
           "label": "3",
-          "prompt": "Meine Frau arbeitet dort als ___."
+          "prompt": "Meine Frau arbeitet dort als ___.",
+          "alternatives": [
+            "Meine Frau arbeitet dort als Ärztin."
+          ]
         },
         {
           "answers": [
             "Kinder"
           ],
           "label": "4",
-          "prompt": "Hast du ___?"
+          "prompt": "Hast du ___?",
+          "alternatives": [
+            "Hast du Kinder?"
+          ]
         },
         {
           "answers": [
             "Sohn"
           ],
           "label": "5",
-          "prompt": "Ja, ich habe einen ___. Er heißt Paul."
+          "prompt": "Ja, ich habe einen ___. Er heißt Paul.",
+          "alternatives": [
+            "Ja, ich habe einen Sohn."
+          ]
         },
         {
           "answers": [
             "Single"
           ],
           "label": "6",
-          "prompt": "Bist du verheiratet? – Nein, ich bin ___."
+          "prompt": "Bist du verheiratet? – Nein, ich bin ___.",
+          "alternatives": [
+            "– Nein, ich bin Single."
+          ]
         },
         {
           "answers": [
             "Zentrum"
           ],
           "label": "7",
-          "prompt": "Ich wohne hier im ___."
+          "prompt": "Ich wohne hier im ___.",
+          "alternatives": [
+            "Ich wohne hier im Zentrum."
+          ]
         },
         {
           "answers": [
             "Konferenz"
           ],
           "label": "8",
-          "prompt": "Wo ist deine ___? – Im Konferenzzentrum."
+          "prompt": "Wo ist deine ___? – Im Konferenzzentrum.",
+          "alternatives": [
+            "Wo ist deine Konferenz?"
+          ]
         },
         {
           "answers": [
             "Projekt"
           ],
           "label": "9",
-          "prompt": "Mein ___ präsentiere ich morgen."
+          "prompt": "Mein ___ präsentiere ich morgen.",
+          "alternatives": [
+            "Mein Projekt präsentiere ich morgen."
+          ]
         },
         {
           "answers": [
             "Schnitzel"
           ],
           "label": "10",
-          "prompt": "Möchtest du etwas essen? – Ja, ein ___."
+          "prompt": "Möchtest du etwas essen? – Ja, ein ___.",
+          "alternatives": [
+            "– Ja, ein Schnitzel."
+          ]
         },
         {
           "answers": [
             "Malerei"
           ],
           "label": "11",
-          "prompt": "Dort hängen Bilder aus 700 Jahren ___."
+          "prompt": "Dort hängen Bilder aus 700 Jahren ___.",
+          "alternatives": [
+            "Dort hängen Bilder aus 700 Jahren Malerei."
+          ]
         },
         {
           "answers": [
             "Lieblingsmaler"
           ],
           "label": "12",
-          "prompt": "Das war doch früher dein ___!"
+          "prompt": "Das war doch früher dein ___!",
+          "alternatives": [
+            "Das war doch früher dein Lieblingsmaler!"
+          ]
         },
         {
           "answers": [
             "Lieblingsmaler"
           ],
           "label": "13",
-          "prompt": "Er ist auch heute noch mein ___."
+          "prompt": "Er ist auch heute noch mein ___.",
+          "alternatives": [
+            "Er ist auch heute noch mein Lieblingsmaler."
+          ]
         },
         {
           "answers": [
             "Schnitzel"
           ],
           "label": "14",
-          "prompt": "Dann essen wir jetzt ein ___ und danach gehen wir ins Museum."
+          "prompt": "Dann essen wir jetzt ein ___ und danach gehen wir ins Museum.",
+          "alternatives": [
+            "Dann essen wir jetzt ein Schnitzel und danach gehen wir ins Museum."
+          ]
         },
         {
           "answers": [
             "Idee"
           ],
           "label": "15",
-          "prompt": "Prima ___! Das machen wir!"
+          "prompt": "Prima ___! Das machen wir!",
+          "alternatives": [
+            "Prima Idee!"
+          ]
         }
       ]
     },
@@ -40239,7 +41394,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "einen Schreibtisch"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Schreibtisch)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Schreibtisch).",
+          "alternatives": [
+            "Ich brauche einen Schreibtisch"
+          ]
         },
         {
           "label": "Ich brauche … 2",
@@ -40247,63 +41405,91 @@ window.SPEKTRUM_BANKS={
             "einen Laptop",
             "einen Computer"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Laptop)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Laptop).",
+          "alternatives": [
+            "Ich brauche einen Laptop",
+            "Ich brauche einen Computer"
+          ]
         },
         {
           "label": "Ich brauche … 3",
           "answers": [
             "eine Tasche"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Tasche)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Tasche).",
+          "alternatives": [
+            "Ich brauche eine Tasche"
+          ]
         },
         {
           "label": "Ich brauche … 4",
           "answers": [
             "ein Wörterbuch"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Wörterbuch)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Wörterbuch).",
+          "alternatives": [
+            "Ich brauche ein Wörterbuch"
+          ]
         },
         {
           "label": "Ich brauche … 5",
           "answers": [
             "einen Kalender"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Kalender)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Kalender).",
+          "alternatives": [
+            "Ich brauche einen Kalender"
+          ]
         },
         {
           "label": "Ich brauche … 6",
           "answers": [
             "eine Gitarre"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Gitarre)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Gitarre).",
+          "alternatives": [
+            "Ich brauche eine Gitarre"
+          ]
         },
         {
           "label": "Ich brauche … 7",
           "answers": [
             "eine Brille"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Brille)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Brille).",
+          "alternatives": [
+            "Ich brauche eine Brille"
+          ]
         },
         {
           "label": "Ich brauche … 8",
           "answers": [
             "eine Lampe"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Lampe)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Lampe).",
+          "alternatives": [
+            "Ich brauche eine Lampe"
+          ]
         },
         {
           "label": "Ich brauche … 9",
           "answers": [
             "ein Handy"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Handy)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Handy).",
+          "alternatives": [
+            "Ich brauche ein Handy"
+          ]
         },
         {
           "label": "Ich brauche … 10",
           "answers": [
             "einen Bildschirm"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Bildschirm)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Bildschirm).",
+          "alternatives": [
+            "Ich brauche einen Bildschirm"
+          ]
         },
         {
           "label": "Ich brauche … 11",
@@ -40311,7 +41497,11 @@ window.SPEKTRUM_BANKS={
             "eine Flasche Wasser",
             "eine Wasserflasche"
           ],
-          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Flasche Wasser)."
+          "prompt": "Ich brauche ___ (mit Artikel im Akkusativ: Flasche Wasser).",
+          "alternatives": [
+            "Ich brauche eine Flasche Wasser",
+            "Ich brauche eine Wasserflasche"
+          ]
         }
       ]
     },
@@ -40323,7 +41513,10 @@ window.SPEKTRUM_BANKS={
             "Woher kommst du",
             "Woher kommen Sie"
           ],
-          "label": "1 — Ich komme aus Schweden."
+          "label": "1 — Ich komme aus Schweden.",
+          "alternatives": [
+            "Aus welchem Land kommst du?"
+          ]
         },
         {
           "prompt": "Wo?",
@@ -40331,7 +41524,10 @@ window.SPEKTRUM_BANKS={
             "Wo wohnst du",
             "Wo wohnen Sie"
           ],
-          "label": "2 — In Stockholm."
+          "label": "2 — In Stockholm.",
+          "alternatives": [
+            "Wo lebst du?"
+          ]
         },
         {
           "prompt": "Hobby?",
@@ -40339,7 +41535,10 @@ window.SPEKTRUM_BANKS={
             "Was machst du gern",
             "Was machen Sie gern"
           ],
-          "label": "3 — Ich spiele gern Gitarre."
+          "label": "3 — Ich spiele gern Gitarre.",
+          "alternatives": [
+            "Was machst du in deiner Freizeit gern?"
+          ]
         },
         {
           "prompt": "Sprachen?",
@@ -40347,7 +41546,10 @@ window.SPEKTRUM_BANKS={
             "Welche Sprachen sprichst du",
             "Welche Sprachen sprechen Sie"
           ],
-          "label": "4 — Ich spreche Schwedisch und Englisch."
+          "label": "4 — Ich spreche Schwedisch und Englisch.",
+          "alternatives": [
+            "Was für Sprachen sprichst du?"
+          ]
         },
         {
           "prompt": "Ja/Nein-Frage?",
@@ -40355,7 +41557,10 @@ window.SPEKTRUM_BANKS={
             "Sprichst du ein bisschen Spanisch",
             "Sprechen Sie ein bisschen Spanisch"
           ],
-          "label": "5 — Ja, ich spreche ein bisschen Spanisch."
+          "label": "5 — Ja, ich spreche ein bisschen Spanisch.",
+          "alternatives": [
+            "Sprichst du ein wenig Spanisch?"
+          ]
         }
       ]
     },
@@ -40709,7 +41914,8 @@ window.SPEKTRUM_BANKS={
             "089 3619590",
             "0893619590"
           ],
-          "label": "1"
+          "label": "1",
+          "answerFormat": "phone"
         },
         {
           "prompt": "Wie lautet die zweite Telefonnummer in der Aufnahme? Schreiben Sie die Ziffern.",
@@ -40717,7 +41923,8 @@ window.SPEKTRUM_BANKS={
             "030 565420",
             "030565420"
           ],
-          "label": "2"
+          "label": "2",
+          "answerFormat": "phone"
         },
         {
           "prompt": "Wie lautet die dritte Telefonnummer in der Aufnahme? Schreiben Sie die Ziffern.",
@@ -40725,7 +41932,8 @@ window.SPEKTRUM_BANKS={
             "0044 1227 761862",
             "00441227761862"
           ],
-          "label": "3"
+          "label": "3",
+          "answerFormat": "phone"
         },
         {
           "prompt": "Wie lautet die vierte Telefonnummer in der Aufnahme? Schreiben Sie die Ziffern.",
@@ -40733,7 +41941,8 @@ window.SPEKTRUM_BANKS={
             "0117 384016",
             "0117384016"
           ],
-          "label": "4"
+          "label": "4",
+          "answerFormat": "phone"
         }
       ]
     },
@@ -40976,7 +42185,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Er ist beruflich hier"
           ],
-          "label": "1"
+          "label": "1",
+          "alternatives": [
+            "Beruflich ist er hier."
+          ]
         },
         {
           "prompt": "er · eine Konferenz · besuchen",
@@ -41006,7 +42218,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Der Lieblingsmaler von Andreas ist Claude Monet"
           ],
-          "label": "5"
+          "label": "5",
+          "alternatives": [
+            "Claude Monet ist der Lieblingsmaler von Andreas.",
+            "Andreas’ Lieblingsmaler ist Claude Monet."
+          ]
         }
       ]
     },
@@ -41255,7 +42471,8 @@ window.SPEKTRUM_BANKS={
             "24.5.1983",
             "24.05.1983"
           ],
-          "label": "a4"
+          "label": "a4",
+          "answerFormat": "date"
         },
         {
           "prompt": "Staatsangehörigkeit",
@@ -41293,7 +42510,8 @@ window.SPEKTRUM_BANKS={
             "+41618465392",
             "41 61 846 53 92"
           ],
-          "label": "a9"
+          "label": "a9",
+          "answerFormat": "phone"
         },
         {
           "prompt": "E-Mail",
@@ -41386,56 +42604,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "ie"
           ],
-          "label": "c1"
+          "label": "c1",
+          "alternatives": [
+            "Vier"
+          ]
         },
         {
           "prompt": "B__cher",
           "answers": [
             "ü"
           ],
-          "label": "c2"
+          "label": "c2",
+          "alternatives": [
+            "Bücher"
+          ]
         },
         {
           "prompt": "l__be",
           "answers": [
             "ie"
           ],
-          "label": "c3"
+          "label": "c3",
+          "alternatives": [
+            "Liebe"
+          ]
         },
         {
           "prompt": "Gr__ße",
           "answers": [
             "ü"
           ],
-          "label": "c4"
+          "label": "c4",
+          "alternatives": [
+            "Grüße"
+          ]
         },
         {
           "prompt": "v__le",
           "answers": [
             "ie"
           ],
-          "label": "c5"
+          "label": "c5",
+          "alternatives": [
+            "Viele"
+          ]
         },
         {
           "prompt": "St__hle",
           "answers": [
             "ü"
           ],
-          "label": "c6"
+          "label": "c6",
+          "alternatives": [
+            "Stühle"
+          ]
         },
         {
           "prompt": "f__nf",
           "answers": [
             "ü"
           ],
-          "label": "c7"
+          "label": "c7",
+          "alternatives": [
+            "Fünf"
+          ]
         },
         {
           "prompt": "Z__mmer",
           "answers": [
             "i"
           ],
-          "label": "c8"
+          "label": "c8",
+          "alternatives": [
+            "Zimmer"
+          ]
         }
       ]
     },
@@ -41446,7 +42688,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Skyline"
           ],
-          "label": "1a"
+          "label": "1a",
+          "alternatives": [
+            "Frankfurt hat eine Skyline wie Manhattan."
+          ]
         },
         {
           "prompt": "Manche Leute sagen zu Frankfurt ___.",
@@ -41454,35 +42699,51 @@ window.SPEKTRUM_BANKS={
             "Mainhattan",
             "Bankfurt"
           ],
-          "label": "1b"
+          "label": "1b",
+          "alternatives": [
+            "Manche Leute sagen zu Frankfurt Mainhattan.",
+            "Manche Leute sagen zu Frankfurt Bankfurt."
+          ]
         },
         {
           "prompt": "Frankfurt hat viele ___.",
           "answers": [
             "Banken"
           ],
-          "label": "2"
+          "label": "2",
+          "alternatives": [
+            "Frankfurt hat viele Banken."
+          ]
         },
         {
           "prompt": "den größten deutschen ___.",
           "answers": [
             "Flughafen"
           ],
-          "label": "3a"
+          "label": "3a",
+          "alternatives": [
+            "Den größten deutschen Flughafen."
+          ]
         },
         {
           "prompt": "Er ist über 100 ___.",
           "answers": [
             "Jahre alt"
           ],
-          "label": "3b"
+          "label": "3b",
+          "alternatives": [
+            "Er ist über 100 Jahre alt."
+          ]
         },
         {
           "prompt": "Frankfurt hat zwei ___.",
           "answers": [
             "Universitäten"
           ],
-          "label": "4"
+          "label": "4",
+          "alternatives": [
+            "Frankfurt hat zwei Universitäten."
+          ]
         },
         {
           "prompt": "Im Städel Museum hängen über ___.",
@@ -41490,7 +42751,11 @@ window.SPEKTRUM_BANKS={
             "1 000 Gemälde",
             "1000 Gemälde"
           ],
-          "label": "5"
+          "label": "5",
+          "alternatives": [
+            "Im Städel Museum hängen über 1 000 Gemälde.",
+            "Im Städel Museum hängen über 1000 Gemälde."
+          ]
         }
       ]
     },
@@ -41564,7 +42829,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Dann nehme ich auch noch ein Stück Käsekuchen"
           ],
-          "label": "10"
+          "label": "10",
+          "alternatives": [
+            "Ich nehme dann auch noch ein Stück Käsekuchen"
+          ]
         },
         {
           "prompt": "Kellnerin: Schließen Sie den Dialog ab.",
@@ -41583,7 +42851,10 @@ window.SPEKTRUM_BANKS={
             "RESERVIERUNG",
             "Reservierung"
           ],
-          "label": "1"
+          "label": "1",
+          "alternatives": [
+            "Haben Sie eine RESERVIERUNG?"
+          ]
         },
         {
           "prompt": "Wir ___ noch ein Zimmer für Sie.",
@@ -41591,7 +42862,10 @@ window.SPEKTRUM_BANKS={
             "HABEN",
             "haben"
           ],
-          "label": "2"
+          "label": "2",
+          "alternatives": [
+            "Wir HABEN noch ein Zimmer für Sie."
+          ]
         },
         {
           "prompt": "Möchten Sie ein ___?",
@@ -41607,7 +42881,10 @@ window.SPEKTRUM_BANKS={
             "KOSTET",
             "kostet"
           ],
-          "label": "4"
+          "label": "4",
+          "alternatives": [
+            "Was KOSTET das Zimmer?"
+          ]
         },
         {
           "prompt": "Mit ___?",
@@ -41615,7 +42892,10 @@ window.SPEKTRUM_BANKS={
             "FRÜHSTÜCK",
             "Frühstück"
           ],
-          "label": "5"
+          "label": "5",
+          "alternatives": [
+            "Mit FRÜHSTÜCK?"
+          ]
         },
         {
           "prompt": "___, das nehme ich.",
@@ -41623,7 +42903,10 @@ window.SPEKTRUM_BANKS={
             "GUT",
             "gut"
           ],
-          "label": "6"
+          "label": "6",
+          "alternatives": [
+            "GUT, das nehme ich."
+          ]
         },
         {
           "prompt": "Zahlen Sie ___?",
@@ -41631,7 +42914,10 @@ window.SPEKTRUM_BANKS={
             "BAR",
             "bar"
           ],
-          "label": "7"
+          "label": "7",
+          "alternatives": [
+            "Zahlen Sie BAR?"
+          ]
         },
         {
           "prompt": "Nein, mit ___.",
@@ -41639,7 +42925,10 @@ window.SPEKTRUM_BANKS={
             "KREDITKARTE",
             "Kreditkarte"
           ],
-          "label": "8"
+          "label": "8",
+          "alternatives": [
+            "Nein, mit KREDITKARTE."
+          ]
         },
         {
           "prompt": "Welches Lösungswort ergeben die markierten Buchstaben?",
@@ -41658,14 +42947,20 @@ window.SPEKTRUM_BANKS={
             "keine Zeit"
           ],
           "label": "1",
-          "prompt": "Maria hat leider ___ für einen Kaffee."
+          "prompt": "Maria hat leider ___ für einen Kaffee.",
+          "alternatives": [
+            "Maria hat leider keine Zeit für einen Kaffee."
+          ]
         },
         {
           "answers": [
             "Büro"
           ],
           "label": "2",
-          "prompt": "Brigitte ist am Mittwochvormittag im ___."
+          "prompt": "Brigitte ist am Mittwochvormittag im ___.",
+          "alternatives": [
+            "Brigitte ist am Mittwochvormittag im Büro."
+          ]
         },
         {
           "answers": [
@@ -41705,56 +43000,80 @@ window.SPEKTRUM_BANKS={
             "arbeiten"
           ],
           "label": "1",
-          "prompt": "Ergänzen Sie den Infinitiv: als Statistikerin ___."
+          "prompt": "Ergänzen Sie den Infinitiv: als Statistikerin ___.",
+          "alternatives": [
+            "Als Statistikerin arbeiten."
+          ]
         },
         {
           "answers": [
             "aufstehen"
           ],
           "label": "2",
-          "prompt": "Ergänzen Sie den Infinitiv: morgens um 7 Uhr ___."
+          "prompt": "Ergänzen Sie den Infinitiv: morgens um 7 Uhr ___.",
+          "alternatives": [
+            "Morgens um 7 Uhr aufstehen."
+          ]
         },
         {
           "answers": [
             "frühstücken"
           ],
           "label": "3",
-          "prompt": "Ergänzen Sie den Infinitiv: um 7.30 Uhr ___."
+          "prompt": "Ergänzen Sie den Infinitiv: um 7.30 Uhr ___.",
+          "alternatives": [
+            "Um 7.30 Uhr frühstücken."
+          ]
         },
         {
           "answers": [
             "machen"
           ],
           "label": "4",
-          "prompt": "Ergänzen Sie den Infinitiv: Gymnastik ___."
+          "prompt": "Ergänzen Sie den Infinitiv: Gymnastik ___.",
+          "alternatives": [
+            "Gymnastik machen."
+          ]
         },
         {
           "answers": [
             "fahren"
           ],
           "label": "5",
-          "prompt": "Ergänzen Sie den Infinitiv: ins Büro ___."
+          "prompt": "Ergänzen Sie den Infinitiv: ins Büro ___.",
+          "alternatives": [
+            "Ins Büro fahren."
+          ]
         },
         {
           "answers": [
             "analysieren"
           ],
           "label": "6",
-          "prompt": "Ergänzen Sie den Infinitiv: Daten ___."
+          "prompt": "Ergänzen Sie den Infinitiv: Daten ___.",
+          "alternatives": [
+            "Daten analysieren."
+          ]
         },
         {
           "answers": [
             "schreiben"
           ],
           "label": "7",
-          "prompt": "Ergänzen Sie den Infinitiv: E-Mails und Berichte ___."
+          "prompt": "Ergänzen Sie den Infinitiv: E-Mails und Berichte ___.",
+          "alternatives": [
+            "E-Mails und Berichte schreiben."
+          ]
         },
         {
           "answers": [
             "haben"
           ],
           "label": "8",
-          "prompt": "Ergänzen Sie den Infinitiv: eine Besprechung ___."
+          "prompt": "Ergänzen Sie den Infinitiv: eine Besprechung ___.",
+          "alternatives": [
+            "Eine Besprechung haben."
+          ]
         },
         {
           "answers": [
@@ -41782,42 +43101,60 @@ window.SPEKTRUM_BANKS={
             "einkaufen"
           ],
           "label": "12",
-          "prompt": "Ergänzen Sie den Infinitiv: in der Stadt ___."
+          "prompt": "Ergänzen Sie den Infinitiv: in der Stadt ___.",
+          "alternatives": [
+            "In der Stadt einkaufen."
+          ]
         },
         {
           "answers": [
             "kaufen"
           ],
           "label": "13",
-          "prompt": "Ergänzen Sie den Infinitiv: Schuhe ___."
+          "prompt": "Ergänzen Sie den Infinitiv: Schuhe ___.",
+          "alternatives": [
+            "Schuhe kaufen."
+          ]
         },
         {
           "answers": [
             "gehen"
           ],
           "label": "14",
-          "prompt": "Ergänzen Sie den Infinitiv: in ein Restaurant ___."
+          "prompt": "Ergänzen Sie den Infinitiv: in ein Restaurant ___.",
+          "alternatives": [
+            "In ein Restaurant gehen."
+          ]
         },
         {
           "answers": [
             "sein"
           ],
           "label": "15",
-          "prompt": "Ergänzen Sie den Infinitiv: Student ___."
+          "prompt": "Ergänzen Sie den Infinitiv: Student ___.",
+          "alternatives": [
+            "Student sein."
+          ]
         },
         {
           "answers": [
             "besuchen"
           ],
           "label": "16",
-          "prompt": "Ergänzen Sie den Infinitiv: Seminare und Vorlesungen ___."
+          "prompt": "Ergänzen Sie den Infinitiv: Seminare und Vorlesungen ___.",
+          "alternatives": [
+            "Seminare und Vorlesungen besuchen."
+          ]
         },
         {
           "answers": [
             "ausgehen"
           ],
           "label": "17",
-          "prompt": "Ergänzen Sie den Infinitiv: mit Freunden ___."
+          "prompt": "Ergänzen Sie den Infinitiv: mit Freunden ___.",
+          "alternatives": [
+            "Mit Freunden ausgehen."
+          ]
         }
       ]
     },
@@ -41912,14 +43249,16 @@ window.SPEKTRUM_BANKS={
             "9.00"
           ],
           "label": "1",
-          "prompt": "Um wie viel Uhr beginnt die Besprechung mit dem Direktor?"
+          "prompt": "Um wie viel Uhr beginnt die Besprechung mit dem Direktor?",
+          "answerFormat": "time"
         },
         {
           "answers": [
             "11.00"
           ],
           "label": "2",
-          "prompt": "Wann ist die Telefonkonferenz?"
+          "prompt": "Wann ist die Telefonkonferenz?",
+          "answerFormat": "time"
         },
         {
           "answers": [
@@ -41933,7 +43272,8 @@ window.SPEKTRUM_BANKS={
             "14.30"
           ],
           "label": "4",
-          "prompt": "Wann telefoniert Frau Lustig mit den Kollegen?"
+          "prompt": "Wann telefoniert Frau Lustig mit den Kollegen?",
+          "answerFormat": "time"
         },
         {
           "answers": [
@@ -41954,49 +43294,71 @@ window.SPEKTRUM_BANKS={
             "dringend"
           ],
           "label": "7",
-          "prompt": "Ist es ___?"
+          "prompt": "Ist es ___?",
+          "alternatives": [
+            "Ist es dringend?"
+          ]
         },
         {
           "answers": [
             "eine Projektidee vorstellen"
           ],
           "label": "8",
-          "prompt": "Ja, ich möchte ___. Ist es heute möglich?"
+          "prompt": "Ja, ich möchte ___. Ist es heute möglich?",
+          "alternatives": [
+            "Ja, ich möchte eine Projektidee vorstellen."
+          ]
         },
         {
           "answers": [
             "Zeit"
           ],
           "label": "9",
-          "prompt": "Am Vormittag hat Frau Lustig leider keine ___."
+          "prompt": "Am Vormittag hat Frau Lustig leider keine ___.",
+          "alternatives": [
+            "Am Vormittag hat Frau Lustig leider keine Zeit."
+          ]
         },
         {
           "answers": [
             "Die Besprechung dauert"
           ],
           "label": "10",
-          "prompt": "Um 9.00 Uhr hat sie eine Besprechung. ___ zwei Stunden."
+          "prompt": "Um 9.00 Uhr hat sie eine Besprechung. ___ zwei Stunden.",
+          "alternatives": [
+            "Die Besprechung dauert zwei Stunden.",
+            "Um 9.00 Uhr hat sie eine Besprechung. Die Besprechung dauert zwei Stunden."
+          ]
         },
         {
           "answers": [
             "Mittagspause"
           ],
           "label": "11",
-          "prompt": "Um 12.30 Uhr macht sie ___."
+          "prompt": "Um 12.30 Uhr macht sie ___.",
+          "alternatives": [
+            "Um 12.30 Uhr macht sie Mittagspause."
+          ]
         },
         {
           "answers": [
             "einen Bericht"
           ],
           "label": "12",
-          "prompt": "Um 13.30 Uhr schreibt Frau Lustig ___."
+          "prompt": "Um 13.30 Uhr schreibt Frau Lustig ___.",
+          "alternatives": [
+            "Um 13.30 Uhr schreibt Frau Lustig einen Bericht."
+          ]
         },
         {
           "answers": [
             "nach Berlin"
           ],
           "label": "13",
-          "prompt": "Um 16.00 Uhr fährt sie ___."
+          "prompt": "Um 16.00 Uhr fährt sie ___.",
+          "alternatives": [
+            "Um 16.00 Uhr fährt sie nach Berlin."
+          ]
         },
         {
           "answers": [
@@ -42010,28 +43372,37 @@ window.SPEKTRUM_BANKS={
             "gerne am Montag"
           ],
           "label": "15",
-          "prompt": "Sie können ___ wieder anrufen."
+          "prompt": "Sie können ___ wieder anrufen.",
+          "alternatives": [
+            "Sie können gerne am Montag wieder anrufen."
+          ]
         },
         {
           "answers": [
             "Welche Telefonnummer hat"
           ],
           "label": "16",
-          "prompt": "___ Frau Esser?"
+          "prompt": "___ Frau Esser?",
+          "alternatives": [
+            "Welche Telefonnummer hat Frau Esser?"
+          ]
         },
         {
           "answers": [
             "Ich wiederhole"
           ],
           "label": "17",
-          "prompt": "___: 7 63 54 26."
+          "prompt": "Herr Gruber bestätigt die Telefonnummer: „___: 7 63 54 26.“"
         },
         {
           "answers": [
             "Viel Erfolg"
           ],
           "label": "18",
-          "prompt": "Ja. ___, Herr Gruber."
+          "prompt": "Ja. ___, Herr Gruber.",
+          "alternatives": [
+            "Ja. Viel Erfolg, Herr Gruber."
+          ]
         }
       ]
     },
@@ -42043,7 +43414,13 @@ window.SPEKTRUM_BANKS={
             "12.10 Uhr"
           ],
           "label": "1",
-          "prompt": "Die Mittagspause beginnt um ___ Uhr."
+          "prompt": "Die Mittagspause beginnt um ___ Uhr.",
+          "answerFormat": "time",
+          "alternatives": [
+            "Die Mittagspause beginnt um 12.10 Uhr.",
+            "12.10",
+            "Die Mittagspause beginnt um zehn nach zwölf."
+          ]
         },
         {
           "answers": [
@@ -42051,7 +43428,13 @@ window.SPEKTRUM_BANKS={
             "15.40 Uhr"
           ],
           "label": "2",
-          "prompt": "Die Präsentation beginnt um ___ Uhr."
+          "prompt": "Die Präsentation beginnt um ___ Uhr.",
+          "answerFormat": "time",
+          "alternatives": [
+            "Die Präsentation beginnt um 15.40 Uhr.",
+            "15.40",
+            "Die Präsentation beginnt um zwanzig vor vier."
+          ]
         },
         {
           "answers": [
@@ -42059,7 +43442,13 @@ window.SPEKTRUM_BANKS={
             "17.45 Uhr"
           ],
           "label": "3",
-          "prompt": "Das Tennisspiel beginnt um ___ Uhr."
+          "prompt": "Das Tennisspiel beginnt um ___ Uhr.",
+          "answerFormat": "time",
+          "alternatives": [
+            "Das Tennisspiel beginnt um 17.45 Uhr.",
+            "17.45",
+            "Das Tennisspiel beginnt um Viertel vor sechs."
+          ]
         },
         {
           "answers": [
@@ -42067,7 +43456,13 @@ window.SPEKTRUM_BANKS={
             "18.30 Uhr"
           ],
           "label": "4",
-          "prompt": "Der Unterricht beginnt um ___ Uhr."
+          "prompt": "Der Unterricht beginnt um ___ Uhr.",
+          "answerFormat": "time",
+          "alternatives": [
+            "Der Unterricht beginnt um 18.30 Uhr.",
+            "18.30",
+            "Der Unterricht beginnt um halb sieben."
+          ]
         },
         {
           "answers": [
@@ -42077,7 +43472,13 @@ window.SPEKTRUM_BANKS={
             "20.05 Uhr"
           ],
           "label": "5",
-          "prompt": "Die Konferenz beginnt um ___ Uhr."
+          "prompt": "Die Konferenz beginnt um ___ Uhr.",
+          "answerFormat": "time",
+          "alternatives": [
+            "Die Konferenz beginnt um 8.05 Uhr.",
+            "8.05",
+            "Die Konferenz beginnt um fünf nach acht."
+          ]
         },
         {
           "answers": [
@@ -42087,7 +43488,13 @@ window.SPEKTRUM_BANKS={
             "21.20 Uhr"
           ],
           "label": "6",
-          "prompt": "Die Prüfung beginnt um ___ Uhr."
+          "prompt": "Die Prüfung beginnt um ___ Uhr.",
+          "answerFormat": "time",
+          "alternatives": [
+            "Die Prüfung beginnt um 9.20 Uhr.",
+            "9.20",
+            "Die Prüfung beginnt um zwanzig nach neun."
+          ]
         }
       ]
     },
@@ -42173,63 +43580,90 @@ window.SPEKTRUM_BANKS={
             "bis"
           ],
           "label": "2",
-          "prompt": "Sie arbeitet von Montag ___ Donnerstag. (Ende)"
+          "prompt": "Sie arbeitet von Montag ___ Donnerstag. (Ende)",
+          "alternatives": [
+            "Sie arbeitet von Montag bis Donnerstag."
+          ]
         },
         {
           "answers": [
             "Am"
           ],
           "label": "3",
-          "prompt": "___ Freitag arbeitet sie nicht."
+          "prompt": "___ Freitag arbeitet sie nicht.",
+          "alternatives": [
+            "Am Freitag arbeitet sie nicht."
+          ]
         },
         {
           "answers": [
             "Am"
           ],
           "label": "4",
-          "prompt": "___ Vormittag schreibt Frau Müller E-Mails."
+          "prompt": "___ Vormittag schreibt Frau Müller E-Mails.",
+          "alternatives": [
+            "Am Vormittag schreibt Frau Müller E-Mails."
+          ]
         },
         {
           "answers": [
             "um"
           ],
           "label": "5",
-          "prompt": "Die Besprechung fängt ___ 13.30 Uhr an."
+          "prompt": "Die Besprechung fängt ___ 13.30 Uhr an.",
+          "alternatives": [
+            "Die Besprechung fängt um 13.30 Uhr an."
+          ]
         },
         {
           "answers": [
             "Von"
           ],
           "label": "6",
-          "prompt": "___ 13.30 bis 14.30 Uhr spricht sie mit Kollegen."
+          "prompt": "___ 13.30 bis 14.30 Uhr spricht sie mit Kollegen.",
+          "alternatives": [
+            "Von 13.30 bis 14.30 Uhr spricht sie mit Kollegen."
+          ]
         },
         {
           "answers": [
             "bis"
           ],
           "label": "7",
-          "prompt": "Von 13.30 ___ 14.30 Uhr spricht sie mit Kollegen."
+          "prompt": "Von 13.30 ___ 14.30 Uhr spricht sie mit Kollegen.",
+          "alternatives": [
+            "Von 13.30 bis 14.30 Uhr spricht sie mit Kollegen."
+          ]
         },
         {
           "answers": [
             "am"
           ],
           "label": "8",
-          "prompt": "Die Präsentation ist ___ Freitag …"
+          "prompt": "Die Präsentation ist ___ Freitag …",
+          "alternatives": [
+            "Die Präsentation ist am Freitag"
+          ]
         },
         {
           "answers": [
             "um"
           ],
           "label": "9",
-          "prompt": "Die Präsentation ist am Freitag ___ 15.00 Uhr."
+          "prompt": "Die Präsentation ist am Freitag ___ 15.00 Uhr.",
+          "alternatives": [
+            "Die Präsentation ist am Freitag um 15.00 Uhr."
+          ]
         },
         {
           "answers": [
             "Um"
           ],
           "label": "10",
-          "prompt": "Wann ist die Präsentation zu Ende? ___ 16.30 Uhr."
+          "prompt": "Wann ist die Präsentation zu Ende? ___ 16.30 Uhr.",
+          "alternatives": [
+            "Um 16.30 Uhr."
+          ]
         }
       ]
     },
@@ -42240,42 +43674,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "schläft"
           ],
-          "prompt": "Er ___ etwa 24 Jahre und 4 Monate. (schlafen)"
+          "prompt": "Er ___ etwa 24 Jahre und 4 Monate. (schlafen)",
+          "alternatives": [
+            "Er schläft etwa 24 Jahre und 4 Monate."
+          ]
         },
         {
           "label": "Verb 2",
           "answers": [
             "sieht fern"
           ],
-          "prompt": "Zwölf Jahre ___ er ___. (fernsehen)"
+          "prompt": "Zwölf Jahre ___ er ___. (fernsehen)",
+          "alternatives": [
+            "Zwölf Jahre sieht er fern."
+          ]
         },
         {
           "label": "Verb 3",
           "answers": [
             "spricht"
           ],
-          "prompt": "Zwölf Jahre ___ er mit anderen Menschen. (sprechen)"
+          "prompt": "Zwölf Jahre ___ er mit anderen Menschen. (sprechen)",
+          "alternatives": [
+            "Zwölf Jahre spricht er mit anderen Menschen."
+          ]
         },
         {
           "label": "Verb 4",
           "answers": [
             "arbeitet"
           ],
-          "prompt": "Er ___ acht Jahre. (arbeiten)"
+          "prompt": "Er ___ acht Jahre. (arbeiten)",
+          "alternatives": [
+            "Er arbeitet acht Jahre."
+          ]
         },
         {
           "label": "Verb 5",
           "answers": [
             "isst"
           ],
-          "prompt": "Fünf Jahre ___ und trinkt er. (essen)"
+          "prompt": "Fünf Jahre ___ und trinkt er. (essen)",
+          "alternatives": [
+            "Fünf Jahre isst und trinkt er."
+          ]
         },
         {
           "label": "Verb 6",
           "answers": [
             "trinkt"
           ],
-          "prompt": "Fünf Jahre isst und ___ er. (trinken)"
+          "prompt": "Fünf Jahre isst und ___ er. (trinken)",
+          "alternatives": [
+            "Fünf Jahre isst und trinkt er."
+          ]
         },
         {
           "label": "Verb 7",
@@ -42289,28 +43741,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "sitzt"
           ],
-          "prompt": "Zwei Jahre und sechs Monate ___ er im Auto. (sitzen)"
+          "prompt": "Zwei Jahre und sechs Monate ___ er im Auto. (sitzen)",
+          "alternatives": [
+            "Zwei Jahre und sechs Monate sitzt er im Auto."
+          ]
         },
         {
           "label": "Verb 9",
           "answers": [
             "treibt"
           ],
-          "prompt": "Ein Jahr und sieben Monate ___ er Sport. (treiben)"
+          "prompt": "Ein Jahr und sieben Monate ___ er Sport. (treiben)",
+          "alternatives": [
+            "Ein Jahr und sieben Monate treibt er Sport."
+          ]
         },
         {
           "label": "Verb 10",
           "answers": [
             "geht"
           ],
-          "prompt": "Zwölf Monate ___ er ins Kino, Theater oder auf Konzerte. (gehen)"
+          "prompt": "Zwölf Monate ___ er ins Kino, Theater oder auf Konzerte. (gehen)",
+          "alternatives": [
+            "Zwölf Monate geht er ins Kino, Theater oder auf Konzerte."
+          ]
         },
         {
           "label": "Verb 11",
           "answers": [
             "spielt"
           ],
-          "prompt": "Nur neun Monate ___ er mit seinen Kindern. (spielen)"
+          "prompt": "Nur neun Monate ___ er mit seinen Kindern. (spielen)",
+          "alternatives": [
+            "Nur neun Monate spielt er mit seinen Kindern."
+          ]
         }
       ]
     },
@@ -42433,98 +43897,140 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Möchten"
           ],
-          "prompt": "___ (möchte) Sie schon etwas trinken?"
+          "prompt": "___ (möchte) Sie schon etwas trinken?",
+          "alternatives": [
+            "Möchten Sie schon etwas trinken?"
+          ]
         },
         {
           "label": "b · Verb 2",
           "answers": [
             "nehme"
           ],
-          "prompt": "Ich ___ (nehmen) ein Mineralwasser ohne Sprudel."
+          "prompt": "Ich ___ (nehmen) ein Mineralwasser ohne Sprudel.",
+          "alternatives": [
+            "Ich nehme ein Mineralwasser ohne Sprudel."
+          ]
         },
         {
           "label": "b · Verb 3",
           "answers": [
             "kommen"
           ],
-          "prompt": "Die Getränke ___ (kommen) sofort."
+          "prompt": "Die Getränke ___ (kommen) sofort.",
+          "alternatives": [
+            "Die Getränke kommen sofort."
+          ]
         },
         {
           "label": "b · Verb 4",
           "answers": [
             "nimmst"
           ],
-          "prompt": "Was ___ (nehmen) du?"
+          "prompt": "Was ___ (nehmen) du?",
+          "alternatives": [
+            "Was nimmst du?"
+          ]
         },
         {
           "label": "b · Verb 5",
           "answers": [
             "nehme"
           ],
-          "prompt": "Ich denke, ich ___ (nehmen) als Vorspeise die Tomatensuppe."
+          "prompt": "Ich denke, ich ___ (nehmen) als Vorspeise die Tomatensuppe.",
+          "alternatives": [
+            "Ich denke, ich nehme als Vorspeise die Tomatensuppe."
+          ]
         },
         {
           "label": "b · Verb 6",
           "answers": [
             "esse"
           ],
-          "prompt": "Ich ___ (essen) Nudeln mit Hühnerfleisch."
+          "prompt": "Ich ___ (essen) Nudeln mit Hühnerfleisch.",
+          "alternatives": [
+            "Ich esse Nudeln mit Hühnerfleisch."
+          ]
         },
         {
           "label": "b · Verb 7",
           "answers": [
             "Möchtest"
           ],
-          "prompt": "___ (möchte) du keine Vorspeise?"
+          "prompt": "___ (möchte) du keine Vorspeise?",
+          "alternatives": [
+            "Möchtest du keine Vorspeise?"
+          ]
         },
         {
           "label": "b · Verb 8",
           "answers": [
             "nehme"
           ],
-          "prompt": "Nein, ich ___ (nehmen) nur die Nudeln."
+          "prompt": "Nein, ich ___ (nehmen) nur die Nudeln.",
+          "alternatives": [
+            "Nein, ich nehme nur die Nudeln."
+          ]
         },
         {
           "label": "b · Verb 9",
           "answers": [
             "schmeckt"
           ],
-          "prompt": "Wie ___ (schmecken) dein Schnitzel?"
+          "prompt": "Wie ___ (schmecken) dein Schnitzel?",
+          "alternatives": [
+            "Wie schmeckt dein Schnitzel?"
+          ]
         },
         {
           "label": "b · Verb 10",
           "answers": [
             "ist"
           ],
-          "prompt": "Das Fleisch ___ (sein) zu zäh."
+          "prompt": "Das Fleisch ___ (sein) zu zäh.",
+          "alternatives": [
+            "Das Fleisch ist zu zäh."
+          ]
         },
         {
           "label": "b · Verb 11",
           "answers": [
             "schmeckt"
           ],
-          "prompt": "Der Kartoffelsalat ___ (schmecken) auch nicht."
+          "prompt": "Der Kartoffelsalat ___ (schmecken) auch nicht.",
+          "alternatives": [
+            "Der Kartoffelsalat schmeckt auch nicht."
+          ]
         },
         {
           "label": "b · Verb 12",
           "answers": [
             "findest"
           ],
-          "prompt": "Wie ___ (finden) du die Nudeln?"
+          "prompt": "Wie ___ (finden) du die Nudeln?",
+          "alternatives": [
+            "Wie findest du die Nudeln?"
+          ]
         },
         {
           "label": "b · Verb 13",
           "answers": [
             "sind"
           ],
-          "prompt": "Die Nudeln ___ (sein) lecker."
+          "prompt": "Die Nudeln ___ (sein) lecker.",
+          "alternatives": [
+            "Die Nudeln sind lecker."
+          ]
         },
         {
           "label": "b · Verb 14",
           "answers": [
             "hast"
           ],
-          "prompt": "Du ___ (haben) wieder Glück!"
+          "prompt": "Du ___ (haben) wieder Glück!",
+          "alternatives": [
+            "Du hast wieder Glück!"
+          ]
         }
       ]
     },
@@ -42577,7 +44083,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Ich koche heute nicht."
           ],
-          "prompt": "Verneinen Sie: Ich koche heute."
+          "prompt": "Verneinen Sie: Ich koche heute.",
+          "alternatives": [
+            "Heute koche ich nicht."
+          ]
         },
         {
           "label": "b · Satz 6",
@@ -42591,7 +44100,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Maria trinkt abends keinen Kaffee."
           ],
-          "prompt": "Verneinen Sie: Maria trinkt abends Kaffee."
+          "prompt": "Verneinen Sie: Maria trinkt abends Kaffee.",
+          "alternatives": [
+            "Abends trinkt Maria keinen Kaffee."
+          ]
         }
       ]
     },
@@ -42634,56 +44146,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "italienische"
           ],
-          "prompt": "Ich mag ___ Gerichte. (italienisch)"
+          "prompt": "Ich mag ___ Gerichte. (italienisch)",
+          "alternatives": [
+            "Ich mag italienische Gerichte."
+          ]
         },
         {
           "label": "a · Adjektiv 2",
           "answers": [
             "italienischen"
           ],
-          "prompt": "Ich liebe ___ Wein. (italienisch)"
+          "prompt": "Ich liebe ___ Wein. (italienisch)",
+          "alternatives": [
+            "Ich liebe italienischen Wein."
+          ]
         },
         {
           "label": "a · Adjektiv 3",
           "answers": [
             "französischer"
           ],
-          "prompt": "Das hier ist ___ Käse. (französisch)"
+          "prompt": "Das hier ist ___ Käse. (französisch)",
+          "alternatives": [
+            "Das hier ist französischer Käse."
+          ]
         },
         {
           "label": "a · Adjektiv 4",
           "answers": [
             "ungarische"
           ],
-          "prompt": "Das ist ___ Salami. (ungarisch)"
+          "prompt": "Das ist ___ Salami. (ungarisch)",
+          "alternatives": [
+            "Das ist ungarische Salami."
+          ]
         },
         {
           "label": "a · Adjektiv 5",
           "answers": [
             "deutsches"
           ],
-          "prompt": "Das ist ___ Brot. (deutsch)"
+          "prompt": "Das ist ___ Brot. (deutsch)",
+          "alternatives": [
+            "Das ist deutsches Brot."
+          ]
         },
         {
           "label": "a · Adjektiv 6",
           "answers": [
             "französischen"
           ],
-          "prompt": "Ich mag ___ Käse. (französisch)"
+          "prompt": "Ich mag ___ Käse. (französisch)",
+          "alternatives": [
+            "Ich mag französischen Käse."
+          ]
         },
         {
           "label": "a · Adjektiv 7",
           "answers": [
             "ungarische"
           ],
-          "prompt": "Ich mag ___ Salami. (ungarisch)"
+          "prompt": "Ich mag ___ Salami. (ungarisch)",
+          "alternatives": [
+            "Ich mag ungarische Salami."
+          ]
         },
         {
           "label": "a · Adjektiv 8",
           "answers": [
             "deutsches"
           ],
-          "prompt": "Ich mag ___ Brot. (deutsch)"
+          "prompt": "Ich mag ___ Brot. (deutsch)",
+          "alternatives": [
+            "Ich mag deutsches Brot."
+          ]
         },
         {
           "label": "b · feminin Nominativ → Endung",
@@ -43198,91 +44734,130 @@ window.SPEKTRUM_BANKS={
             "Hauptgericht"
           ],
           "label": "1",
-          "prompt": "Als ___ nehme ich das Schnitzel mit Kartoffelsalat."
+          "prompt": "Als ___ nehme ich das Schnitzel mit Kartoffelsalat.",
+          "alternatives": [
+            "Als Hauptgericht nehme ich das Schnitzel mit Kartoffelsalat."
+          ]
         },
         {
           "answers": [
             "Dessert"
           ],
           "label": "2",
-          "prompt": "Als ___ esse ich vielleicht ein Stück Apfelkuchen."
+          "prompt": "Als ___ esse ich vielleicht ein Stück Apfelkuchen.",
+          "alternatives": [
+            "Als Dessert esse ich vielleicht ein Stück Apfelkuchen."
+          ]
         },
         {
           "answers": [
             "Vorspeise"
           ],
           "label": "3",
-          "prompt": "Möchtest du keine ___, zum Beispiel eine Gemüsesuppe?"
+          "prompt": "Möchtest du keine ___, zum Beispiel eine Gemüsesuppe?",
+          "alternatives": [
+            "Möchtest du keine Vorspeise, zum Beispiel eine Gemüsesuppe?"
+          ]
         },
         {
           "answers": [
             "Vorspeise"
           ],
           "label": "4",
-          "prompt": "Dann esse ich auch keine ___."
+          "prompt": "Dann esse ich auch keine ___.",
+          "alternatives": [
+            "Dann esse ich auch keine Vorspeise."
+          ]
         },
         {
           "answers": [
             "Dessert"
           ],
           "label": "5",
-          "prompt": "Möchtest du auch kein ___?"
+          "prompt": "Möchtest du auch kein ___?",
+          "alternatives": [
+            "Möchtest du auch kein Dessert?"
+          ]
         },
         {
           "answers": [
             "Vorspeise"
           ],
           "label": "6",
-          "prompt": "Lisa: Nein, keine ___ …"
+          "prompt": "Lisa: Nein, keine ___ …",
+          "alternatives": [
+            "Nein, keine Vorspeise"
+          ]
         },
         {
           "answers": [
             "Dessert"
           ],
           "label": "7",
-          "prompt": "… und kein ___."
+          "prompt": "… und kein ___.",
+          "alternatives": [
+            "Und kein Dessert."
+          ]
         },
         {
           "answers": [
             "Getränke"
           ],
           "label": "8",
-          "prompt": "Ihre ___: ein Mineralwasser und ein Glas Weißwein."
+          "prompt": "Ihre ___: ein Mineralwasser und ein Glas Weißwein.",
+          "alternatives": [
+            "Ihre Getränke"
+          ]
         },
         {
           "answers": [
             "Stück"
           ],
           "label": "9",
-          "prompt": "Später ein ___ Apfelkuchen."
+          "prompt": "Später ein ___ Apfelkuchen.",
+          "alternatives": [
+            "Später ein Stück Apfelkuchen."
+          ]
         },
         {
           "answers": [
             "Appetit"
           ],
           "label": "10",
-          "prompt": "Kellner: Guten ___!"
+          "prompt": "Kellner: Guten ___!",
+          "alternatives": [
+            "Guten Appetit!"
+          ]
         },
         {
           "answers": [
             "Appetit"
           ],
           "label": "11",
-          "prompt": "Lisa: Guten ___!"
+          "prompt": "Lisa: Guten ___!",
+          "alternatives": [
+            "Guten Appetit!"
+          ]
         },
         {
           "answers": [
             "Fleisch"
           ],
           "label": "12",
-          "prompt": "Das ___ ist zu zäh."
+          "prompt": "Das ___ ist zu zäh.",
+          "alternatives": [
+            "Das Fleisch ist zu zäh."
+          ]
         },
         {
           "answers": [
             "Glück"
           ],
           "label": "13",
-          "prompt": "Du hast wieder ___!"
+          "prompt": "Du hast wieder ___!",
+          "alternatives": [
+            "Du hast wieder Glück!"
+          ]
         }
       ]
     },
@@ -43293,56 +44868,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "deutsche"
           ],
-          "prompt": "Er mag ___ Kartoffeln. (deutsch)"
+          "prompt": "Er mag ___ Kartoffeln. (deutsch)",
+          "alternatives": [
+            "Er mag deutsche Kartoffeln."
+          ]
         },
         {
           "label": "Adjektiv 2",
           "answers": [
             "italienische"
           ],
-          "prompt": "Er mag ___ Nudeln. (italienisch)"
+          "prompt": "Er mag ___ Nudeln. (italienisch)",
+          "alternatives": [
+            "Er mag italienische Nudeln."
+          ]
         },
         {
           "label": "Adjektiv 3",
           "answers": [
             "spanischen"
           ],
-          "prompt": "Er mag ___ Schinken. (spanisch)"
+          "prompt": "Er mag ___ Schinken. (spanisch)",
+          "alternatives": [
+            "Er mag spanischen Schinken."
+          ]
         },
         {
           "label": "Adjektiv 4",
           "answers": [
             "polnische"
           ],
-          "prompt": "Er mag ___ Wurst. (polnisch)"
+          "prompt": "Er mag ___ Wurst. (polnisch)",
+          "alternatives": [
+            "Er mag polnische Wurst."
+          ]
         },
         {
           "label": "Adjektiv 5",
           "answers": [
             "norwegischen"
           ],
-          "prompt": "Er mag ___ Fisch. (norwegisch)"
+          "prompt": "Er mag ___ Fisch. (norwegisch)",
+          "alternatives": [
+            "Er mag norwegischen Fisch."
+          ]
         },
         {
           "label": "Adjektiv 6",
           "answers": [
             "österreichische"
           ],
-          "prompt": "Er mag ___ Schokoladentorte. (österreichisch)"
+          "prompt": "Er mag ___ Schokoladentorte. (österreichisch)",
+          "alternatives": [
+            "Er mag österreichische Schokoladentorte."
+          ]
         },
         {
           "label": "Adjektiv 7",
           "answers": [
             "indischen"
           ],
-          "prompt": "Er mag ___ Reis. (indisch)"
+          "prompt": "Er mag ___ Reis. (indisch)",
+          "alternatives": [
+            "Er mag indischen Reis."
+          ]
         },
         {
           "label": "Adjektiv 8",
           "answers": [
             "französischen"
           ],
-          "prompt": "Er mag ___ Käse. (französisch)"
+          "prompt": "Er mag ___ Käse. (französisch)",
+          "alternatives": [
+            "Er mag französischen Käse."
+          ]
         }
       ]
     },
@@ -43353,35 +44952,50 @@ window.SPEKTRUM_BANKS={
             "essen"
           ],
           "label": "1",
-          "prompt": "Am liebsten ___ sie dort Currywurst oder Pizza."
+          "prompt": "Am liebsten ___ sie dort Currywurst oder Pizza.",
+          "alternatives": [
+            "Am liebsten essen sie dort Currywurst oder Pizza."
+          ]
         },
         {
           "answers": [
             "trinken"
           ],
           "label": "2",
-          "prompt": "Die Deutschen ___ im Durchschnitt 110 Liter Bier im Jahr."
+          "prompt": "Die Deutschen ___ im Durchschnitt 110 Liter Bier im Jahr.",
+          "alternatives": [
+            "Die Deutschen trinken im Durchschnitt 110 Liter Bier im Jahr."
+          ]
         },
         {
           "answers": [
             "kann"
           ],
           "label": "3",
-          "prompt": "In Deutschland ___ man 500 verschiedene Sorten Mineralwasser kaufen."
+          "prompt": "In Deutschland ___ man 500 verschiedene Sorten Mineralwasser kaufen.",
+          "alternatives": [
+            "In Deutschland kann man 500 verschiedene Sorten Mineralwasser kaufen."
+          ]
         },
         {
           "answers": [
             "mögen"
           ],
           "label": "4",
-          "prompt": "Österreicher ___ Kaffee und Tee."
+          "prompt": "Österreicher ___ Kaffee und Tee.",
+          "alternatives": [
+            "Österreicher mögen Kaffee und Tee."
+          ]
         },
         {
           "answers": [
             "isst"
           ],
           "label": "5",
-          "prompt": "Das berühmte Wiener Schnitzel mit Kartoffelsalat ___ man in Österreich gern."
+          "prompt": "Das berühmte Wiener Schnitzel mit Kartoffelsalat ___ man in Österreich gern.",
+          "alternatives": [
+            "Das berühmte Wiener Schnitzel mit Kartoffelsalat isst man in Österreich gern."
+          ]
         }
       ]
     },
@@ -43392,35 +45006,50 @@ window.SPEKTRUM_BANKS={
             "mit"
           ],
           "label": "1",
-          "prompt": "Die Schweizer essen zum Beispiel Rösti ___ Bratwurst."
+          "prompt": "Die Schweizer essen zum Beispiel Rösti ___ Bratwurst.",
+          "alternatives": [
+            "Die Schweizer essen zum Beispiel Rösti mit Bratwurst."
+          ]
         },
         {
           "answers": [
             "in"
           ],
           "label": "2",
-          "prompt": "Zum Frühstück trinkt man ___ der Schweiz Milchkaffee."
+          "prompt": "Zum Frühstück trinkt man ___ der Schweiz Milchkaffee.",
+          "alternatives": [
+            "Zum Frühstück trinkt man in der Schweiz Milchkaffee."
+          ]
         },
         {
           "answers": [
             "im"
           ],
           "label": "3",
-          "prompt": "Die Schweizer trinken im Durchschnitt 57 Liter Bier und 37 Liter Wein ___ Jahr."
+          "prompt": "Die Schweizer trinken im Durchschnitt 57 Liter Bier und 37 Liter Wein ___ Jahr.",
+          "alternatives": [
+            "Die Schweizer trinken im Durchschnitt 57 Liter Bier und 37 Liter Wein im Jahr."
+          ]
         },
         {
           "answers": [
             "in"
           ],
           "label": "4",
-          "prompt": "Abends isst man ___ Deutschland und Österreich traditionell Brot."
+          "prompt": "Abends isst man ___ Deutschland und Österreich traditionell Brot.",
+          "alternatives": [
+            "Abends isst man in Deutschland und Österreich traditionell Brot."
+          ]
         },
         {
           "answers": [
             "mit"
           ],
           "label": "5",
-          "prompt": "Abends isst man Brot ___ Käse und Wurst."
+          "prompt": "Abends isst man Brot ___ Käse und Wurst.",
+          "alternatives": [
+            "Abends isst man Brot mit Käse und Wurst."
+          ]
         }
       ]
     },
@@ -43552,84 +45181,120 @@ window.SPEKTRUM_BANKS={
             "war"
           ],
           "label": "1",
-          "prompt": "Ich ___ in München."
+          "prompt": "Ich ___ in München.",
+          "alternatives": [
+            "Ich war in München."
+          ]
         },
         {
           "answers": [
             "Waren"
           ],
           "label": "2",
-          "prompt": "___ Sie schon in Salzburg?"
+          "prompt": "___ Sie schon in Salzburg?",
+          "alternatives": [
+            "Waren Sie schon in Salzburg?"
+          ]
         },
         {
           "answers": [
             "war"
           ],
           "label": "3",
-          "prompt": "Frau Müller ___ schon in Salzburg."
+          "prompt": "Frau Müller ___ schon in Salzburg.",
+          "alternatives": [
+            "Frau Müller war schon in Salzburg."
+          ]
         },
         {
           "answers": [
             "war"
           ],
           "label": "4",
-          "prompt": "Wie ___ dein Schnitzel?"
+          "prompt": "Wie ___ dein Schnitzel?",
+          "alternatives": [
+            "Wie war dein Schnitzel?"
+          ]
         },
         {
           "answers": [
             "war"
           ],
           "label": "5",
-          "prompt": "Das Schnitzel ___ lecker."
+          "prompt": "Das Schnitzel ___ lecker.",
+          "alternatives": [
+            "Das Schnitzel war lecker."
+          ]
         },
         {
           "answers": [
             "Wart"
           ],
           "label": "6",
-          "prompt": "___ ihr im Supermarkt?"
+          "prompt": "___ ihr im Supermarkt?",
+          "alternatives": [
+            "Wart ihr im Supermarkt?"
+          ]
         },
         {
           "answers": [
             "waren"
           ],
           "label": "7",
-          "prompt": "Nein, wir ___ im Restaurant."
+          "prompt": "Nein, wir ___ im Restaurant.",
+          "alternatives": [
+            "Nein, wir waren im Restaurant."
+          ]
         },
         {
           "answers": [
             "Hattest"
           ],
           "label": "8",
-          "prompt": "___ du gestern keine Zeit?"
+          "prompt": "___ du gestern keine Zeit?",
+          "alternatives": [
+            "Hattest du gestern keine Zeit?"
+          ]
         },
         {
           "answers": [
             "hatte"
           ],
           "label": "9",
-          "prompt": "Nein, ich ___ leider keine Zeit."
+          "prompt": "Nein, ich ___ leider keine Zeit.",
+          "alternatives": [
+            "Nein, ich hatte leider keine Zeit."
+          ]
         },
         {
           "answers": [
             "hatte"
           ],
           "label": "10",
-          "prompt": "Paul ___ gestern eine Besprechung mit Frau Müller."
+          "prompt": "Paul ___ gestern eine Besprechung mit Frau Müller.",
+          "alternatives": [
+            "Paul hatte gestern eine Besprechung mit Frau Müller."
+          ]
         },
         {
           "answers": [
             "Hattet"
           ],
           "label": "11",
-          "prompt": "___ ihr gestern eine Teambesprechung?"
+          "prompt": "___ ihr gestern eine Teambesprechung?",
+          "alternatives": [
+            "Hattet ihr gestern eine Teambesprechung?"
+          ]
         },
         {
           "answers": [
             "hatten"
           ],
           "label": "12",
-          "prompt": "Wir ___ gestern keine Mittagspause."
+          "prompt": "Wir ___ gestern keine Mittagspause.",
+          "alternatives": [
+            "Wir hatten gestern keine Mittagspause."
+          ]
         }
       ]
     },
@@ -43861,42 +45526,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "haben"
           ],
-          "prompt": "Spaß beim Lernen ___"
+          "prompt": "Spaß beim Lernen ___",
+          "alternatives": [
+            "Spaß beim Lernen haben"
+          ]
         },
         {
           "label": "a · Infinitiv 2",
           "answers": [
             "sprechen"
           ],
-          "prompt": "mit Dozenten und Professoren persönlich ___"
+          "prompt": "mit Dozenten und Professoren persönlich ___",
+          "alternatives": [
+            "Mit Dozenten und Professoren persönlich sprechen"
+          ]
         },
         {
           "label": "a · Infinitiv 3",
           "answers": [
             "lernen"
           ],
-          "prompt": "viel ___"
+          "prompt": "viel ___",
+          "alternatives": [
+            "Viel lernen"
+          ]
         },
         {
           "label": "a · Infinitiv 4",
           "answers": [
             "diskutieren"
           ],
-          "prompt": "mit anderen Studenten ___"
+          "prompt": "mit anderen Studenten ___",
+          "alternatives": [
+            "Mit anderen Studenten diskutieren"
+          ]
         },
         {
           "label": "a · Infinitiv 5",
           "answers": [
             "lesen"
           ],
-          "prompt": "gute Bücher ___"
+          "prompt": "gute Bücher ___",
+          "alternatives": [
+            "Gute Bücher lesen"
+          ]
         },
         {
           "label": "a · Infinitiv 6",
           "answers": [
             "gehen"
           ],
-          "prompt": "auf Partys ___"
+          "prompt": "auf Partys ___",
+          "alternatives": [
+            "Auf Partys gehen"
+          ]
         },
         {
           "label": "d · R/F 1",
@@ -44119,56 +45802,80 @@ window.SPEKTRUM_BANKS={
             "ist"
           ],
           "label": "1",
-          "prompt": "Meine Schwester ___ am Freitagabend ins Kino gegangen."
+          "prompt": "Meine Schwester ___ am Freitagabend ins Kino gegangen.",
+          "alternatives": [
+            "Meine Schwester ist am Freitagabend ins Kino gegangen."
+          ]
         },
         {
           "answers": [
             "habe"
           ],
           "label": "2",
-          "prompt": "Ich ___ Max am Sonntag angerufen."
+          "prompt": "Ich ___ Max am Sonntag angerufen.",
+          "alternatives": [
+            "Ich habe Max am Sonntag angerufen."
+          ]
         },
         {
           "answers": [
             "haben"
           ],
           "label": "3",
-          "prompt": "Wir ___ unsere Oma besucht."
+          "prompt": "Wir ___ unsere Oma besucht.",
+          "alternatives": [
+            "Wir haben unsere Oma besucht."
+          ]
         },
         {
           "answers": [
             "Habt"
           ],
           "label": "4",
-          "prompt": "___ ihr den Film über Leonardo da Vinci gesehen?"
+          "prompt": "___ ihr den Film über Leonardo da Vinci gesehen?",
+          "alternatives": [
+            "Habt ihr den Film über Leonardo da Vinci gesehen?"
+          ]
         },
         {
           "answers": [
             "sind"
           ],
           "label": "5",
-          "prompt": "Meine Freunde ___ nach Berlin gefahren."
+          "prompt": "Meine Freunde ___ nach Berlin gefahren.",
+          "alternatives": [
+            "Meine Freunde sind nach Berlin gefahren."
+          ]
         },
         {
           "answers": [
             "Hast"
           ],
           "label": "6",
-          "prompt": "___ du mit Carla über das Projekt gesprochen?"
+          "prompt": "___ du mit Carla über das Projekt gesprochen?",
+          "alternatives": [
+            "Hast du mit Carla über das Projekt gesprochen?"
+          ]
         },
         {
           "answers": [
             "Haben"
           ],
           "label": "7",
-          "prompt": "___ Sie auch in der Kantine gegessen?"
+          "prompt": "___ Sie auch in der Kantine gegessen?",
+          "alternatives": [
+            "Haben Sie auch in der Kantine gegessen?"
+          ]
         },
         {
           "answers": [
             "Seid"
           ],
           "label": "8",
-          "prompt": "___ ihr nach Wien geflogen?"
+          "prompt": "___ ihr nach Wien geflogen?",
+          "alternatives": [
+            "Seid ihr nach Wien geflogen?"
+          ]
         }
       ]
     },
@@ -44179,42 +45886,60 @@ window.SPEKTRUM_BANKS={
             "Danach habe ich Gymnastik gemacht"
           ],
           "label": "1",
-          "prompt": "Gestern: Danach mache ich Gymnastik. → ___"
+          "prompt": "Gestern: Danach mache ich Gymnastik. → ___",
+          "alternatives": [
+            "Ich habe danach Gymnastik gemacht"
+          ]
         },
         {
           "answers": [
             "Ich habe um halb acht gefrühstückt"
           ],
           "label": "2",
-          "prompt": "Gestern: Ich frühstücke um halb acht. → ___"
+          "prompt": "Gestern: Ich frühstücke um halb acht. → ___",
+          "alternatives": [
+            "Um halb acht habe ich gefrühstückt"
+          ]
         },
         {
           "answers": [
             "Ich fahre um 7.45 Uhr mit dem Motorroller ins Büro"
           ],
           "label": "3",
-          "prompt": "Heute: Ich bin um 7.45 Uhr mit dem Motorroller ins Büro gefahren. → ___"
+          "prompt": "Heute: Ich bin um 7.45 Uhr mit dem Motorroller ins Büro gefahren. → ___",
+          "alternatives": [
+            "Um 7.45 Uhr fahre ich mit dem Motorroller ins Büro"
+          ]
         },
         {
           "answers": [
             "Um halb neun hatte ich eine Besprechung"
           ],
           "label": "4",
-          "prompt": "Gestern: Um halb neun habe ich eine Besprechung. → ___"
+          "prompt": "Gestern: Um halb neun habe ich eine Besprechung. → ___",
+          "alternatives": [
+            "Ich hatte um halb neun eine Besprechung"
+          ]
         },
         {
           "answers": [
             "Danach arbeite ich im Büro"
           ],
           "label": "5",
-          "prompt": "Heute: Danach habe ich im Büro gearbeitet. → ___"
+          "prompt": "Heute: Danach habe ich im Büro gearbeitet. → ___",
+          "alternatives": [
+            "Ich arbeite danach im Büro"
+          ]
         },
         {
           "answers": [
             "Ich habe um 12 Uhr eine Pause gemacht"
           ],
           "label": "6",
-          "prompt": "Gestern: Ich mache um 12 Uhr eine Pause. → ___"
+          "prompt": "Gestern: Ich mache um 12 Uhr eine Pause. → ___",
+          "alternatives": [
+            "Um 12 Uhr habe ich eine Pause gemacht"
+          ]
         },
         {
           "answers": [
@@ -44228,7 +45953,10 @@ window.SPEKTRUM_BANKS={
             "Am Nachmittag arbeite ich bis 17 Uhr"
           ],
           "label": "8",
-          "prompt": "Heute: Am Nachmittag habe ich bis 17 Uhr gearbeitet. → ___"
+          "prompt": "Heute: Am Nachmittag habe ich bis 17 Uhr gearbeitet. → ___",
+          "alternatives": [
+            "Ich arbeite am Nachmittag bis 17 Uhr"
+          ]
         }
       ]
     },
@@ -44239,63 +45967,90 @@ window.SPEKTRUM_BANKS={
             "ferngesehen"
           ],
           "label": "1",
-          "prompt": "Ich habe gestern Abend ___. Hast du etwas Interessantes gesehen?"
+          "prompt": "Ich habe gestern Abend ___. Hast du etwas Interessantes gesehen?",
+          "alternatives": [
+            "Ich habe gestern Abend ferngesehen."
+          ]
         },
         {
           "answers": [
             "bezahlt"
           ],
           "label": "2",
-          "prompt": "Hast du das Essen schon ___?"
+          "prompt": "Hast du das Essen schon ___?",
+          "alternatives": [
+            "Hast du das Essen schon bezahlt?"
+          ]
         },
         {
           "answers": [
             "unterrichtet"
           ],
           "label": "3",
-          "prompt": "Meine alte Lehrerin hat früher Englisch ___."
+          "prompt": "Meine alte Lehrerin hat früher Englisch ___.",
+          "alternatives": [
+            "Meine alte Lehrerin hat früher Englisch unterrichtet."
+          ]
         },
         {
           "answers": [
             "untersucht"
           ],
           "label": "4",
-          "prompt": "Dr. Klein hat gestern viele Patienten ___."
+          "prompt": "Dr. Klein hat gestern viele Patienten ___.",
+          "alternatives": [
+            "Klein hat gestern viele Patienten untersucht."
+          ]
         },
         {
           "answers": [
             "angefangen"
           ],
           "label": "5",
-          "prompt": "Ich war zehn Minuten zu spät. Der Film hat schon ___."
+          "prompt": "Ich war zehn Minuten zu spät. Der Film hat schon ___.",
+          "alternatives": [
+            "Der Film hat schon angefangen."
+          ]
         },
         {
           "answers": [
             "aufgestanden"
           ],
           "label": "6",
-          "prompt": "Wann bist du heute ___?"
+          "prompt": "Wann bist du heute ___?",
+          "alternatives": [
+            "Wann bist du heute aufgestanden?"
+          ]
         },
         {
           "answers": [
             "angerufen"
           ],
           "label": "7",
-          "prompt": "Hast du Martina ___?"
+          "prompt": "Hast du Martina ___?",
+          "alternatives": [
+            "Hast du Martina angerufen?"
+          ]
         },
         {
           "answers": [
             "eingekauft"
           ],
           "label": "8",
-          "prompt": "Hast du für das Wochenende ___?"
+          "prompt": "Hast du für das Wochenende ___?",
+          "alternatives": [
+            "Hast du für das Wochenende eingekauft?"
+          ]
         },
         {
           "answers": [
             "übernachtet"
           ],
           "label": "9",
-          "prompt": "Wo hast du in Frankfurt ___? Im Hotel Europa."
+          "prompt": "Wo hast du in Frankfurt ___? Im Hotel Europa.",
+          "alternatives": [
+            "Wo hast du in Frankfurt übernachtet?"
+          ]
         }
       ]
     },
@@ -44369,42 +46124,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "SEKRETARIAT"
           ],
-          "prompt": "Im ___ bekommt man Informationen."
+          "prompt": "Im ___ bekommt man Informationen.",
+          "alternatives": [
+            "Im SEKRETARIAT bekommt man Informationen."
+          ]
         },
         {
           "label": "Rätsel 2",
           "answers": [
             "STUDIENGEBÜHREN"
           ],
-          "prompt": "Wenige Studenten zahlen ___."
+          "prompt": "Wenige Studenten zahlen ___.",
+          "alternatives": [
+            "Wenige Studenten zahlen STUDIENGEBÜHREN."
+          ]
         },
         {
           "label": "Rätsel 3",
           "answers": [
             "STUDIENFACH"
           ],
-          "prompt": "Es gibt 600 Studenten für das ___ Bioingenieurwesen."
+          "prompt": "Es gibt 600 Studenten für das ___ Bioingenieurwesen.",
+          "alternatives": [
+            "Es gibt 600 Studenten für das STUDIENFACH Bioingenieurwesen."
+          ]
         },
         {
           "label": "Rätsel 4",
           "answers": [
             "HOCHSCHULEN"
           ],
-          "prompt": "In Deutschland gibt es Universitäten und ___."
+          "prompt": "In Deutschland gibt es Universitäten und ___.",
+          "alternatives": [
+            "In Deutschland gibt es Universitäten und HOCHSCHULEN."
+          ]
         },
         {
           "label": "Rätsel 5",
           "answers": [
             "MENSA"
           ],
-          "prompt": "Viele Studenten essen in der ___."
+          "prompt": "Viele Studenten essen in der ___.",
+          "alternatives": [
+            "Viele Studenten essen in der MENSA."
+          ]
         },
         {
           "label": "Rätsel 6",
           "answers": [
             "VORLESUNGEN"
           ],
-          "prompt": "Studenten besuchen ___ und Seminare."
+          "prompt": "Studenten besuchen ___ und Seminare.",
+          "alternatives": [
+            "Studenten besuchen VORLESUNGEN und Seminare."
+          ]
         },
         {
           "label": "Lösungswort",
@@ -44455,7 +46228,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Stau"
           ],
-          "prompt": "Die Autofahrer stehen im Jahr durchschnittlich 39 Stunden im ___."
+          "prompt": "Die Autofahrer stehen im Jahr durchschnittlich 39 Stunden im ___.",
+          "alternatives": [
+            "Die Autofahrer stehen im Jahr durchschnittlich 39 Stunden im Stau."
+          ]
         },
         {
           "label": "2",
@@ -44469,7 +46245,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Platz"
           ],
-          "prompt": "An welcher Stelle steht das Flugzeug? Auf ___ eins."
+          "prompt": "An welcher Stelle steht das Flugzeug? Auf ___ eins.",
+          "alternatives": [
+            "Auf Platz eins."
+          ]
         },
         {
           "label": "4",
@@ -44487,14 +46266,22 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Januar"
           ],
-          "prompt": "Wir fahren immer im Ja___ nach Bayern."
+          "prompt": "Wir fahren immer im Ja___ nach Bayern.",
+          "alternatives": [
+            "Wir fahren immer im Januar nach Bayern.",
+            "Nuar"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Schnee"
           ],
-          "prompt": "Es liegt in diesem Monat viel Sch___."
+          "prompt": "Es liegt in diesem Monat viel Sch___.",
+          "alternatives": [
+            "Es liegt in diesem Monat viel Schnee.",
+            "Nee"
+          ]
         },
         {
           "label": "3",
@@ -44508,35 +46295,55 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Verspätung"
           ],
-          "prompt": "Der Zug war nicht pünktlich, er hatte drei Stunden Ver___."
+          "prompt": "Der Zug war nicht pünktlich, er hatte drei Stunden Ver___.",
+          "alternatives": [
+            "Der Zug war nicht pünktlich, er hatte drei Stunden Verspätung.",
+            "Spätung"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Sitzplatz"
           ],
-          "prompt": "Paul hatte keinen Sitz___."
+          "prompt": "Paul hatte keinen Sitz___.",
+          "alternatives": [
+            "Paul hatte keinen Sitzplatz.",
+            "Platz"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Unser"
           ],
-          "prompt": "Un___ Hotel ist sehr schön."
+          "prompt": "Un___ Hotel ist sehr schön.",
+          "alternatives": [
+            "Unser Hotel ist sehr schön.",
+            "Ser"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "treiben"
           ],
-          "prompt": "So kann Paul auch im Hotel jeden Tag Sport tr___."
+          "prompt": "So kann Paul auch im Hotel jeden Tag Sport tr___.",
+          "alternatives": [
+            "So kann Paul auch im Hotel jeden Tag Sport treiben.",
+            "Eiben"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "Willst"
           ],
-          "prompt": "Wi___ du im nächsten Winter vielleicht mitkommen?"
+          "prompt": "Wi___ du im nächsten Winter vielleicht mitkommen?",
+          "alternatives": [
+            "Willst du im nächsten Winter vielleicht mitkommen?",
+            "Llst"
+          ]
         }
       ]
     },
@@ -44655,56 +46462,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "haben"
           ],
-          "prompt": "Welche Größe ___ Sie?"
+          "prompt": "Welche Größe ___ Sie?",
+          "alternatives": [
+            "Welche Größe haben Sie?"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "möchten"
           ],
-          "prompt": "Welche Farbe ___ Sie?"
+          "prompt": "Welche Farbe ___ Sie?",
+          "alternatives": [
+            "Welche Farbe möchten Sie?"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "finde"
           ],
-          "prompt": "Grün ___ ich gut."
+          "prompt": "Grün ___ ich gut.",
+          "alternatives": [
+            "Grün finde ich gut."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "ist"
           ],
-          "prompt": "Dieses Kleid ___ schön."
+          "prompt": "Dieses Kleid ___ schön.",
+          "alternatives": [
+            "Dieses Kleid ist schön."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "anprobieren"
           ],
-          "prompt": "Kann ich das mal ___?"
+          "prompt": "Kann ich das mal ___?",
+          "alternatives": [
+            "Kann ich das mal anprobieren?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "kostet"
           ],
-          "prompt": "Was ___ das Kleid?"
+          "prompt": "Was ___ das Kleid?",
+          "alternatives": [
+            "Was kostet das Kleid?"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "ist"
           ],
-          "prompt": "Das ___ sehr teuer …"
+          "prompt": "Das ___ sehr teuer …",
+          "alternatives": [
+            "Das ist sehr teuer"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "nehme"
           ],
-          "prompt": "… aber ich ___ es."
+          "prompt": "… aber ich ___ es.",
+          "alternatives": [
+            "Aber ich nehme es."
+          ]
         }
       ]
     },
@@ -44715,42 +46546,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "übersetzen"
           ],
-          "prompt": "Was muss Sabine tun? einige Dokumente ins Deutsche ___"
+          "prompt": "Was muss Sabine tun? einige Dokumente ins Deutsche ___",
+          "alternatives": [
+            "Einige Dokumente ins Deutsche übersetzen"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "führen"
           ],
-          "prompt": "Was muss Sabine tun? drei Telefongespräche ___"
+          "prompt": "Was muss Sabine tun? drei Telefongespräche ___",
+          "alternatives": [
+            "Drei Telefongespräche führen"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "vereinbaren"
           ],
-          "prompt": "Was muss Sabine tun? einen Termin ___"
+          "prompt": "Was muss Sabine tun? einen Termin ___",
+          "alternatives": [
+            "Einen Termin vereinbaren"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "abholen"
           ],
-          "prompt": "Was muss Sabine tun? Gäste vom Flughafen ___"
+          "prompt": "Was muss Sabine tun? Gäste vom Flughafen ___",
+          "alternatives": [
+            "Gäste vom Flughafen abholen"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "schreiben"
           ],
-          "prompt": "Was muss Sabine tun? bei der Besprechung Protokoll ___"
+          "prompt": "Was muss Sabine tun? bei der Besprechung Protokoll ___",
+          "alternatives": [
+            "Bei der Besprechung Protokoll schreiben"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "sprechen"
           ],
-          "prompt": "Was muss Sabine tun? mit der Assistentin ___"
+          "prompt": "Was muss Sabine tun? mit der Assistentin ___",
+          "alternatives": [
+            "Mit der Assistentin sprechen"
+          ]
         }
       ]
     },
@@ -44793,42 +46642,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "funktioniert"
           ],
-          "prompt": "Unser Kopierer ___ nicht mehr."
+          "prompt": "Unser Kopierer ___ nicht mehr.",
+          "alternatives": [
+            "Unser Kopierer funktioniert nicht mehr."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Reparatur"
           ],
-          "prompt": "Wir möchten einen Termin für die ___ vereinbaren."
+          "prompt": "Wir möchten einen Termin für die ___ vereinbaren.",
+          "alternatives": [
+            "Wir möchten einen Termin für die Reparatur vereinbaren."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Sie"
           ],
-          "prompt": "Was für ein Gerät haben ___?"
+          "prompt": "Was für ein Gerät haben ___?",
+          "alternatives": [
+            "Was für ein Gerät haben Sie?"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Woche"
           ],
-          "prompt": "Kann der Monteur noch diese ___ kommen?"
+          "prompt": "Kann der Monteur noch diese ___ kommen?",
+          "alternatives": [
+            "Kann der Monteur noch diese Woche kommen?"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Geht"
           ],
-          "prompt": "___ es auch am Donnerstag?"
+          "prompt": "___ es auch am Donnerstag?",
+          "alternatives": [
+            "Geht es auch am Donnerstag?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Dank"
           ],
-          "prompt": "Vielen ___!"
+          "prompt": "Vielen ___!",
+          "alternatives": [
+            "Vielen Dank!"
+          ]
         }
       ]
     },
@@ -45170,35 +47037,50 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Bahnhof"
           ],
-          "prompt": "Am ___ kommen Züge an oder fahren ab."
+          "prompt": "Am ___ kommen Züge an oder fahren ab.",
+          "alternatives": [
+            "Am Bahnhof kommen Züge an oder fahren ab."
+          ]
         },
         {
           "label": "c · Wort 2",
           "answers": [
             "Parkplatz"
           ],
-          "prompt": "Auf dem ___ kann man sein Auto parken."
+          "prompt": "Auf dem ___ kann man sein Auto parken.",
+          "alternatives": [
+            "Auf dem Parkplatz kann man sein Auto parken."
+          ]
         },
         {
           "label": "c · Wort 3",
           "answers": [
             "Flughafen"
           ],
-          "prompt": "Am ___ starten und landen Flugzeuge."
+          "prompt": "Am ___ starten und landen Flugzeuge.",
+          "alternatives": [
+            "Am Flughafen starten und landen Flugzeuge."
+          ]
         },
         {
           "label": "c · Wort 4",
           "answers": [
             "Check-in-Schalter"
           ],
-          "prompt": "Am ___ kann man einchecken."
+          "prompt": "Am ___ kann man einchecken.",
+          "alternatives": [
+            "Am Check-in-Schalter kann man einchecken."
+          ]
         },
         {
           "label": "c · Wort 5",
           "answers": [
             "Tankstelle"
           ],
-          "prompt": "An der ___ kann man Benzin kaufen."
+          "prompt": "An der ___ kann man Benzin kaufen.",
+          "alternatives": [
+            "An der Tankstelle kann man Benzin kaufen."
+          ]
         },
         {
           "label": "c · Wort 6",
@@ -45206,14 +47088,21 @@ window.SPEKTRUM_BANKS={
             "Flugsteig",
             "Gate"
           ],
-          "prompt": "Am ___ kann man in das Flugzeug einsteigen."
+          "prompt": "Am ___ kann man in das Flugzeug einsteigen.",
+          "alternatives": [
+            "Am Flugsteig kann man in das Flugzeug einsteigen.",
+            "Am Gate kann man in das Flugzeug einsteigen."
+          ]
         },
         {
           "label": "c · Wort 7",
           "answers": [
             "Gleis"
           ],
-          "prompt": "Der Zug aus Frankfurt kommt am ___ 3 an."
+          "prompt": "Der Zug aus Frankfurt kommt am ___ 3 an.",
+          "alternatives": [
+            "Der Zug aus Frankfurt kommt am Gleis 3 an."
+          ]
         }
       ]
     },
@@ -45305,42 +47194,60 @@ window.SPEKTRUM_BANKS={
             "pünktlich"
           ],
           "label": "1",
-          "prompt": "Manche Züge haben Verspätung. Die S-Bahn ist meistens ___."
+          "prompt": "Manche Züge haben Verspätung. Die S-Bahn ist meistens ___.",
+          "alternatives": [
+            "Die S-Bahn ist meistens pünktlich."
+          ]
         },
         {
           "answers": [
             "leer"
           ],
           "label": "2",
-          "prompt": "Um acht sind die Züge voll, um zwanzig Uhr sind sie ___."
+          "prompt": "Um acht sind die Züge voll, um zwanzig Uhr sind sie ___.",
+          "alternatives": [
+            "Um acht sind die Züge voll, um zwanzig Uhr sind sie leer."
+          ]
         },
         {
           "answers": [
             "sauber"
           ],
           "label": "3",
-          "prompt": "Manche Wagen sind schmutzig, andere sind ___."
+          "prompt": "Manche Wagen sind schmutzig, andere sind ___.",
+          "alternatives": [
+            "Manche Wagen sind schmutzig, andere sind sauber."
+          ]
         },
         {
           "answers": [
             "die Ankunft"
           ],
           "label": "4",
-          "prompt": "Ich brauche Informationen über die Abfahrt und ___ des ICE 753."
+          "prompt": "Ich brauche Informationen über die Abfahrt und ___ des ICE 753.",
+          "alternatives": [
+            "Ich brauche Informationen über die Abfahrt und die Ankunft des ICE 753."
+          ]
         },
         {
           "answers": [
             "Rückfahrt"
           ],
           "label": "5",
-          "prompt": "Wie viel kostet eine Hin- und ___ Leipzig–Hamburg?"
+          "prompt": "Wie viel kostet eine Hin- und ___ Leipzig–Hamburg?",
+          "alternatives": [
+            "Wie viel kostet eine Hin- und Rückfahrt Leipzig–Hamburg?"
+          ]
         },
         {
           "answers": [
             "teuer"
           ],
           "label": "6",
-          "prompt": "Fahrradfahren ist preiswert, Zugfahren ist ___."
+          "prompt": "Fahrradfahren ist preiswert, Zugfahren ist ___.",
+          "alternatives": [
+            "Fahrradfahren ist preiswert, Zugfahren ist teuer."
+          ]
         }
       ]
     },
@@ -45352,7 +47259,8 @@ window.SPEKTRUM_BANKS={
             "13.54 Uhr",
             "13:54",
             "13.54"
-          ]
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "a1 · Amsterdam Gleis",
@@ -45367,7 +47275,8 @@ window.SPEKTRUM_BANKS={
             "14.12 Uhr",
             "14:12",
             "14.12"
-          ]
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "a2 · Verspätung",
@@ -45687,21 +47596,30 @@ window.SPEKTRUM_BANKS={
             "will"
           ],
           "label": "1",
-          "prompt": "Julius ___ im Juli nach Griechenland fahren. (wollen)"
+          "prompt": "Julius ___ im Juli nach Griechenland fahren. (wollen)",
+          "alternatives": [
+            "Julius will im Juli nach Griechenland fahren."
+          ]
         },
         {
           "answers": [
             "willst"
           ],
           "label": "2",
-          "prompt": "Wohin ___ du dieses Jahr fahren? (wollen)"
+          "prompt": "Wohin ___ du dieses Jahr fahren? (wollen)",
+          "alternatives": [
+            "Wohin willst du dieses Jahr fahren?"
+          ]
         },
         {
           "answers": [
             "Wollt"
           ],
           "label": "3",
-          "prompt": "___ ihr wieder nach Österreich fahren? (wollen)"
+          "prompt": "___ ihr wieder nach Österreich fahren? (wollen)",
+          "alternatives": [
+            "Wollt ihr wieder nach Österreich fahren?"
+          ]
         }
       ]
     },
@@ -45849,56 +47767,80 @@ window.SPEKTRUM_BANKS={
             "nach"
           ],
           "label": "1",
-          "prompt": "Wann fährst du ___ Krakau?"
+          "prompt": "Wann fährst du ___ Krakau?",
+          "alternatives": [
+            "Wann fährst du nach Krakau?"
+          ]
         },
         {
           "answers": [
             "nach"
           ],
           "label": "2",
-          "prompt": "Im November fahre ich ___ Paris."
+          "prompt": "Im November fahre ich ___ Paris.",
+          "alternatives": [
+            "Im November fahre ich nach Paris."
+          ]
         },
         {
           "answers": [
             "in die"
           ],
           "label": "3",
-          "prompt": "Im Mai fliegen wir ___ USA."
+          "prompt": "Im Mai fliegen wir ___ USA.",
+          "alternatives": [
+            "Im Mai fliegen wir in die USA."
+          ]
         },
         {
           "answers": [
             "in die"
           ],
           "label": "4",
-          "prompt": "Im Winter fährt Carla ___ Schweiz."
+          "prompt": "Im Winter fährt Carla ___ Schweiz.",
+          "alternatives": [
+            "Im Winter fährt Carla in die Schweiz."
+          ]
         },
         {
           "answers": [
             "nach"
           ],
           "label": "5",
-          "prompt": "Fahrt ihr im Sommer wieder ___ Österreich?"
+          "prompt": "Fahrt ihr im Sommer wieder ___ Österreich?",
+          "alternatives": [
+            "Fahrt ihr im Sommer wieder nach Österreich?"
+          ]
         },
         {
           "answers": [
             "nach"
           ],
           "label": "6",
-          "prompt": "Im Juli fliegt mein Bruder ___ Australien."
+          "prompt": "Im Juli fliegt mein Bruder ___ Australien.",
+          "alternatives": [
+            "Im Juli fliegt mein Bruder nach Australien."
+          ]
         },
         {
           "answers": [
             "in die"
           ],
           "label": "7",
-          "prompt": "Im Frühling fahre ich mit dem Zug ___ Niederlande."
+          "prompt": "Im Frühling fahre ich mit dem Zug ___ Niederlande.",
+          "alternatives": [
+            "Im Frühling fahre ich mit dem Zug in die Niederlande."
+          ]
         },
         {
           "answers": [
             "auf die"
           ],
           "label": "8",
-          "prompt": "Bist du im Februar wieder ___ Kanarischen Inseln geflogen?"
+          "prompt": "Bist du im Februar wieder ___ Kanarischen Inseln geflogen?",
+          "alternatives": [
+            "Bist du im Februar wieder auf die Kanarischen Inseln geflogen?"
+          ]
         }
       ]
     },
@@ -45909,84 +47851,120 @@ window.SPEKTRUM_BANKS={
             "waren"
           ],
           "label": "1",
-          "prompt": "Wir ___ auf Malta! (sein)"
+          "prompt": "Wir ___ auf Malta! (sein)",
+          "alternatives": [
+            "Wir waren auf Malta!"
+          ]
         },
         {
           "answers": [
             "Seid geflogen"
           ],
           "label": "2",
-          "prompt": "___ ihr mit dem Flugzeug ___? (fliegen)"
+          "prompt": "___ ihr mit dem Flugzeug ___? (fliegen)",
+          "alternatives": [
+            "Seid ihr mit dem Flugzeug geflogen?"
+          ]
         },
         {
           "answers": [
             "war"
           ],
           "label": "3",
-          "prompt": "Der Flug ___ nicht so teuer. (sein)"
+          "prompt": "Der Flug ___ nicht so teuer. (sein)",
+          "alternatives": [
+            "Der Flug war nicht so teuer."
+          ]
         },
         {
           "answers": [
             "sind gefahren"
           ],
           "label": "4",
-          "prompt": "Auf der Insel ___ wir dann mit einem Auto ___. (fahren)"
+          "prompt": "Auf der Insel ___ wir dann mit einem Auto ___. (fahren)",
+          "alternatives": [
+            "Auf der Insel sind wir dann mit einem Auto gefahren."
+          ]
         },
         {
           "answers": [
             "habt gemacht"
           ],
           "label": "5",
-          "prompt": "Was ___ ihr dort so ___? (machen)"
+          "prompt": "Was ___ ihr dort so ___? (machen)",
+          "alternatives": [
+            "Was habt ihr dort so gemacht?"
+          ]
         },
         {
           "answers": [
             "sind aufgestanden"
           ],
           "label": "6",
-          "prompt": "Wir ___ um 9.00 Uhr ___. (aufstehen)"
+          "prompt": "Wir ___ um 9.00 Uhr ___. (aufstehen)",
+          "alternatives": [
+            "Wir sind um 9.00 Uhr aufgestanden."
+          ]
         },
         {
           "answers": [
             "haben gefrühstückt"
           ],
           "label": "7",
-          "prompt": "Dann ___ wir im Hotel ___. (frühstücken)"
+          "prompt": "Dann ___ wir im Hotel ___. (frühstücken)",
+          "alternatives": [
+            "Dann haben wir im Hotel gefrühstückt."
+          ]
         },
         {
           "answers": [
             "sind spazieren gegangen"
           ],
           "label": "8",
-          "prompt": "Am Vormittag ___ wir ___. (spazieren gehen)"
+          "prompt": "Am Vormittag ___ wir ___. (spazieren gehen)",
+          "alternatives": [
+            "Am Vormittag sind wir spazieren gegangen."
+          ]
         },
         {
           "answers": [
             "haben gegessen"
           ],
           "label": "9",
-          "prompt": "Wir ___ mittags meistens Fisch ___. (essen)"
+          "prompt": "Wir ___ mittags meistens Fisch ___. (essen)",
+          "alternatives": [
+            "Wir haben mittags meistens Fisch gegessen."
+          ]
         },
         {
           "answers": [
             "hat geschmeckt"
           ],
           "label": "10",
-          "prompt": "Das Essen ___ überall sehr gut ___. (schmecken)"
+          "prompt": "Das Essen ___ überall sehr gut ___. (schmecken)",
+          "alternatives": [
+            "Das Essen hat überall sehr gut geschmeckt."
+          ]
         },
         {
           "answers": [
             "habe geübt"
           ],
           "label": "11",
-          "prompt": "Ich ___ ein bisschen Englisch ___. (üben)"
+          "prompt": "Ich ___ ein bisschen Englisch ___. (üben)",
+          "alternatives": [
+            "Ich habe ein bisschen Englisch geübt."
+          ]
         },
         {
           "answers": [
             "Hast gemacht"
           ],
           "label": "12",
-          "prompt": "___ du auch Fotos ___? (machen)"
+          "prompt": "___ du auch Fotos ___? (machen)",
+          "alternatives": [
+            "Hast du auch Fotos gemacht?"
+          ]
         }
       ]
     },
@@ -46198,7 +48176,12 @@ window.SPEKTRUM_BANKS={
             "neue Schuhe, ein neues Hemd, einen neuen Anzug",
             "neue Schuhe ein neues Hemd einen neuen Anzug"
           ],
-          "prompt": "Was möchte Martina in der Stadt kaufen?"
+          "prompt": "Was möchte Martina in der Stadt kaufen?",
+          "alternatives": [
+            "Martina möchte neue Schuhe, ein neues Hemd und einen neuen Anzug kaufen.",
+            "Sie möchte neue Schuhe, ein neues Hemd und einen neuen Anzug kaufen.",
+            "Neue Schuhe, ein neues Hemd und einen neuen Anzug."
+          ]
         },
         {
           "label": "2",
@@ -46206,7 +48189,11 @@ window.SPEKTRUM_BANKS={
             "Er braucht kein neues Hemd und keinen neuen Anzug",
             "Er hat schon alles"
           ],
-          "prompt": "Was sagt Klaus zu den Einkaufsplänen?"
+          "prompt": "Was sagt Klaus zu den Einkaufsplänen?",
+          "alternatives": [
+            "Klaus braucht weder ein neues Hemd noch einen neuen Anzug.",
+            "Er sagt, dass er schon alles hat."
+          ]
         },
         {
           "label": "3",
@@ -46214,7 +48201,11 @@ window.SPEKTRUM_BANKS={
             "Sie möchte auf eine Party gehen",
             "Sie möchte auf eine Party bei Familie Klein gehen"
           ],
-          "prompt": "Was möchte Martina morgen Abend machen?"
+          "prompt": "Was möchte Martina morgen Abend machen?",
+          "alternatives": [
+            "Sie möchte zur Party bei Familie Klein gehen.",
+            "Martina will auf eine Party gehen."
+          ]
         },
         {
           "label": "4",
@@ -46222,119 +48213,172 @@ window.SPEKTRUM_BANKS={
             "Er möchte ein Fußballspiel sehen",
             "Er möchte ein Fußballspiel im Fernsehen sehen"
           ],
-          "prompt": "Was möchte Klaus morgen Abend machen?"
+          "prompt": "Was möchte Klaus morgen Abend machen?",
+          "alternatives": [
+            "Klaus will sich ein Fußballspiel ansehen.",
+            "Er möchte sich ein Fußballspiel im Fernsehen anschauen."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Sie gehen auf die Party und bleiben drei Stunden"
           ],
-          "prompt": "Was ist der Kompromiss?"
+          "prompt": "Was ist der Kompromiss?",
+          "alternatives": [
+            "Sie gehen für drei Stunden auf die Party.",
+            "Sie bleiben drei Stunden auf der Party."
+          ]
         },
         {
           "answers": [
             "hast"
           ],
           "label": "1",
-          "prompt": "Klaus: Du ___ schon neue Schuhe, viele neue Schuhe."
+          "prompt": "Klaus: Du ___ schon neue Schuhe, viele neue Schuhe.",
+          "alternatives": [
+            "Du hast schon neue Schuhe, viele neue Schuhe."
+          ]
         },
         {
           "answers": [
             "tragen"
           ],
           "label": "2",
-          "prompt": "Und da musst du ein schickes Hemd und einen schicken Anzug ___."
+          "prompt": "Und da musst du ein schickes Hemd und einen schicken Anzug ___.",
+          "alternatives": [
+            "Und da musst du ein schickes Hemd und einen schicken Anzug tragen."
+          ]
         },
         {
           "answers": [
             "ziehe an"
           ],
           "label": "3",
-          "prompt": "Und ich ___ mein neues Kleid und die grünen Schuhe ___."
+          "prompt": "Und ich ___ mein neues Kleid und die grünen Schuhe ___.",
+          "alternatives": [
+            "Und ich ziehe mein neues Kleid und die grünen Schuhe an."
+          ]
         },
         {
           "answers": [
             "komme mit"
           ],
           "label": "4",
-          "prompt": "Da ___ ich nicht ___."
+          "prompt": "Da ___ ich nicht ___.",
+          "alternatives": [
+            "Da komme ich nicht mit."
+          ]
         },
         {
           "answers": [
             "mag"
           ],
           "label": "5",
-          "prompt": "Ich ___ die Leute nicht."
+          "prompt": "Ich ___ die Leute nicht.",
+          "alternatives": [
+            "Ich mag die Leute nicht."
+          ]
         },
         {
           "answers": [
             "spielt"
           ],
           "label": "6",
-          "prompt": "Morgen ___ der FC Bayern gegen Manchester United."
+          "prompt": "Morgen ___ der FC Bayern gegen Manchester United.",
+          "alternatives": [
+            "Morgen spielt der FC Bayern gegen Manchester United."
+          ]
         },
         {
           "answers": [
             "müssen"
           ],
           "label": "7",
-          "prompt": "Wir ___ aber auf diese Party gehen."
+          "prompt": "Wir ___ aber auf diese Party gehen.",
+          "alternatives": [
+            "Wir müssen aber auf diese Party gehen."
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "8",
-          "prompt": "Frau Klein ___ meine neue Chefin."
+          "prompt": "Frau Klein ___ meine neue Chefin.",
+          "alternatives": [
+            "Frau Klein ist meine neue Chefin."
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "9",
-          "prompt": "Das ___ sehr wichtig."
+          "prompt": "Das ___ sehr wichtig.",
+          "alternatives": [
+            "Das ist sehr wichtig."
+          ]
         },
         {
           "answers": [
             "sagen"
           ],
           "label": "10",
-          "prompt": "Wir gehen auf die Party, ___ freundlich Guten Tag …"
+          "prompt": "Wir gehen auf die Party, ___ freundlich Guten Tag …",
+          "alternatives": [
+            "Wir gehen auf die Party, sagen freundlich Guten Tag"
+          ]
         },
         {
           "answers": [
             "bleiben"
           ],
           "label": "11",
-          "prompt": "… ___ eine Stunde und gehen wieder nach Hause."
+          "prompt": "… ___ eine Stunde und gehen wieder nach Hause.",
+          "alternatives": [
+            "Bleiben eine Stunde und gehen wieder nach Hause."
+          ]
         },
         {
           "answers": [
             "sehen"
           ],
           "label": "12",
-          "prompt": "Dann können wir das Fußballspiel noch ___."
+          "prompt": "Dann können wir das Fußballspiel noch ___.",
+          "alternatives": [
+            "Dann können wir das Fußballspiel noch sehen."
+          ]
         },
         {
           "answers": [
             "sprichst"
           ],
           "label": "13",
-          "prompt": "Du ___ mit Herrn Klein …"
+          "prompt": "Du ___ mit Herrn Klein …",
+          "alternatives": [
+            "Du sprichst mit Herrn Klein"
+          ]
         },
         {
           "answers": [
             "spreche"
           ],
           "label": "14",
-          "prompt": "… ich ___ mit Frau Klein …"
+          "prompt": "… ich ___ mit Frau Klein …",
+          "alternatives": [
+            "Ich spreche mit Frau Klein"
+          ]
         },
         {
           "answers": [
             "bleiben"
           ],
           "label": "15",
-          "prompt": "… wir ___ drei Stunden und dann gehen wir nach Hause."
+          "prompt": "… wir ___ drei Stunden und dann gehen wir nach Hause.",
+          "alternatives": [
+            "Wir bleiben drei Stunden und dann gehen wir nach Hause."
+          ]
         }
       ]
     },
@@ -46345,28 +48389,38 @@ window.SPEKTRUM_BANKS={
             "in Schwarz"
           ],
           "label": "1",
-          "prompt": "Wir haben den Anzug auch ___."
+          "prompt": "Wir haben den Anzug auch ___.",
+          "alternatives": [
+            "Wir haben den Anzug auch in Schwarz."
+          ]
         },
         {
           "answers": [
             "50"
           ],
           "label": "2",
-          "prompt": "Mein Mann hat Größe ___."
+          "prompt": "Mein Mann hat Größe ___.",
+          "alternatives": [
+            "Mein Mann hat Größe 50."
+          ]
         },
         {
           "answers": [
             "399 Euro"
           ],
           "label": "3",
-          "prompt": "Was kostet der Designeranzug?"
+          "prompt": "Was kostet der Designeranzug?",
+          "answerFormat": "price"
         },
         {
           "answers": [
             "normale Preise"
           ],
           "label": "4",
-          "prompt": "Das sind ganz ___, Liebling."
+          "prompt": "Das sind ganz ___, Liebling.",
+          "alternatives": [
+            "Das sind ganz normale Preise, Liebling."
+          ]
         },
         {
           "answers": [
@@ -46387,28 +48441,40 @@ window.SPEKTRUM_BANKS={
             "199"
           ],
           "label": "7",
-          "prompt": "Der schwarze Anzug kostet nur ___ Euro."
+          "prompt": "Der schwarze Anzug kostet nur ___ Euro.",
+          "alternatives": [
+            "Der schwarze Anzug kostet nur 199 Euro."
+          ]
         },
         {
           "answers": [
             "gute Qualität"
           ],
           "label": "8",
-          "prompt": "Er hat eine ___."
+          "prompt": "Er hat eine ___.",
+          "alternatives": [
+            "Er hat eine gute Qualität."
+          ]
         },
         {
           "answers": [
             "199"
           ],
           "label": "9",
-          "prompt": "Ich probiere nur den Anzug für ___ Euro an."
+          "prompt": "Ich probiere nur den Anzug für ___ Euro an.",
+          "alternatives": [
+            "Ich probiere nur den Anzug für 199 Euro an."
+          ]
         },
         {
           "answers": [
             "zwei Wochen"
           ],
           "label": "10",
-          "prompt": "Sie können den Anzug in den nächsten ___ umtauschen."
+          "prompt": "Sie können den Anzug in den nächsten ___ umtauschen.",
+          "alternatives": [
+            "Sie können den Anzug in den nächsten zwei Wochen umtauschen."
+          ]
         },
         {
           "answers": [
@@ -46422,14 +48488,20 @@ window.SPEKTRUM_BANKS={
             "teuer"
           ],
           "label": "12",
-          "prompt": "Er war auch nicht so ___."
+          "prompt": "Er war auch nicht so ___.",
+          "alternatives": [
+            "Er war auch nicht so teuer."
+          ]
         },
         {
           "answers": [
             "meine Schuhe"
           ],
           "label": "13",
-          "prompt": "Jetzt habe ich mehr Geld für ___."
+          "prompt": "Jetzt habe ich mehr Geld für ___.",
+          "alternatives": [
+            "Jetzt habe ich mehr Geld für meine Schuhe."
+          ]
         }
       ]
     },
@@ -46488,56 +48560,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Welchen"
           ],
-          "prompt": "___ Pullover möchten Sie? Den blauen oder den grünen?"
+          "prompt": "___ Pullover möchten Sie? Den blauen oder den grünen?",
+          "alternatives": [
+            "Welchen Pullover möchten Sie?"
+          ]
         },
         {
           "label": "c · 2",
           "answers": [
             "diese"
           ],
-          "prompt": "Willst du wirklich ___ Jacke kaufen?"
+          "prompt": "Willst du wirklich ___ Jacke kaufen?",
+          "alternatives": [
+            "Willst du wirklich diese Jacke kaufen?"
+          ]
         },
         {
           "label": "c · 3",
           "answers": [
             "dieser"
           ],
-          "prompt": "Was kostet ___ Koffer?"
+          "prompt": "Was kostet ___ Koffer?",
+          "alternatives": [
+            "Was kostet dieser Koffer?"
+          ]
         },
         {
           "label": "c · 4",
           "answers": [
             "diese"
           ],
-          "prompt": "Ich mag ___ Farbe nicht."
+          "prompt": "Ich mag ___ Farbe nicht.",
+          "alternatives": [
+            "Ich mag diese Farbe nicht."
+          ]
         },
         {
           "label": "c · 5",
           "answers": [
             "diesen"
           ],
-          "prompt": "Wie findest du ___ Hut?"
+          "prompt": "Wie findest du ___ Hut?",
+          "alternatives": [
+            "Wie findest du diesen Hut?"
+          ]
         },
         {
           "label": "c · 6",
           "answers": [
             "dieses"
           ],
-          "prompt": "Kann ich ___ T-Shirt mal sehen?"
+          "prompt": "Kann ich ___ T-Shirt mal sehen?",
+          "alternatives": [
+            "Kann ich dieses T-Shirt mal sehen?"
+          ]
         },
         {
           "label": "c · 7",
           "answers": [
             "diese"
           ],
-          "prompt": "Ich hätte gern ___ Handschuhe."
+          "prompt": "Ich hätte gern ___ Handschuhe.",
+          "alternatives": [
+            "Ich hätte gern diese Handschuhe."
+          ]
         },
         {
           "label": "c · 8",
           "answers": [
             "Welche"
           ],
-          "prompt": "___ Handschuhe meinen Sie? – Die roten."
+          "prompt": "___ Handschuhe meinen Sie? – Die roten.",
+          "alternatives": [
+            "Welche Handschuhe meinen Sie?"
+          ]
         }
       ]
     },
@@ -46548,42 +48644,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "kleiner"
           ],
-          "prompt": "Ich brauche die Schuhe eine Nummer ___. (klein)"
+          "prompt": "Ich brauche die Schuhe eine Nummer ___. (klein)",
+          "alternatives": [
+            "Ich brauche die Schuhe eine Nummer kleiner."
+          ]
         },
         {
           "label": "a · Adjektiv 2",
           "answers": [
             "blaue"
           ],
-          "prompt": "Das ___ oder das rote Kleid? (blau)"
+          "prompt": "Das ___ oder das rote Kleid? (blau)",
+          "alternatives": [
+            "Das blaue oder das rote Kleid?"
+          ]
         },
         {
           "label": "a · Adjektiv 3",
           "answers": [
             "rote"
           ],
-          "prompt": "Das blaue oder das ___ Kleid? (rot)"
+          "prompt": "Das blaue oder das ___ Kleid? (rot)",
+          "alternatives": [
+            "Das blaue oder das rote Kleid?"
+          ]
         },
         {
           "label": "a · Adjektiv 4",
           "answers": [
             "blaue"
           ],
-          "prompt": "Das ___ finde ich schöner. (blau)"
+          "prompt": "Das ___ finde ich schöner. (blau)",
+          "alternatives": [
+            "Das blaue finde ich schöner."
+          ]
         },
         {
           "label": "a · Adjektiv 5",
           "answers": [
             "schöner"
           ],
-          "prompt": "Das blaue finde ich ___. (schön)"
+          "prompt": "Das blaue finde ich ___. (schön)",
+          "alternatives": [
+            "Das blaue finde ich schöner."
+          ]
         },
         {
           "label": "a · Adjektiv 6",
           "answers": [
             "lieber"
           ],
-          "prompt": "Zu Hause trägt er ___ Jeans. (gern)"
+          "prompt": "Zu Hause trägt er ___ Jeans. (gern)",
+          "alternatives": [
+            "Zu Hause trägt er lieber Jeans."
+          ]
         },
         {
           "label": "b · Komparativ 1",
@@ -46611,42 +48725,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "besser"
           ],
-          "prompt": "Aber ist die Qualität wirklich ___? (gut)"
+          "prompt": "Aber ist die Qualität wirklich ___? (gut)",
+          "alternatives": [
+            "Aber ist die Qualität wirklich besser?"
+          ]
         },
         {
           "label": "c · 2",
           "answers": [
             "größer"
           ],
-          "prompt": "Haben Sie das T-Shirt auch eine Nummer ___? (groß)"
+          "prompt": "Haben Sie das T-Shirt auch eine Nummer ___? (groß)",
+          "alternatives": [
+            "Haben Sie das T-Shirt auch eine Nummer größer?"
+          ]
         },
         {
           "label": "c · 3",
           "answers": [
             "mehr"
           ],
-          "prompt": "Möchten Sie noch etwas ___? (viel)"
+          "prompt": "Möchten Sie noch etwas ___? (viel)",
+          "alternatives": [
+            "Möchten Sie noch etwas mehr?"
+          ]
         },
         {
           "label": "c · 4",
           "answers": [
             "preiswerter"
           ],
-          "prompt": "Das grüne Kleid ist ___, es kostet nur 99 Euro. (preiswert)"
+          "prompt": "Das grüne Kleid ist ___, es kostet nur 99 Euro. (preiswert)",
+          "alternatives": [
+            "Das grüne Kleid ist preiswerter, es kostet nur 99 Euro."
+          ]
         },
         {
           "label": "c · 5",
           "answers": [
             "kleiner"
           ],
-          "prompt": "Gibt es den Mantel auch ___? (klein)"
+          "prompt": "Gibt es den Mantel auch ___? (klein)",
+          "alternatives": [
+            "Gibt es den Mantel auch kleiner?"
+          ]
         },
         {
           "label": "c · 6",
           "answers": [
             "lieber"
           ],
-          "prompt": "Was trägst du ___? Jeans oder eine Anzughose? (gern)"
+          "prompt": "Was trägst du ___? Jeans oder eine Anzughose? (gern)",
+          "alternatives": [
+            "Was trägst du lieber?"
+          ]
         }
       ]
     },
@@ -46720,21 +48852,30 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Studie"
           ],
-          "prompt": "Das zeigt eine ___ vom Statistischen Bundesamt."
+          "prompt": "Das zeigt eine ___ vom Statistischen Bundesamt.",
+          "alternatives": [
+            "Das zeigt eine Studie vom Statistischen Bundesamt."
+          ]
         },
         {
           "label": "11",
           "answers": [
             "Kleidung"
           ],
-          "prompt": "Am beliebtesten sind ___ und Sportartikel."
+          "prompt": "Am beliebtesten sind ___ und Sportartikel.",
+          "alternatives": [
+            "Am beliebtesten sind Kleidung und Sportartikel."
+          ]
         },
         {
           "label": "12",
           "answers": [
             "Platz"
           ],
-          "prompt": "Auf ___ zwei kommen Gebrauchsgüter."
+          "prompt": "Auf ___ zwei kommen Gebrauchsgüter.",
+          "alternatives": [
+            "Auf Platz zwei kommen Gebrauchsgüter."
+          ]
         },
         {
           "label": "13",
@@ -46748,28 +48889,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Platz"
           ],
-          "prompt": "Bücher, Zeitungen und Zeitschriften belegen ___ drei."
+          "prompt": "Bücher, Zeitungen und Zeitschriften belegen ___ drei.",
+          "alternatives": [
+            "Bücher, Zeitungen und Zeitschriften belegen Platz drei."
+          ]
         },
         {
           "label": "15",
           "answers": [
             "Kauf"
           ],
-          "prompt": "Beim ___ von Medikamenten …"
+          "prompt": "Beim ___ von Medikamenten …",
+          "alternatives": [
+            "Beim Kauf von Medikamenten"
+          ]
         },
         {
           "label": "16",
           "answers": [
             "Apotheke"
           ],
-          "prompt": "… gehen die Deutschen lieber in die ___."
+          "prompt": "… gehen die Deutschen lieber in die ___.",
+          "alternatives": [
+            "Gehen die Deutschen lieber in die Apotheke."
+          ]
         },
         {
           "label": "17",
           "answers": [
             "Bereich"
           ],
-          "prompt": "Nur 15 Prozent haben Produkte aus diesem ___ im Netz gekauft."
+          "prompt": "Nur 15 Prozent haben Produkte aus diesem ___ im Netz gekauft.",
+          "alternatives": [
+            "Nur 15 Prozent haben Produkte aus diesem Bereich im Netz gekauft."
+          ]
         }
       ]
     },
@@ -46780,63 +48933,90 @@ window.SPEKTRUM_BANKS={
             "GRÖSSE"
           ],
           "label": "1",
-          "prompt": "Haben Sie den Anzug auch in ___ 50?"
+          "prompt": "Haben Sie den Anzug auch in ___ 50?",
+          "alternatives": [
+            "Haben Sie den Anzug auch in GRÖSSE 50?"
+          ]
         },
         {
           "answers": [
             "ANPROBIEREN"
           ],
           "label": "2",
-          "prompt": "Kann ich die Hose mal ___?"
+          "prompt": "Kann ich die Hose mal ___?",
+          "alternatives": [
+            "Kann ich die Hose mal ANPROBIEREN?"
+          ]
         },
         {
           "answers": [
             "NUMMER"
           ],
           "label": "3",
-          "prompt": "Ich brauche die Schuhe eine ___ kleiner."
+          "prompt": "Ich brauche die Schuhe eine ___ kleiner.",
+          "alternatives": [
+            "Ich brauche die Schuhe eine NUMMER kleiner."
+          ]
         },
         {
           "answers": [
             "KOSTET"
           ],
           "label": "4",
-          "prompt": "Was ___ das T-Shirt?"
+          "prompt": "Was ___ das T-Shirt?",
+          "alternatives": [
+            "Was KOSTET das T-Shirt?"
+          ]
         },
         {
           "answers": [
             "GRAMM"
           ],
           "label": "5",
-          "prompt": "Ich hätte gern 300 ___ Käse."
+          "prompt": "Ich hätte gern 300 ___ Käse.",
+          "alternatives": [
+            "Ich hätte gern 300 GRAMM Käse."
+          ]
         },
         {
           "answers": [
             "STRAUSS"
           ],
           "label": "6",
-          "prompt": "Ich möchte bitte diesen ___ Blumen."
+          "prompt": "Ich möchte bitte diesen ___ Blumen.",
+          "alternatives": [
+            "Ich möchte bitte diesen STRAUSS Blumen."
+          ]
         },
         {
           "answers": [
             "FARBE"
           ],
           "label": "7",
-          "prompt": "Gibt es den gelben Pullover auch in einer anderen ___?"
+          "prompt": "Gibt es den gelben Pullover auch in einer anderen ___?",
+          "alternatives": [
+            "Gibt es den gelben Pullover auch in einer anderen FARBE?"
+          ]
         },
         {
           "answers": [
             "TÜTE"
           ],
           "label": "8",
-          "prompt": "Jan isst jeden Abend eine ___ Chips."
+          "prompt": "Jan isst jeden Abend eine ___ Chips.",
+          "alternatives": [
+            "Jan isst jeden Abend eine TÜTE Chips."
+          ]
         },
         {
           "answers": [
             "SCHÖN"
           ],
           "label": "9",
-          "prompt": "Das Kleid ist wirklich ___."
+          "prompt": "Das Kleid ist wirklich ___.",
+          "alternatives": [
+            "Das Kleid ist wirklich SCHÖN."
+          ]
         },
         {
           "label": "Lösungswort",
@@ -46861,14 +49041,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "schwarzen"
           ],
-          "prompt": "Er trägt einen ___ Anzug. (schwarz)"
+          "prompt": "Er trägt einen ___ Anzug. (schwarz)",
+          "alternatives": [
+            "Er trägt einen schwarzen Anzug."
+          ]
         },
         {
           "label": "1 · Adjektiv 2",
           "answers": [
             "weißen"
           ],
-          "prompt": "Er trägt einen ___ Anzug. (Gegenteil von „schwarz“)"
+          "prompt": "Er trägt einen ___ Anzug. (Gegenteil von „schwarz“)",
+          "alternatives": [
+            "Er trägt einen weißen Anzug."
+          ]
         },
         {
           "label": "2 · Gegenteil",
@@ -46882,14 +49068,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "freundlichen"
           ],
-          "prompt": "Wir haben einen ___ Chef. (freundlich)"
+          "prompt": "Wir haben einen ___ Chef. (freundlich)",
+          "alternatives": [
+            "Wir haben einen freundlichen Chef."
+          ]
         },
         {
           "label": "2 · Adjektiv 2",
           "answers": [
             "unfreundlichen"
           ],
-          "prompt": "Wir haben einen ___ Chef. (Gegenteil von „freundlich“)"
+          "prompt": "Wir haben einen ___ Chef. (Gegenteil von „freundlich“)",
+          "alternatives": [
+            "Wir haben einen unfreundlichen Chef."
+          ]
         },
         {
           "label": "3 · Gegenteil",
@@ -46903,14 +49095,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "großes"
           ],
-          "prompt": "Das war ein ___ Flugzeug. (groß)"
+          "prompt": "Das war ein ___ Flugzeug. (groß)",
+          "alternatives": [
+            "Das war ein großes Flugzeug."
+          ]
         },
         {
           "label": "3 · Adjektiv 2",
           "answers": [
             "kleines"
           ],
-          "prompt": "Das war ein ___ Flugzeug. (Gegenteil von „groß“)"
+          "prompt": "Das war ein ___ Flugzeug. (Gegenteil von „groß“)",
+          "alternatives": [
+            "Das war ein kleines Flugzeug."
+          ]
         },
         {
           "label": "4 · Gegenteil",
@@ -46924,14 +49122,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "schönen"
           ],
-          "prompt": "Der Trainer trägt immer einen ___ Hut. (schön)"
+          "prompt": "Der Trainer trägt immer einen ___ Hut. (schön)",
+          "alternatives": [
+            "Der Trainer trägt immer einen schönen Hut."
+          ]
         },
         {
           "label": "4 · Adjektiv 2",
           "answers": [
             "hässlichen"
           ],
-          "prompt": "Der Trainer trägt immer einen ___ Hut. (Gegenteil von „schön“)"
+          "prompt": "Der Trainer trägt immer einen ___ Hut. (Gegenteil von „schön“)",
+          "alternatives": [
+            "Der Trainer trägt immer einen hässlichen Hut."
+          ]
         },
         {
           "label": "5 · Gegenteil",
@@ -46945,14 +49149,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "teure"
           ],
-          "prompt": "Ich habe eine sehr ___ Tasche gekauft. (teuer)"
+          "prompt": "Ich habe eine sehr ___ Tasche gekauft. (teuer)",
+          "alternatives": [
+            "Ich habe eine sehr teure Tasche gekauft."
+          ]
         },
         {
           "label": "5 · Adjektiv 2",
           "answers": [
             "preiswerte"
           ],
-          "prompt": "Ich habe eine sehr ___ Tasche gekauft. (Gegenteil von „teuer“)"
+          "prompt": "Ich habe eine sehr ___ Tasche gekauft. (Gegenteil von „teuer“)",
+          "alternatives": [
+            "Ich habe eine sehr preiswerte Tasche gekauft."
+          ]
         },
         {
           "label": "6 · Gegenteil",
@@ -46966,14 +49176,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "gute"
           ],
-          "prompt": "Gustav hatte im ersten Studienjahr ___ Noten. (gut)"
+          "prompt": "Gustav hatte im ersten Studienjahr ___ Noten. (gut)",
+          "alternatives": [
+            "Gustav hatte im ersten Studienjahr gute Noten."
+          ]
         },
         {
           "label": "6 · Adjektiv 2",
           "answers": [
             "schlechte"
           ],
-          "prompt": "Gustav hatte im ersten Studienjahr ___ Noten. (Gegenteil von „gut“)"
+          "prompt": "Gustav hatte im ersten Studienjahr ___ Noten. (Gegenteil von „gut“)",
+          "alternatives": [
+            "Gustav hatte im ersten Studienjahr schlechte Noten."
+          ]
         },
         {
           "label": "7 · Gegenteil",
@@ -46987,14 +49203,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "warmen"
           ],
-          "prompt": "Ich trinke gerne einen ___ Tee. (warm)"
+          "prompt": "Ich trinke gerne einen ___ Tee. (warm)",
+          "alternatives": [
+            "Ich trinke gerne einen warmen Tee."
+          ]
         },
         {
           "label": "7 · Adjektiv 2",
           "answers": [
             "kalten"
           ],
-          "prompt": "Ich trinke gerne einen ___ Tee. (Gegenteil von „warm“)"
+          "prompt": "Ich trinke gerne einen ___ Tee. (Gegenteil von „warm“)",
+          "alternatives": [
+            "Ich trinke gerne einen kalten Tee."
+          ]
         },
         {
           "label": "8 · Gegenteil",
@@ -47008,14 +49230,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "schneller"
           ],
-          "prompt": "Das ist ein ___ Zug. (schnell)"
+          "prompt": "Das ist ein ___ Zug. (schnell)",
+          "alternatives": [
+            "Das ist ein schneller Zug."
+          ]
         },
         {
           "label": "8 · Adjektiv 2",
           "answers": [
             "langsamer"
           ],
-          "prompt": "Das ist ein ___ Zug. (Gegenteil von „schnell“)"
+          "prompt": "Das ist ein ___ Zug. (Gegenteil von „schnell“)",
+          "alternatives": [
+            "Das ist ein langsamer Zug."
+          ]
         }
       ]
     },
@@ -47026,56 +49254,80 @@ window.SPEKTRUM_BANKS={
             "lieber"
           ],
           "label": "1",
-          "prompt": "Julia trägt gern T-Shirts. Otto trägt ___ Pullover."
+          "prompt": "Julia trägt gern T-Shirts. Otto trägt ___ Pullover.",
+          "alternatives": [
+            "Otto trägt lieber Pullover."
+          ]
         },
         {
           "answers": [
             "älter"
           ],
           "label": "2",
-          "prompt": "Julia ist 28 Jahre alt. Otto ist ___."
+          "prompt": "Julia ist 28 Jahre alt. Otto ist ___.",
+          "alternatives": [
+            "Otto ist älter."
+          ]
         },
         {
           "answers": [
             "größer"
           ],
           "label": "3",
-          "prompt": "Julias Auto ist groß. Ottos Auto ist ___."
+          "prompt": "Julias Auto ist groß. Ottos Auto ist ___.",
+          "alternatives": [
+            "Ottos Auto ist größer."
+          ]
         },
         {
           "answers": [
             "teurer"
           ],
           "label": "4",
-          "prompt": "Julias Handy ist teuer. Ottos Handy ist ___."
+          "prompt": "Julias Handy ist teuer. Ottos Handy ist ___.",
+          "alternatives": [
+            "Ottos Handy ist teurer."
+          ]
         },
         {
           "answers": [
             "schöner"
           ],
           "label": "5",
-          "prompt": "Julias Wohnung ist schön. Ottos Wohnung ist ___."
+          "prompt": "Julias Wohnung ist schön. Ottos Wohnung ist ___.",
+          "alternatives": [
+            "Ottos Wohnung ist schöner."
+          ]
         },
         {
           "answers": [
             "beliebter"
           ],
           "label": "6",
-          "prompt": "Julia ist bei den Kollegen beliebt. Otto ist ___."
+          "prompt": "Julia ist bei den Kollegen beliebt. Otto ist ___.",
+          "alternatives": [
+            "Otto ist beliebter."
+          ]
         },
         {
           "answers": [
             "mehr"
           ],
           "label": "7",
-          "prompt": "Julia arbeitet viel. Otto arbeitet noch ___."
+          "prompt": "Julia arbeitet viel. Otto arbeitet noch ___.",
+          "alternatives": [
+            "Otto arbeitet noch mehr."
+          ]
         },
         {
           "answers": [
             "glücklicher"
           ],
           "label": "8",
-          "prompt": "Julia ist ___ als Otto. Otto ist glücklich."
+          "prompt": "Julia ist ___ als Otto. Otto ist glücklich.",
+          "alternatives": [
+            "Julia ist glücklicher als Otto."
+          ]
         }
       ]
     },
@@ -47121,119 +49373,170 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "hat"
           ],
-          "prompt": "Johanna liest E-Books. Sie ___ einen E-Reader."
+          "prompt": "Johanna liest E-Books. Sie ___ einen E-Reader.",
+          "alternatives": [
+            "Sie hat einen E-Reader."
+          ]
         },
         {
           "label": "b · Verb 2",
           "answers": [
             "ist"
           ],
-          "prompt": "Sie ___ damit sehr zufrieden."
+          "prompt": "Sie ___ damit sehr zufrieden.",
+          "alternatives": [
+            "Sie ist damit sehr zufrieden."
+          ]
         },
         {
           "label": "b · Verb 3",
           "answers": [
             "kann"
           ],
-          "prompt": "Sie ___ die E-Books einfach und schnell herunterladen."
+          "prompt": "Sie ___ die E-Books einfach und schnell herunterladen.",
+          "alternatives": [
+            "Sie kann die E-Books einfach und schnell herunterladen."
+          ]
         },
         {
           "label": "b · Verb 4",
           "answers": [
             "reist"
           ],
-          "prompt": "Sie ___ viel."
+          "prompt": "Sie ___ viel.",
+          "alternatives": [
+            "Sie reist viel."
+          ]
         },
         {
           "label": "b · Verb 5",
           "answers": [
             "will"
           ],
-          "prompt": "Sie ___ nicht so viel Gepäck mitnehmen."
+          "prompt": "Sie ___ nicht so viel Gepäck mitnehmen.",
+          "alternatives": [
+            "Sie will nicht so viel Gepäck mitnehmen."
+          ]
         },
         {
           "label": "b · Verb 6",
           "answers": [
             "bucht"
           ],
-          "prompt": "Albert ___ seine Reisen im Internet."
+          "prompt": "Albert ___ seine Reisen im Internet.",
+          "alternatives": [
+            "Albert bucht seine Reisen im Internet."
+          ]
         },
         {
           "label": "b · Verb 7",
           "answers": [
             "kann"
           ],
-          "prompt": "So ___ er sofort die Preise sehen."
+          "prompt": "So ___ er sofort die Preise sehen.",
+          "alternatives": [
+            "So kann er sofort die Preise sehen."
+          ]
         },
         {
           "label": "b · Verb 8",
           "answers": [
             "ist geflogen"
           ],
-          "prompt": "Einmal ___ er für 50 Euro nach Paris ___."
+          "prompt": "Einmal ___ er für 50 Euro nach Paris ___.",
+          "alternatives": [
+            "Einmal ist er für 50 Euro nach Paris geflogen."
+          ]
         },
         {
           "label": "b · Verb 9",
           "answers": [
             "hatte"
           ],
-          "prompt": "Er ___ wirklich Glück."
+          "prompt": "Er ___ wirklich Glück.",
+          "alternatives": [
+            "Er hatte wirklich Glück."
+          ]
         },
         {
           "label": "b · Verb 10",
           "answers": [
             "kauft"
           ],
-          "prompt": "Auch Zugtickets, Kino- und Theaterkarten ___ er gern online."
+          "prompt": "Auch Zugtickets, Kino- und Theaterkarten ___ er gern online.",
+          "alternatives": [
+            "Auch Zugtickets, Kino- und Theaterkarten kauft er gern online."
+          ]
         },
         {
           "label": "b · Verb 11",
           "answers": [
             "kauft"
           ],
-          "prompt": "Magdalena ___ oft Kleider und Schuhe."
+          "prompt": "Magdalena ___ oft Kleider und Schuhe.",
+          "alternatives": [
+            "Magdalena kauft oft Kleider und Schuhe."
+          ]
         },
         {
           "label": "b · Verb 12",
           "answers": [
             "geht"
           ],
-          "prompt": "Sie ___ nicht so gern in Geschäfte."
+          "prompt": "Sie ___ nicht so gern in Geschäfte.",
+          "alternatives": [
+            "Sie geht nicht so gern in Geschäfte."
+          ]
         },
         {
           "label": "b · Verb 13",
           "answers": [
             "hat"
           ],
-          "prompt": "Sie ___ zu wenig Zeit."
+          "prompt": "Sie ___ zu wenig Zeit.",
+          "alternatives": [
+            "Sie hat zu wenig Zeit."
+          ]
         },
         {
           "label": "b · Verb 14",
           "answers": [
             "kann"
           ],
-          "prompt": "Im Internet ___ sie alles finden."
+          "prompt": "Im Internet ___ sie alles finden.",
+          "alternatives": [
+            "Im Internet kann sie alles finden."
+          ]
         },
         {
           "label": "b · Verb 15",
           "answers": [
             "hat gekauft"
           ],
-          "prompt": "Einmal ___ sie Schuhe ___."
+          "prompt": "Einmal ___ sie Schuhe ___.",
+          "alternatives": [
+            "Einmal hat sie Schuhe gekauft."
+          ]
         },
         {
           "label": "b · Verb 16",
           "answers": [
             "waren"
           ],
-          "prompt": "Die Schuhe ___ zu klein."
+          "prompt": "Die Schuhe ___ zu klein.",
+          "alternatives": [
+            "Die Schuhe waren zu klein."
+          ]
         },
         {
           "label": "b · Verb 17",
           "answers": [
             "hat umgetauscht"
           ],
-          "prompt": "Magdalena ___ sie ___."
+          "prompt": "Magdalena ___ sie ___.",
+          "alternatives": [
+            "Magdalena hat sie umgetauscht."
+          ]
         }
       ]
     },
@@ -47279,98 +49582,140 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "übersetzt"
           ],
-          "prompt": "Zuerst habe ich die Dokumente ___."
+          "prompt": "Zuerst habe ich die Dokumente ___.",
+          "alternatives": [
+            "Zuerst habe ich die Dokumente übersetzt."
+          ]
         },
         {
           "label": "7",
           "answers": [
             "ausgedruckt"
           ],
-          "prompt": "Dann habe ich alle Dokumente für die Besprechung ___."
+          "prompt": "Dann habe ich alle Dokumente für die Besprechung ___.",
+          "alternatives": [
+            "Dann habe ich alle Dokumente für die Besprechung ausgedruckt."
+          ]
         },
         {
           "label": "8",
           "answers": [
             "funktioniert"
           ],
-          "prompt": "Nach 20 Seiten hat mein Drucker nicht mehr ___."
+          "prompt": "Nach 20 Seiten hat mein Drucker nicht mehr ___.",
+          "alternatives": [
+            "Nach 20 Seiten hat mein Drucker nicht mehr funktioniert."
+          ]
         },
         {
           "label": "9",
           "answers": [
             "benutzt"
           ],
-          "prompt": "Warum hast du nicht meinen Drucker ___?"
+          "prompt": "Warum hast du nicht meinen Drucker ___?",
+          "alternatives": [
+            "Warum hast du nicht meinen Drucker benutzt?"
+          ]
         },
         {
           "label": "10",
           "answers": [
             "angerufen"
           ],
-          "prompt": "Danach habe ich Frau Hauptmann ___."
+          "prompt": "Danach habe ich Frau Hauptmann ___.",
+          "alternatives": [
+            "Danach habe ich Frau Hauptmann angerufen."
+          ]
         },
         {
           "label": "11",
           "answers": [
             "gefahren"
           ],
-          "prompt": "Um 13.00 Uhr bin ich zum Flughafen ___."
+          "prompt": "Um 13.00 Uhr bin ich zum Flughafen ___.",
+          "alternatives": [
+            "Um 13.00 Uhr bin ich zum Flughafen gefahren."
+          ]
         },
         {
           "label": "12",
           "answers": [
             "gefahren"
           ],
-          "prompt": "Bist du mit dem Auto ___?"
+          "prompt": "Bist du mit dem Auto ___?",
+          "alternatives": [
+            "Bist du mit dem Auto gefahren?"
+          ]
         },
         {
           "label": "13",
           "answers": [
             "angekommen"
           ],
-          "prompt": "Ich bin nicht pünktlich auf dem Flughafen ___."
+          "prompt": "Ich bin nicht pünktlich auf dem Flughafen ___.",
+          "alternatives": [
+            "Ich bin nicht pünktlich auf dem Flughafen angekommen."
+          ]
         },
         {
           "label": "14",
           "answers": [
             "gestanden"
           ],
-          "prompt": "Ich habe eine Stunde im Stau ___."
+          "prompt": "Ich habe eine Stunde im Stau ___.",
+          "alternatives": [
+            "Ich habe eine Stunde im Stau gestanden."
+          ]
         },
         {
           "label": "15",
           "answers": [
             "funktioniert"
           ],
-          "prompt": "Hat dieses Mal die Technik im Besprechungsraum ___?"
+          "prompt": "Hat dieses Mal die Technik im Besprechungsraum ___?",
+          "alternatives": [
+            "Hat dieses Mal die Technik im Besprechungsraum funktioniert?"
+          ]
         },
         {
           "label": "16",
           "answers": [
             "kontrolliert"
           ],
-          "prompt": "Otto hat die Technik vor der Besprechung ___."
+          "prompt": "Otto hat die Technik vor der Besprechung ___.",
+          "alternatives": [
+            "Otto hat die Technik vor der Besprechung kontrolliert."
+          ]
         },
         {
           "label": "17",
           "answers": [
             "gelöst"
           ],
-          "prompt": "Er hat das Problem mit dem Beamer irgendwie ___."
+          "prompt": "Er hat das Problem mit dem Beamer irgendwie ___.",
+          "alternatives": [
+            "Er hat das Problem mit dem Beamer irgendwie gelöst."
+          ]
         },
         {
           "label": "18",
           "answers": [
             "angefangen"
           ],
-          "prompt": "Die Besprechung hat mit einer Stunde Verspätung ___."
+          "prompt": "Die Besprechung hat mit einer Stunde Verspätung ___.",
+          "alternatives": [
+            "Die Besprechung hat mit einer Stunde Verspätung angefangen."
+          ]
         },
         {
           "label": "19",
           "answers": [
             "gelaufen"
           ],
-          "prompt": "Wie ist die Besprechung ___?"
+          "prompt": "Wie ist die Besprechung ___?",
+          "alternatives": [
+            "Wie ist die Besprechung gelaufen?"
+          ]
         }
       ]
     },
@@ -47453,56 +49798,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Termin"
           ],
-          "prompt": "Ich möchte gern einen ___ für die Reparatur vereinbaren."
+          "prompt": "Ich möchte gern einen ___ für die Reparatur vereinbaren.",
+          "alternatives": [
+            "Ich möchte gern einen Termin für die Reparatur vereinbaren."
+          ]
         },
         {
           "label": "10",
           "answers": [
             "Reparatur"
           ],
-          "prompt": "Ich möchte einen Termin für die ___ vereinbaren."
+          "prompt": "Ich möchte einen Termin für die ___ vereinbaren.",
+          "alternatives": [
+            "Ich möchte einen Termin für die Reparatur vereinbaren."
+          ]
         },
         {
           "label": "11",
           "answers": [
             "Jahr"
           ],
-          "prompt": "Vor einem halben ___ war der Kundenservice hier."
+          "prompt": "Vor einem halben ___ war der Kundenservice hier.",
+          "alternatives": [
+            "Vor einem halben Jahr war der Kundenservice hier."
+          ]
         },
         {
           "label": "12",
           "answers": [
             "Reparatur"
           ],
-          "prompt": "Wir möchten jetzt gerne eine schnelle ___."
+          "prompt": "Wir möchten jetzt gerne eine schnelle ___.",
+          "alternatives": [
+            "Wir möchten jetzt gerne eine schnelle Reparatur."
+          ]
         },
         {
           "label": "13",
           "answers": [
             "Woche"
           ],
-          "prompt": "In dieser ___ geht es gar nicht mehr."
+          "prompt": "In dieser ___ geht es gar nicht mehr.",
+          "alternatives": [
+            "In dieser Woche geht es gar nicht mehr."
+          ]
         },
         {
           "label": "14",
           "answers": [
             "Dokumente"
           ],
-          "prompt": "Wir müssen viele ___ kopieren."
+          "prompt": "Wir müssen viele ___ kopieren.",
+          "alternatives": [
+            "Wir müssen viele Dokumente kopieren."
+          ]
         },
         {
           "label": "15",
           "answers": [
             "Gäste"
           ],
-          "prompt": "Am Donnerstag kommen ___ aus Italien."
+          "prompt": "Am Donnerstag kommen ___ aus Italien.",
+          "alternatives": [
+            "Am Donnerstag kommen Gäste aus Italien."
+          ]
         },
         {
           "label": "16",
           "answers": [
             "Telefonnummer"
           ],
-          "prompt": "Wie ist Ihre ___?"
+          "prompt": "Wie ist Ihre ___?",
+          "alternatives": [
+            "Wie ist Ihre Telefonnummer?"
+          ]
         },
         {
           "label": "17",
@@ -47516,7 +49885,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Fall"
           ],
-          "prompt": "Bitte informieren Sie mich auf jeden ___."
+          "prompt": "Bitte informieren Sie mich auf jeden ___.",
+          "alternatives": [
+            "Bitte informieren Sie mich auf jeden Fall."
+          ]
         }
       ]
     },
@@ -47527,56 +49899,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "ich"
           ],
-          "prompt": "Was kann ___ für Sie tun?"
+          "prompt": "Was kann ___ für Sie tun?",
+          "alternatives": [
+            "Was kann ich für Sie tun?"
+          ]
         },
         {
           "label": "a · Pronomen 2",
           "answers": [
             "Sie"
           ],
-          "prompt": "Was kann ich für ___ tun?"
+          "prompt": "Was kann ich für ___ tun?",
+          "alternatives": [
+            "Was kann ich für Sie tun?"
+          ]
         },
         {
           "label": "a · Pronomen 3",
           "answers": [
             "Wir"
           ],
-          "prompt": "___ müssen viele Dokumente kopieren."
+          "prompt": "___ müssen viele Dokumente kopieren.",
+          "alternatives": [
+            "Wir müssen viele Dokumente kopieren."
+          ]
         },
         {
           "label": "a · Pronomen 4",
           "answers": [
             "uns"
           ],
-          "prompt": "Das ist für ___ sehr wichtig."
+          "prompt": "Das ist für ___ sehr wichtig.",
+          "alternatives": [
+            "Das ist für uns sehr wichtig."
+          ]
         },
         {
           "label": "a · Pronomen 5",
           "answers": [
             "Sie"
           ],
-          "prompt": "Bitte informieren ___ mich auf jeden Fall."
+          "prompt": "Bitte informieren ___ mich auf jeden Fall.",
+          "alternatives": [
+            "Bitte informieren Sie mich auf jeden Fall."
+          ]
         },
         {
           "label": "a · Pronomen 6",
           "answers": [
             "mich"
           ],
-          "prompt": "Bitte informieren Sie ___ auf jeden Fall."
+          "prompt": "Bitte informieren Sie ___ auf jeden Fall.",
+          "alternatives": [
+            "Bitte informieren Sie mich auf jeden Fall."
+          ]
         },
         {
           "label": "a · Pronomen 7",
           "answers": [
             "Ich"
           ],
-          "prompt": "___ rufe Sie morgen an."
+          "prompt": "___ rufe Sie morgen an.",
+          "alternatives": [
+            "Ich rufe Sie morgen an."
+          ]
         },
         {
           "label": "a · Pronomen 8",
           "answers": [
             "Sie"
           ],
-          "prompt": "Ich rufe ___ morgen an."
+          "prompt": "Ich rufe ___ morgen an.",
+          "alternatives": [
+            "Ich rufe Sie morgen an."
+          ]
         },
         {
           "label": "c · ich → Akkusativ",
@@ -47637,56 +50033,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie"
           ],
-          "prompt": "Ich verbinde ___. (Sie)"
+          "prompt": "Ich verbinde ___. (Sie)",
+          "alternatives": [
+            "Ich verbinde Sie."
+          ]
         },
         {
           "label": "d · Pronomen 2",
           "answers": [
             "dich"
           ],
-          "prompt": "Kann ich etwas für ___ tun? (du)"
+          "prompt": "Kann ich etwas für ___ tun? (du)",
+          "alternatives": [
+            "Kann ich etwas für dich tun?"
+          ]
         },
         {
           "label": "d · Pronomen 3",
           "answers": [
             "ihn"
           ],
-          "prompt": "Ich hole ___ vom Bahnhof ab. (er)"
+          "prompt": "Ich hole ___ vom Bahnhof ab. (er)",
+          "alternatives": [
+            "Ich hole ihn vom Bahnhof ab."
+          ]
         },
         {
           "label": "d · Pronomen 4",
           "answers": [
             "mich"
           ],
-          "prompt": "Bitte informieren Sie ___ über die Preise. (ich)"
+          "prompt": "Bitte informieren Sie ___ über die Preise. (ich)",
+          "alternatives": [
+            "Bitte informieren Sie mich über die Preise."
+          ]
         },
         {
           "label": "d · Pronomen 5",
           "answers": [
             "sie"
           ],
-          "prompt": "Wann besuchst du ___? (sie)"
+          "prompt": "Wann besuchst du ___? (sie)",
+          "alternatives": [
+            "Wann besuchst du sie?"
+          ]
         },
         {
           "label": "d · Pronomen 6",
           "answers": [
             "uns"
           ],
-          "prompt": "Das Gespräch war für ___ sehr wichtig. (wir)"
+          "prompt": "Das Gespräch war für ___ sehr wichtig. (wir)",
+          "alternatives": [
+            "Das Gespräch war für uns sehr wichtig."
+          ]
         },
         {
           "label": "d · Pronomen 7",
           "answers": [
             "euch"
           ],
-          "prompt": "Für ___ auch? (ihr)"
+          "prompt": "Für ___ auch? (ihr)",
+          "alternatives": [
+            "Für euch auch?"
+          ]
         },
         {
           "label": "d · Pronomen 8",
           "answers": [
             "mich"
           ],
-          "prompt": "Wann rufen Sie ___ an? (ich)"
+          "prompt": "Wann rufen Sie ___ an? (ich)",
+          "alternatives": [
+            "Wann rufen Sie mich an?"
+          ]
         }
       ]
     },
@@ -47921,28 +50341,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "am"
           ],
-          "prompt": "___ Nachmittag"
+          "prompt": "___ Nachmittag",
+          "alternatives": [
+            "Am Nachmittag"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "am"
           ],
-          "prompt": "___ Wochenende"
+          "prompt": "___ Wochenende",
+          "alternatives": [
+            "Am Wochenende"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "im"
           ],
-          "prompt": "___ Januar"
+          "prompt": "___ Januar",
+          "alternatives": [
+            "Im Januar"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "im"
           ],
-          "prompt": "___ Winter"
+          "prompt": "___ Winter",
+          "alternatives": [
+            "Im Winter"
+          ]
         },
         {
           "label": "6",
@@ -47956,14 +50388,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "zwischen"
           ],
-          "prompt": "___ 9.00 Uhr und 10.00 Uhr"
+          "prompt": "___ 9.00 Uhr und 10.00 Uhr",
+          "alternatives": [
+            "Zwischen 9.00 Uhr und 10.00 Uhr"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "seit"
           ],
-          "prompt": "Seit wann arbeiten Sie schon? ___ drei Stunden."
+          "prompt": "Seit wann arbeiten Sie schon? ___ drei Stunden.",
+          "alternatives": [
+            "Seit drei Stunden."
+          ]
         },
         {
           "label": "9",
@@ -48010,56 +50448,80 @@ window.SPEKTRUM_BANKS={
             "bedient"
           ],
           "label": "1",
-          "prompt": "Ein Kellner ___ Gäste."
+          "prompt": "Ein Kellner ___ Gäste.",
+          "alternatives": [
+            "Ein Kellner bedient Gäste."
+          ]
         },
         {
           "answers": [
             "unterrichtet"
           ],
           "label": "2",
-          "prompt": "Eine Lehrerin ___ Kinder."
+          "prompt": "Eine Lehrerin ___ Kinder.",
+          "alternatives": [
+            "Eine Lehrerin unterrichtet Kinder."
+          ]
         },
         {
           "answers": [
             "untersucht"
           ],
           "label": "3",
-          "prompt": "Eine Ärztin ___ Patienten."
+          "prompt": "Eine Ärztin ___ Patienten.",
+          "alternatives": [
+            "Eine Ärztin untersucht Patienten."
+          ]
         },
         {
           "answers": [
             "entwickelt"
           ],
           "label": "4",
-          "prompt": "Ein Informatiker ___ Software-Programme."
+          "prompt": "Ein Informatiker ___ Software-Programme.",
+          "alternatives": [
+            "Ein Informatiker entwickelt Software-Programme."
+          ]
         },
         {
           "answers": [
             "präsentiert"
           ],
           "label": "5",
-          "prompt": "Eine Architektin ___ viele Projekte."
+          "prompt": "Eine Architektin ___ viele Projekte.",
+          "alternatives": [
+            "Eine Architektin präsentiert viele Projekte."
+          ]
         },
         {
           "answers": [
             "besucht"
           ],
           "label": "6",
-          "prompt": "Ein Student ___ Vorlesungen."
+          "prompt": "Ein Student ___ Vorlesungen.",
+          "alternatives": [
+            "Ein Student besucht Vorlesungen."
+          ]
         },
         {
           "answers": [
             "führt"
           ],
           "label": "7",
-          "prompt": "Eine Assistentin ___ viele Telefongespräche."
+          "prompt": "Eine Assistentin ___ viele Telefongespräche.",
+          "alternatives": [
+            "Eine Assistentin führt viele Telefongespräche."
+          ]
         },
         {
           "answers": [
             "analysiert"
           ],
           "label": "8",
-          "prompt": "Ein Statistiker ___ Daten."
+          "prompt": "Ein Statistiker ___ Daten.",
+          "alternatives": [
+            "Ein Statistiker analysiert Daten."
+          ]
         }
       ]
     },
@@ -48070,56 +50532,80 @@ window.SPEKTRUM_BANKS={
             "mich"
           ],
           "label": "1",
-          "prompt": "Die Präsentation interessiert ___ sehr."
+          "prompt": "Die Präsentation interessiert ___ sehr.",
+          "alternatives": [
+            "Die Präsentation interessiert mich sehr."
+          ]
         },
         {
           "answers": [
             "mich"
           ],
           "label": "2",
-          "prompt": "Wann kommt ihr ___ besuchen?"
+          "prompt": "Wann kommt ihr ___ besuchen?",
+          "alternatives": [
+            "Wann kommt ihr mich besuchen?"
+          ]
         },
         {
           "answers": [
             "Ich"
           ],
           "label": "3",
-          "prompt": "___ fahre morgen nach Berlin."
+          "prompt": "___ fahre morgen nach Berlin.",
+          "alternatives": [
+            "Ich fahre morgen nach Berlin."
+          ]
         },
         {
           "answers": [
             "mich"
           ],
           "label": "4",
-          "prompt": "Der Chef mag ___ nicht."
+          "prompt": "Der Chef mag ___ nicht.",
+          "alternatives": [
+            "Der Chef mag mich nicht."
+          ]
         },
         {
           "answers": [
             "ich"
           ],
           "label": "5",
-          "prompt": "Geschäftliche Berichte lese ___ nicht so gern."
+          "prompt": "Geschäftliche Berichte lese ___ nicht so gern.",
+          "alternatives": [
+            "Geschäftliche Berichte lese ich nicht so gern."
+          ]
         },
         {
           "answers": [
             "mich"
           ],
           "label": "6",
-          "prompt": "Können Sie ___ morgen anrufen?"
+          "prompt": "Können Sie ___ morgen anrufen?",
+          "alternatives": [
+            "Können Sie mich morgen anrufen?"
+          ]
         },
         {
           "answers": [
             "mich"
           ],
           "label": "7",
-          "prompt": "Siehst du ___?"
+          "prompt": "Siehst du ___?",
+          "alternatives": [
+            "Siehst du mich?"
+          ]
         },
         {
           "answers": [
             "mich"
           ],
           "label": "8",
-          "prompt": "Brauchen Sie ___ noch?"
+          "prompt": "Brauchen Sie ___ noch?",
+          "alternatives": [
+            "Brauchen Sie mich noch?"
+          ]
         }
       ]
     },
@@ -48130,49 +50616,70 @@ window.SPEKTRUM_BANKS={
             "habe"
           ],
           "label": "1",
-          "prompt": "Ich ___ ein Problem: Die Wasserleitung in meiner Küche ist kaputt."
+          "prompt": "Ich ___ ein Problem: Die Wasserleitung in meiner Küche ist kaputt.",
+          "alternatives": [
+            "Ich habe ein Problem"
+          ]
         },
         {
           "answers": [
             "vereinbaren"
           ],
           "label": "2",
-          "prompt": "Ich möchte gern einen Termin für eine schnelle Reparatur ___."
+          "prompt": "Ich möchte gern einen Termin für eine schnelle Reparatur ___.",
+          "alternatives": [
+            "Ich möchte gern einen Termin für eine schnelle Reparatur vereinbaren."
+          ]
         },
         {
           "answers": [
             "kommen"
           ],
           "label": "3",
-          "prompt": "Der Klempner kann morgen um 15.00 Uhr ___."
+          "prompt": "Der Klempner kann morgen um 15.00 Uhr ___.",
+          "alternatives": [
+            "Der Klempner kann morgen um 15.00 Uhr kommen."
+          ]
         },
         {
           "answers": [
             "Geht"
           ],
           "label": "4",
-          "prompt": "___ es vielleicht auch um 9.00 Uhr?"
+          "prompt": "___ es vielleicht auch um 9.00 Uhr?",
+          "alternatives": [
+            "Geht es vielleicht auch um 9.00 Uhr?"
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "5",
-          "prompt": "Am Donnerstag um 9.00 Uhr ___ es auch möglich."
+          "prompt": "Am Donnerstag um 9.00 Uhr ___ es auch möglich.",
+          "alternatives": [
+            "Am Donnerstag um 9.00 Uhr ist es auch möglich."
+          ]
         },
         {
           "answers": [
             "brauche"
           ],
           "label": "6",
-          "prompt": "Ich ___ bitte noch Ihren Namen und Ihre genaue Adresse."
+          "prompt": "Ich ___ bitte noch Ihren Namen und Ihre genaue Adresse.",
+          "alternatives": [
+            "Ich brauche bitte noch Ihren Namen und Ihre genaue Adresse."
+          ]
         },
         {
           "answers": [
             "erwarte"
           ],
           "label": "7",
-          "prompt": "Ich ___ den Klempner dann morgen um 9.00 Uhr."
+          "prompt": "Ich ___ den Klempner dann morgen um 9.00 Uhr.",
+          "alternatives": [
+            "Ich erwarte den Klempner dann morgen um 9.00 Uhr."
+          ]
         }
       ]
     },
@@ -48183,63 +50690,90 @@ window.SPEKTRUM_BANKS={
             "habe"
           ],
           "label": "1",
-          "prompt": "Ich ___ einen neuen Job in Köln."
+          "prompt": "Ich ___ einen neuen Job in Köln.",
+          "alternatives": [
+            "Ich habe einen neuen Job in Köln."
+          ]
         },
         {
           "answers": [
             "arbeite"
           ],
           "label": "2",
-          "prompt": "Ich ___ jetzt als …"
+          "prompt": "Ich ___ jetzt als …",
+          "alternatives": [
+            "Ich arbeite jetzt als"
+          ]
         },
         {
           "answers": [
             "muss"
           ],
           "label": "3",
-          "prompt": "Im Moment ___ ich sehr viel arbeiten."
+          "prompt": "Im Moment ___ ich sehr viel arbeiten.",
+          "alternatives": [
+            "Im Moment muss ich sehr viel arbeiten."
+          ]
         },
         {
           "answers": [
             "bin"
           ],
           "label": "4",
-          "prompt": "Ich ___ von 8.30 bis 19.00 Uhr im Büro."
+          "prompt": "Ich ___ von 8.30 bis 19.00 Uhr im Büro.",
+          "alternatives": [
+            "Ich bin von 8.30 bis 19.00 Uhr im Büro."
+          ]
         },
         {
           "answers": [
             "organisiere"
           ],
           "label": "5",
-          "prompt": "Ich ___ eine Marketingkampagne."
+          "prompt": "Ich ___ eine Marketingkampagne.",
+          "alternatives": [
+            "Ich organisiere eine Marketingkampagne."
+          ]
         },
         {
           "answers": [
             "führen"
           ],
           "label": "6",
-          "prompt": "Ich muss Telefongespräche ___."
+          "prompt": "Ich muss Telefongespräche ___.",
+          "alternatives": [
+            "Ich muss Telefongespräche führen."
+          ]
         },
         {
           "answers": [
             "beantworten"
           ],
           "label": "7",
-          "prompt": "Ich muss ca. 50 E-Mails am Tag ___."
+          "prompt": "Ich muss ca. 50 E-Mails am Tag ___.",
+          "alternatives": [
+            "Ich muss ca. 50 E-Mails am Tag beantworten."
+          ]
         },
         {
           "answers": [
             "präsentieren"
           ],
           "label": "8",
-          "prompt": "Morgen muss ich meine Ideen ___."
+          "prompt": "Morgen muss ich meine Ideen ___.",
+          "alternatives": [
+            "Morgen muss ich meine Ideen präsentieren."
+          ]
         },
         {
           "answers": [
             "diskutieren"
           ],
           "label": "9",
-          "prompt": "Danach muss ich mit den Kollegen ___."
+          "prompt": "Danach muss ich mit den Kollegen ___.",
+          "alternatives": [
+            "Danach muss ich mit den Kollegen diskutieren."
+          ]
         }
       ]
     },
@@ -48250,42 +50784,60 @@ window.SPEKTRUM_BANKS={
             "Lieber"
           ],
           "label": "1",
-          "prompt": "___ Herr Kummer,"
+          "prompt": "___ Herr Kummer,",
+          "alternatives": [
+            "Lieber Herr Kummer,"
+          ]
         },
         {
           "answers": [
             "um"
           ],
           "label": "2",
-          "prompt": "Sie haben am 25. Juni ___ 10.00 Uhr einen Termin."
+          "prompt": "Sie haben am 25. Juni ___ 10.00 Uhr einen Termin.",
+          "alternatives": [
+            "Juni um 10.00 Uhr einen Termin."
+          ]
         },
         {
           "answers": [
             "verschieben"
           ],
           "label": "3",
-          "prompt": "Leider müssen wir den Termin ___."
+          "prompt": "Leider müssen wir den Termin ___.",
+          "alternatives": [
+            "Leider müssen wir den Termin verschieben."
+          ]
         },
         {
           "answers": [
             "zurück"
           ],
           "label": "4",
-          "prompt": "Sie kommt erst am 26. Juni ___."
+          "prompt": "Sie kommt erst am 26. Juni ___.",
+          "alternatives": [
+            "Juni zurück."
+          ]
         },
         {
           "answers": [
             "vereinbaren"
           ],
           "label": "5",
-          "prompt": "Können wir einen neuen Termin ___?"
+          "prompt": "Können wir einen neuen Termin ___?",
+          "alternatives": [
+            "Können wir einen neuen Termin vereinbaren?"
+          ]
         },
         {
           "answers": [
             "Haben"
           ],
           "label": "6",
-          "prompt": "___ Sie am 27. oder am 28. Juni Zeit?"
+          "prompt": "___ Sie am 27. oder am 28. Juni Zeit?",
+          "alternatives": [
+            "Haben Sie am 27. oder am 28."
+          ]
         },
         {
           "answers": [
@@ -48299,7 +50851,10 @@ window.SPEKTRUM_BANKS={
             "Grüßen"
           ],
           "label": "8",
-          "prompt": "Mit besten ___"
+          "prompt": "Mit besten ___",
+          "alternatives": [
+            "Mit besten Grüßen"
+          ]
         }
       ]
     },
@@ -48327,7 +50882,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Der Chef will am Freitag nach Paris fahren"
           ],
-          "prompt": "Bilden Sie einen Satz: der Chef · Freitag · Paris · fahren · wollen"
+          "prompt": "Bilden Sie einen Satz: der Chef · Freitag · Paris · fahren · wollen",
+          "alternatives": [
+            "Am Freitag will der Chef nach Paris fahren"
+          ]
         },
         {
           "answers": [
@@ -48361,37 +50919,55 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "mögen"
           ],
-          "prompt": "1 — wir ___ die Berge und den Schnee"
+          "prompt": "1 — wir ___ die Berge und den Schnee",
+          "alternatives": [
+            "Wir mögen die Berge und den Schnee"
+          ]
         },
         {
           "answers": [
             "Kannst"
           ],
-          "prompt": "2a — ___ du gut Ski fahren?"
+          "prompt": "2a — ___ du gut Ski fahren?",
+          "alternatives": [
+            "Kannst du gut Ski fahren?"
+          ]
         },
         {
           "answers": [
             "kann"
           ],
-          "prompt": "2b — Ich ___ leider nicht Ski fahren."
+          "prompt": "2b — Ich ___ leider nicht Ski fahren.",
+          "alternatives": [
+            "Ich kann leider nicht Ski fahren."
+          ]
         },
         {
           "answers": [
             "will"
           ],
-          "prompt": "2c — Ich ___ es aber lernen."
+          "prompt": "2c — Ich ___ es aber lernen.",
+          "alternatives": [
+            "Ich will es aber lernen."
+          ]
         },
         {
           "answers": [
             "Wollt"
           ],
-          "prompt": "3a — ___ ihr wieder im Hotel Sonnenschein wohnen?"
+          "prompt": "3a — ___ ihr wieder im Hotel Sonnenschein wohnen?",
+          "alternatives": [
+            "Wollt ihr wieder im Hotel Sonnenschein wohnen?"
+          ]
         },
         {
           "answers": [
             "möchten"
           ],
-          "prompt": "3b — Dieses Mal ___ wir gern ein Zimmer mit Bergblick."
+          "prompt": "3b — Dieses Mal ___ wir gern ein Zimmer mit Bergblick.",
+          "alternatives": [
+            "Dieses Mal möchten wir gern ein Zimmer mit Bergblick."
+          ]
         }
       ]
     },
@@ -48656,7 +51232,10 @@ window.SPEKTRUM_BANKS={
             "en",
             "den"
           ],
-          "prompt": "Akkusativ maskulin: d__ Zug"
+          "prompt": "Akkusativ maskulin: d__ Zug",
+          "alternatives": [
+            "Den Zug"
+          ]
         },
         {
           "label": "2",
@@ -48664,7 +51243,10 @@ window.SPEKTRUM_BANKS={
             "ie",
             "die"
           ],
-          "prompt": "Akkusativ feminin: d__ Bahn"
+          "prompt": "Akkusativ feminin: d__ Bahn",
+          "alternatives": [
+            "Die Bahn"
+          ]
         },
         {
           "label": "3",
@@ -48672,7 +51254,10 @@ window.SPEKTRUM_BANKS={
             "as",
             "das"
           ],
-          "prompt": "Akkusativ neutral: d__ Auto"
+          "prompt": "Akkusativ neutral: d__ Auto",
+          "alternatives": [
+            "Das Auto"
+          ]
         },
         {
           "label": "4",
@@ -48680,7 +51265,10 @@ window.SPEKTRUM_BANKS={
             "em",
             "dem"
           ],
-          "prompt": "Dativ maskulin: d__ Zug"
+          "prompt": "Dativ maskulin: d__ Zug",
+          "alternatives": [
+            "Dem Zug"
+          ]
         },
         {
           "label": "5",
@@ -48688,7 +51276,10 @@ window.SPEKTRUM_BANKS={
             "er",
             "der"
           ],
-          "prompt": "Dativ feminin: d__ Bahn"
+          "prompt": "Dativ feminin: d__ Bahn",
+          "alternatives": [
+            "Der Bahn"
+          ]
         },
         {
           "label": "6",
@@ -48696,7 +51287,10 @@ window.SPEKTRUM_BANKS={
             "em",
             "dem"
           ],
-          "prompt": "Dativ neutral: d__ Auto"
+          "prompt": "Dativ neutral: d__ Auto",
+          "alternatives": [
+            "Dem Auto"
+          ]
         },
         {
           "label": "7",
@@ -48704,7 +51298,10 @@ window.SPEKTRUM_BANKS={
             "em",
             "einem"
           ],
-          "prompt": "Dativ maskulin: ein__ Zug"
+          "prompt": "Dativ maskulin: ein__ Zug",
+          "alternatives": [
+            "Einem Zug"
+          ]
         },
         {
           "label": "8",
@@ -48712,7 +51309,10 @@ window.SPEKTRUM_BANKS={
             "er",
             "einer"
           ],
-          "prompt": "Dativ feminin: ein__ Bahn"
+          "prompt": "Dativ feminin: ein__ Bahn",
+          "alternatives": [
+            "Einer Bahn"
+          ]
         },
         {
           "label": "9",
@@ -48720,7 +51320,10 @@ window.SPEKTRUM_BANKS={
             "em",
             "einem"
           ],
-          "prompt": "Dativ neutral: ein__ Auto"
+          "prompt": "Dativ neutral: ein__ Auto",
+          "alternatives": [
+            "Einem Auto"
+          ]
         }
       ]
     },
@@ -48794,7 +51397,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Am Wochenende fahren wir mit einem Boot"
           ],
-          "prompt": "Bilden Sie einen Satz: am Wochenende · wir · mit, ein Boot · fahren"
+          "prompt": "Bilden Sie einen Satz: am Wochenende · wir · mit, ein Boot · fahren",
+          "alternatives": [
+            "Wir fahren am Wochenende mit einem Boot"
+          ]
         }
       ]
     },
@@ -48805,7 +51411,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Olaf fährt immer mit dem Auto."
           ],
-          "prompt": "Wie fährt Olaf immer? Beschreiben Sie das Bild mit mit und Dativ."
+          "prompt": "Wie fährt Olaf immer? Beschreiben Sie das Bild mit mit und Dativ.",
+          "alternatives": [
+            "Immer fährt Olaf mit dem Auto."
+          ]
         },
         {
           "label": "Satz 2",
@@ -48813,21 +51422,31 @@ window.SPEKTRUM_BANKS={
             "Du fährst manchmal mit der Straßenbahn.",
             "Du fährst manchmal mit der Tram."
           ],
-          "prompt": "Wie fährst du manchmal? Verwenden Sie das abgebildete öffentliche Verkehrsmittel."
+          "prompt": "Wie fährst du manchmal? Verwenden Sie das abgebildete öffentliche Verkehrsmittel.",
+          "alternatives": [
+            "Manchmal fährst du mit der Straßenbahn.",
+            "Manchmal fährst du mit der Tram."
+          ]
         },
         {
           "label": "Satz 3",
           "answers": [
             "Mira fährt selten mit dem Taxi."
           ],
-          "prompt": "Wie fährt Mira selten?"
+          "prompt": "Wie fährt Mira selten?",
+          "alternatives": [
+            "Selten fährt Mira mit dem Taxi."
+          ]
         },
         {
           "label": "Satz 4",
           "answers": [
             "Wir fliegen oft mit dem Flugzeug."
           ],
-          "prompt": "Wie reisen wir oft? Achten Sie auf das Verb zum Bild."
+          "prompt": "Wie reisen wir oft? Achten Sie auf das Verb zum Bild.",
+          "alternatives": [
+            "Oft fliegen wir mit dem Flugzeug."
+          ]
         },
         {
           "label": "Satz 5",
@@ -48835,14 +51454,21 @@ window.SPEKTRUM_BANKS={
             "Ich fahre manchmal mit dem Zug.",
             "Ich fahre manchmal mit der Bahn."
           ],
-          "prompt": "Wie fahre ich manchmal?"
+          "prompt": "Wie fahre ich manchmal?",
+          "alternatives": [
+            "Manchmal fahre ich mit dem Zug.",
+            "Manchmal fahre ich mit der Bahn."
+          ]
         },
         {
           "label": "Satz 6",
           "answers": [
             "Ihr fahrt oft mit dem Motorrad."
           ],
-          "prompt": "Wie fahrt ihr oft?"
+          "prompt": "Wie fahrt ihr oft?",
+          "alternatives": [
+            "Oft fahrt ihr mit dem Motorrad."
+          ]
         },
         {
           "label": "Satz 7",
@@ -48850,7 +51476,10 @@ window.SPEKTRUM_BANKS={
             "Laura fährt immer mit der S-Bahn.",
             "Laura fährt immer mit der U-Bahn."
           ],
-          "prompt": "Wie fährt Laura immer?"
+          "prompt": "Wie fährt Laura immer?",
+          "alternatives": [
+            "Immer fährt Laura mit der S-Bahn."
+          ]
         }
       ]
     },
@@ -48921,7 +51550,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Um 20.00 Uhr sind die Züge leer"
           ],
-          "prompt": "Bilden Sie einen Satz: um 20.00 Uhr · die Züge · leer · sein"
+          "prompt": "Bilden Sie einen Satz: um 20.00 Uhr · die Züge · leer · sein",
+          "alternatives": [
+            "Die Züge sind um 20.00 Uhr leer"
+          ]
         },
         {
           "label": "2",
@@ -49025,7 +51657,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Warum willst du im November nach Deutschland reisen"
           ],
-          "prompt": "Formulieren Sie die Frage: warum · du · im November · nach Deutschland fahren · wollen?"
+          "prompt": "Formulieren Sie die Frage: warum · du · im November · nach Deutschland fahren · wollen?",
+          "alternatives": [
+            "Warum willst du im November nach Deutschland fahren?"
+          ]
         },
         {
           "label": "2",
@@ -49046,7 +51681,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Ich will am Wochenende zu Hause bleiben"
           ],
-          "prompt": "Bilden Sie einen Satz: wollen · ich · am Wochenende · zu Hause · bleiben"
+          "prompt": "Bilden Sie einen Satz: wollen · ich · am Wochenende · zu Hause · bleiben",
+          "alternatives": [
+            "Am Wochenende will ich zu Hause bleiben"
+          ]
         },
         {
           "label": "5",
@@ -49067,7 +51705,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Ich will später als Lehrerin arbeiten"
           ],
-          "prompt": "Bilden Sie einen Satz: ich · wollen · später · als Lehrerin · arbeiten"
+          "prompt": "Bilden Sie einen Satz: ich · wollen · später · als Lehrerin · arbeiten",
+          "alternatives": [
+            "Später will ich als Lehrerin arbeiten"
+          ]
         },
         {
           "label": "8",
@@ -49099,112 +51740,160 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "fliegen"
           ],
-          "prompt": "Wir ___ im Juli auf die Insel Teneriffa. (fliegen)"
+          "prompt": "Wir ___ im Juli auf die Insel Teneriffa. (fliegen)",
+          "alternatives": [
+            "Wir fliegen im Juli auf die Insel Teneriffa."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "will"
           ],
-          "prompt": "Ich ___ dort einen Golfkurs machen. (wollen)"
+          "prompt": "Ich ___ dort einen Golfkurs machen. (wollen)",
+          "alternatives": [
+            "Ich will dort einen Golfkurs machen."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "will"
           ],
-          "prompt": "Mein Mann ___ Spanisch lernen. (wollen)"
+          "prompt": "Mein Mann ___ Spanisch lernen. (wollen)",
+          "alternatives": [
+            "Mein Mann will Spanisch lernen."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "ist"
           ],
-          "prompt": "Das Wetter ___ dort sehr schön. (sein)"
+          "prompt": "Das Wetter ___ dort sehr schön. (sein)",
+          "alternatives": [
+            "Das Wetter ist dort sehr schön."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "scheint"
           ],
-          "prompt": "Die Sonne ___ fast immer. (scheinen)"
+          "prompt": "Die Sonne ___ fast immer. (scheinen)",
+          "alternatives": [
+            "Die Sonne scheint fast immer."
+          ]
         },
         {
           "label": "6",
           "answers": [
             "klingt"
           ],
-          "prompt": "Das ___ sehr gut. (klingen)"
+          "prompt": "Das ___ sehr gut. (klingen)",
+          "alternatives": [
+            "Das klingt sehr gut."
+          ]
         },
         {
           "label": "7",
           "answers": [
             "Hast"
           ],
-          "prompt": "___ du schon Pläne für den Sommer, Anja? (haben)"
+          "prompt": "___ du schon Pläne für den Sommer, Anja? (haben)",
+          "alternatives": [
+            "Hast du schon Pläne für den Sommer, Anja?"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "bleibe"
           ],
-          "prompt": "Ja, ich ___ zu Hause. (bleiben)"
+          "prompt": "Ja, ich ___ zu Hause. (bleiben)",
+          "alternatives": [
+            "Ja, ich bleibe zu Hause."
+          ]
         },
         {
           "label": "9",
           "answers": [
             "schreibe"
           ],
-          "prompt": "Ich ___ meine Masterarbeit. (schreiben)"
+          "prompt": "Ich ___ meine Masterarbeit. (schreiben)",
+          "alternatives": [
+            "Ich schreibe meine Masterarbeit."
+          ]
         },
         {
           "label": "10",
           "answers": [
             "will"
           ],
-          "prompt": "Ich ___ mit dem Fahrrad nach Hamburg fahren. (wollen)"
+          "prompt": "Ich ___ mit dem Fahrrad nach Hamburg fahren. (wollen)",
+          "alternatives": [
+            "Ich will mit dem Fahrrad nach Hamburg fahren."
+          ]
         },
         {
           "label": "11",
           "answers": [
             "wohnt"
           ],
-          "prompt": "Dort ___ mein Bruder. (wohnen)"
+          "prompt": "Dort ___ mein Bruder. (wohnen)",
+          "alternatives": [
+            "Dort wohnt mein Bruder."
+          ]
         },
         {
           "label": "12",
           "answers": [
             "ist"
           ],
-          "prompt": "Wie ___ das Wetter im Sommer in Hamburg? (sein)"
+          "prompt": "Wie ___ das Wetter im Sommer in Hamburg? (sein)",
+          "alternatives": [
+            "Wie ist das Wetter im Sommer in Hamburg?"
+          ]
         },
         {
           "label": "13",
           "answers": [
             "ist"
           ],
-          "prompt": "Es ___ oft windig. (sein)"
+          "prompt": "Es ___ oft windig. (sein)",
+          "alternatives": [
+            "Es ist oft windig."
+          ]
         },
         {
           "label": "14",
           "answers": [
             "regnet"
           ],
-          "prompt": "An einigen Tagen ___ es. (regnen)"
+          "prompt": "An einigen Tagen ___ es. (regnen)",
+          "alternatives": [
+            "An einigen Tagen regnet es."
+          ]
         },
         {
           "label": "15",
           "answers": [
             "liegen"
           ],
-          "prompt": "Die Temperaturen ___ so bei 20 Grad. (liegen)"
+          "prompt": "Die Temperaturen ___ so bei 20 Grad. (liegen)",
+          "alternatives": [
+            "Die Temperaturen liegen so bei 20 Grad."
+          ]
         },
         {
           "label": "16",
           "answers": [
             "mag"
           ],
-          "prompt": "Aber ich ___ Hamburg. (mögen)"
+          "prompt": "Aber ich ___ Hamburg. (mögen)",
+          "alternatives": [
+            "Aber ich mag Hamburg."
+          ]
         }
       ]
     },
@@ -49215,28 +51904,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "SEPTEMBER"
           ],
-          "prompt": "Nach dem August kommt der ___."
+          "prompt": "Nach dem August kommt der ___.",
+          "alternatives": [
+            "Nach dem August kommt der SEPTEMBER."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "URLAUB"
           ],
-          "prompt": "Wann fährst du in den ___?"
+          "prompt": "Wann fährst du in den ___?",
+          "alternatives": [
+            "Wann fährst du in den URLAUB?"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "KALT"
           ],
-          "prompt": "Es ist nicht warm, es ist ___."
+          "prompt": "Es ist nicht warm, es ist ___.",
+          "alternatives": [
+            "Es ist nicht warm, es ist KALT."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "ARBEIT"
           ],
-          "prompt": "Viele Menschen fahren mit dem Auto zur ___."
+          "prompt": "Viele Menschen fahren mit dem Auto zur ___.",
+          "alternatives": [
+            "Viele Menschen fahren mit dem Auto zur ARBEIT."
+          ]
         },
         {
           "label": "5",
@@ -49250,56 +51951,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "FAHRRAD"
           ],
-          "prompt": "72 % der Deutschen haben ein ___."
+          "prompt": "72 % der Deutschen haben ein ___.",
+          "alternatives": [
+            "72 % der Deutschen haben ein FAHRRAD."
+          ]
         },
         {
           "label": "7",
           "answers": [
             "SONNE"
           ],
-          "prompt": "Im Sommer scheint oft die ___."
+          "prompt": "Im Sommer scheint oft die ___.",
+          "alternatives": [
+            "Im Sommer scheint oft die SONNE."
+          ]
         },
         {
           "label": "8",
           "answers": [
             "MIT"
           ],
-          "prompt": "Fährst du oft ___?"
+          "prompt": "Fährst du oft ___?",
+          "alternatives": [
+            "Fährst du oft MIT?"
+          ]
         },
         {
           "label": "9",
           "answers": [
             "IN"
           ],
-          "prompt": "Das Auto ist ___."
+          "prompt": "Das Auto ist ___.",
+          "alternatives": [
+            "Das Auto ist IN."
+          ]
         },
         {
           "label": "10",
           "answers": [
             "WINTER"
           ],
-          "prompt": "Nach dem Herbst kommt der ___."
+          "prompt": "Nach dem Herbst kommt der ___.",
+          "alternatives": [
+            "Nach dem Herbst kommt der WINTER."
+          ]
         },
         {
           "label": "11",
           "answers": [
             "TEMPERATUREN"
           ],
-          "prompt": "Die ___ liegen bei 0 Grad."
+          "prompt": "Die ___ liegen bei 0 Grad.",
+          "alternatives": [
+            "Die TEMPERATUREN liegen bei 0 Grad."
+          ]
         },
         {
           "label": "12",
           "answers": [
             "REGNET"
           ],
-          "prompt": "Im April ___ es oft."
+          "prompt": "Im April ___ es oft.",
+          "alternatives": [
+            "Im April REGNET es oft."
+          ]
         },
         {
           "label": "13",
           "answers": [
             "BLEIBE"
           ],
-          "prompt": "Ich ___ zu Hause."
+          "prompt": "Ich ___ zu Hause.",
+          "alternatives": [
+            "Ich BLEIBE zu Hause."
+          ]
         },
         {
           "label": "Lösungswort",
@@ -49526,49 +52251,73 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Welche Größe haben Sie"
           ],
-          "prompt": "Die Käuferin möchte diese Bluse. Wie fragt die Verkäuferin nach der Größe?"
+          "prompt": "Die Käuferin möchte diese Bluse. Wie fragt die Verkäuferin nach der Größe?",
+          "alternatives": [
+            "Welche Größe tragen Sie?"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Und welche Farbe möchten Sie? Wir haben die Bluse in Blau, Schwarz, Rot und Weiß"
           ],
-          "prompt": "Die Käuferin hat Größe 38. Wie bietet die Verkäuferin die Farben an?"
+          "prompt": "Die Käuferin hat Größe 38. Wie bietet die Verkäuferin die Farben an?",
+          "alternatives": [
+            "Welche Farbe hätten Sie gern? Wir haben die Bluse in Blau, Schwarz, Rot und Weiß."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Ja, gerne"
           ],
-          "prompt": "„Kann ich die Bluse mal anprobieren?“ Wie antwortet die Verkäuferin?"
+          "prompt": "„Kann ich die Bluse mal anprobieren?“ Wie antwortet die Verkäuferin?",
+          "alternatives": [
+            "Ja, natürlich.",
+            "Natürlich, gern."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Ja, wir haben die blaue Bluse auch in Größe 36"
           ],
-          "prompt": "Die Bluse ist zu groß. Was sagt die Verkäuferin zur kleineren Größe?"
+          "prompt": "Die Bluse ist zu groß. Was sagt die Verkäuferin zur kleineren Größe?",
+          "alternatives": [
+            "Ja, die blaue Bluse gibt es auch in Größe 36."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Passt die Größe besser"
           ],
-          "prompt": "Die Käuferin probiert die kleinere Bluse an. Was fragt die Verkäuferin?"
+          "prompt": "Die Käuferin probiert die kleinere Bluse an. Was fragt die Verkäuferin?",
+          "alternatives": [
+            "Passt diese Größe besser?",
+            "Passt die Bluse jetzt besser?"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Wie möchten Sie zahlen"
           ],
-          "prompt": "Die Käuferin nimmt die Bluse. Was fragt die Verkäuferin zur Bezahlung?"
+          "prompt": "Die Käuferin nimmt die Bluse. Was fragt die Verkäuferin zur Bezahlung?",
+          "alternatives": [
+            "Wie möchten Sie bezahlen?"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "Herzlichen Dank und auf Wiedersehen"
           ],
-          "prompt": "Die Käuferin zahlt mit Kreditkarte. Wie beendet die Verkäuferin das Gespräch?"
+          "prompt": "Die Käuferin zahlt mit Kreditkarte. Wie beendet die Verkäuferin das Gespräch?",
+          "alternatives": [
+            "Vielen Dank und auf Wiedersehen.",
+            "Danke schön. Auf Wiedersehen."
+          ]
         }
       ]
     },
@@ -49685,14 +52434,38 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "a"
           ],
-          "prompt": "Welches Verb gehört zu „ein Dokument“? Geben Sie den Buchstaben aus der Liste an."
+          "prompt": "Welches Verb gehört zu „ein Dokument“? Geben Sie den Buchstaben aus der Liste an.",
+          "matchLetters": [
+            "a",
+            "g",
+            "h"
+          ],
+          "alternatives": [
+            "übersetzen",
+            "g",
+            "schreiben",
+            "h",
+            "kontrollieren"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "d"
           ],
-          "prompt": "Welches Verb gehört zu „eine E-Mail“? Geben Sie den Buchstaben aus der Liste an."
+          "prompt": "Welches Verb gehört zu „eine E-Mail“? Geben Sie den Buchstaben aus der Liste an.",
+          "matchLetters": [
+            "a",
+            "d",
+            "g"
+          ],
+          "alternatives": [
+            "a",
+            "übersetzen",
+            "beantworten",
+            "g",
+            "schreiben"
+          ]
         },
         {
           "label": "4",
@@ -49713,7 +52486,16 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "g"
           ],
-          "prompt": "Welches Verb gehört zu „ein Protokoll“? Geben Sie den Buchstaben aus der Liste an."
+          "prompt": "Welches Verb gehört zu „ein Protokoll“? Geben Sie den Buchstaben aus der Liste an.",
+          "matchLetters": [
+            "b",
+            "g"
+          ],
+          "alternatives": [
+            "b",
+            "führen",
+            "schreiben"
+          ]
         },
         {
           "label": "7",
@@ -49977,14 +52759,26 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Man muss um 12.00 Uhr da sein"
           ],
-          "prompt": "Sie haben um 12.00 Uhr einen Termin. Wann müssen Sie da sein?"
+          "prompt": "Sie haben um 12.00 Uhr einen Termin. Wann müssen Sie da sein?",
+          "alternatives": [
+            "Um 12.00 Uhr muss man da sein",
+            "Ich muss um 12 Uhr da sein.",
+            "Um zwölf Uhr.",
+            "Um 12 Uhr.",
+            "Man muss um zwölf Uhr da sein."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Man muss anrufen und die Personen informieren"
           ],
-          "prompt": "Sie stehen im Stau und können nicht pünktlich sein. Was müssen Sie tun?"
+          "prompt": "Sie stehen im Stau und können nicht pünktlich sein. Was müssen Sie tun?",
+          "alternatives": [
+            "Ich muss anrufen und Bescheid sagen.",
+            "Man muss anrufen und Bescheid geben.",
+            "Ich muss anrufen und die Personen informieren."
+          ]
         }
       ]
     },
@@ -50055,56 +52849,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Herr Wagner geht am Montag um 13.00 Uhr mit Frau Kahl essen"
           ],
-          "prompt": "Montag, 13 Uhr · mit Frau Kahl essen gehen"
+          "prompt": "Montag, 13 Uhr · mit Frau Kahl essen gehen",
+          "alternatives": [
+            "Am Montag geht Herr Wagner um 13.00 Uhr mit Frau Kahl essen"
+          ]
         },
         {
           "label": "2",
           "answers": [
             "Herr Wagner spricht am Dienstagvormittag mit dem Marketingmanager"
           ],
-          "prompt": "Dienstagvormittag · mit dem Marketingmanager sprechen"
+          "prompt": "Dienstagvormittag · mit dem Marketingmanager sprechen",
+          "alternatives": [
+            "Am Dienstagvormittag spricht Herr Wagner mit dem Marketingmanager"
+          ]
         },
         {
           "label": "3",
           "answers": [
             "Herr Wagner muss am Dienstag um 18.30 Uhr den Geschäftsbericht abgeben"
           ],
-          "prompt": "Dienstag, 18.30 Uhr · den Geschäftsbericht abgeben müssen"
+          "prompt": "Dienstag, 18.30 Uhr · den Geschäftsbericht abgeben müssen",
+          "alternatives": [
+            "Am Dienstag muss Herr Wagner um 18.30 Uhr den Geschäftsbericht abgeben"
+          ]
         },
         {
           "label": "4",
           "answers": [
             "Die französischen Gäste kommen am Mittwoch um 9.45 Uhr an"
           ],
-          "prompt": "Mittwoch, 9.45 Uhr · die französischen Gäste · ankommen"
+          "prompt": "Mittwoch, 9.45 Uhr · die französischen Gäste · ankommen",
+          "alternatives": [
+            "Am Mittwoch kommen die französischen Gäste um 9.45 Uhr an"
+          ]
         },
         {
           "label": "5",
           "answers": [
             "Herr Wagner muss am Mittwoch von 11.00 bis 15.00 Uhr Verhandlungen mit den französischen Geschäftspartnern führen"
           ],
-          "prompt": "Mittwoch, 11–15 Uhr · Verhandlungen mit den französischen Geschäftspartnern führen müssen"
+          "prompt": "Mittwoch, 11–15 Uhr · Verhandlungen mit den französischen Geschäftspartnern führen müssen",
+          "alternatives": [
+            "Am Mittwoch muss Herr Wagner von 11.00 bis 15.00 Uhr Verhandlungen mit den französischen Geschäftspartnern führen"
+          ]
         },
         {
           "label": "6",
           "answers": [
             "Herr Wagner präsentiert am Donnerstag von 13.00 bis 17.00 Uhr das Projekt Qualitätsmanagement"
           ],
-          "prompt": "Donnerstag, 13–17 Uhr · das Projekt Qualitätsmanagement präsentieren"
+          "prompt": "Donnerstag, 13–17 Uhr · das Projekt Qualitätsmanagement präsentieren",
+          "alternatives": [
+            "Am Donnerstag präsentiert Herr Wagner von 13.00 bis 17.00 Uhr das Projekt Qualitätsmanagement"
+          ]
         },
         {
           "label": "7",
           "answers": [
             "Herr Wagner besucht am Freitag von 10.00 bis 14.00 Uhr die Firmenfiliale in Karlsruhe"
           ],
-          "prompt": "Freitag, 10–14 Uhr · die Firmenfiliale in Karlsruhe besuchen"
+          "prompt": "Freitag, 10–14 Uhr · die Firmenfiliale in Karlsruhe besuchen",
+          "alternatives": [
+            "Am Freitag besucht Herr Wagner von 10.00 bis 14.00 Uhr die Firmenfiliale in Karlsruhe"
+          ]
         },
         {
           "label": "8",
           "answers": [
             "Herr Wagner analysiert am Freitag um 15.00 Uhr die Verkaufszahlen"
           ],
-          "prompt": "Freitag, 15 Uhr · die Verkaufszahlen analysieren"
+          "prompt": "Freitag, 15 Uhr · die Verkaufszahlen analysieren",
+          "alternatives": [
+            "Am Freitag analysiert Herr Wagner um 15.00 Uhr die Verkaufszahlen"
+          ]
         }
       ]
     },
@@ -50161,42 +52979,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "DOKUMENTE"
           ],
-          "prompt": "Sabine muss ___ kopieren."
+          "prompt": "Sabine muss ___ kopieren.",
+          "alternatives": [
+            "Sabine muss DOKUMENTE kopieren."
+          ]
         },
         {
           "label": "2",
           "answers": [
             "PROBLEM"
           ],
-          "prompt": "Aber sie hat ein ___. Der Kopierer ist kaputt."
+          "prompt": "Aber sie hat ein ___. Der Kopierer ist kaputt.",
+          "alternatives": [
+            "Aber sie hat ein PROBLEM."
+          ]
         },
         {
           "label": "3",
           "answers": [
             "REPARATUR"
           ],
-          "prompt": "Sie braucht eine schnelle ___."
+          "prompt": "Sie braucht eine schnelle ___.",
+          "alternatives": [
+            "Sie braucht eine schnelle REPARATUR."
+          ]
         },
         {
           "label": "4",
           "answers": [
             "MONTEUR"
           ],
-          "prompt": "Sie ruft den ___ an."
+          "prompt": "Sie ruft den ___ an.",
+          "alternatives": [
+            "Sie ruft den MONTEUR an."
+          ]
         },
         {
           "label": "5",
           "answers": [
             "MITTWOCH"
           ],
-          "prompt": "Er kann am ___ um 13.00 Uhr kommen."
+          "prompt": "Er kann am ___ um 13.00 Uhr kommen.",
+          "alternatives": [
+            "Er kann am MITTWOCH um 13.00 Uhr kommen."
+          ]
         },
         {
           "label": "6",
           "answers": [
             "BESPRECHUNG"
           ],
-          "prompt": "Die ___ beginnt um 15.00 Uhr."
+          "prompt": "Die ___ beginnt um 15.00 Uhr.",
+          "alternatives": [
+            "Die BESPRECHUNG beginnt um 15.00 Uhr."
+          ]
         },
         {
           "label": "Lösungswort",
@@ -50293,14 +53129,23 @@ window.SPEKTRUM_BANKS={
             "in der Schweiz",
             "in Basel"
           ],
-          "prompt": "Wo wohnt Anton?"
+          "prompt": "Wo wohnt Anton?",
+          "alternatives": [
+            "Anton wohnt in Basel.",
+            "Er wohnt in der Schweiz.",
+            "Er wohnt in Basel in der Schweiz."
+          ]
         },
         {
           "label": "b · Anton 2",
           "answers": [
             "Chemie"
           ],
-          "prompt": "Was studiert Anton?"
+          "prompt": "Was studiert Anton?",
+          "alternatives": [
+            "Er studiert Chemie.",
+            "Anton studiert Chemie."
+          ]
         },
         {
           "label": "b · Anton 3",
@@ -50308,7 +53153,11 @@ window.SPEKTRUM_BANKS={
             "in der Chemieindustrie",
             "in Basel"
           ],
-          "prompt": "Wo will Anton später einmal arbeiten?"
+          "prompt": "Wo will Anton später einmal arbeiten?",
+          "alternatives": [
+            "Er will später in der Chemieindustrie arbeiten.",
+            "Anton möchte in der Chemieindustrie arbeiten."
+          ]
         },
         {
           "label": "b · Anton 4",
@@ -50316,63 +53165,93 @@ window.SPEKTRUM_BANKS={
             "ein Jazzfestival",
             "Jazzfestival"
           ],
-          "prompt": "Was organisiert der Jazzclub?"
+          "prompt": "Was organisiert der Jazzclub?",
+          "alternatives": [
+            "Der Jazzclub organisiert ein Jazzfestival.",
+            "Er organisiert ein Jazzfestival."
+          ]
         },
         {
           "label": "b · Anton 5",
           "answers": [
             "Ski fahren"
           ],
-          "prompt": "Was macht Anton im Winter?"
+          "prompt": "Was macht Anton im Winter?",
+          "alternatives": [
+            "Er fährt im Winter Ski.",
+            "Im Winter fährt Anton Ski."
+          ]
         },
         {
           "label": "b · Anton 6",
           "answers": [
             "im Rhein schwimmen"
           ],
-          "prompt": "Was macht Anton im Sommer?"
+          "prompt": "Was macht Anton im Sommer?",
+          "alternatives": [
+            "Er schwimmt im Sommer im Rhein.",
+            "Im Sommer schwimmt Anton im Rhein."
+          ]
         },
         {
           "label": "c · Julia 1",
           "answers": [
             "Wien"
           ],
-          "prompt": "Ich wohne in Österreich, in ___."
+          "prompt": "Ich wohne in Österreich, in ___.",
+          "alternatives": [
+            "Ich wohne in Österreich, in Wien."
+          ]
         },
         {
           "label": "c · Julia 2",
           "answers": [
             "Deutschlehrerin"
           ],
-          "prompt": "Ich arbeite als ___ an einem Gymnasium."
+          "prompt": "Ich arbeite als ___ an einem Gymnasium.",
+          "alternatives": [
+            "Ich arbeite als Deutschlehrerin an einem Gymnasium."
+          ]
         },
         {
           "label": "c · Julia 3",
           "answers": [
             "Romane"
           ],
-          "prompt": "Am liebsten lese ich ___."
+          "prompt": "Am liebsten lese ich ___.",
+          "alternatives": [
+            "Am liebsten lese ich Romane."
+          ]
         },
         {
           "label": "c · Julia 4",
           "answers": [
             "alleine"
           ],
-          "prompt": "Leider muss ich immer ___ ins Theater gehen."
+          "prompt": "Leider muss ich immer ___ ins Theater gehen.",
+          "alternatives": [
+            "Leider muss ich immer alleine ins Theater gehen."
+          ]
         },
         {
           "label": "c · Julia 5",
           "answers": [
             "langweilig"
           ],
-          "prompt": "Mein Mann Andreas findet Theaterstücke ___."
+          "prompt": "Mein Mann Andreas findet Theaterstücke ___.",
+          "alternatives": [
+            "Mein Mann Andreas findet Theaterstücke langweilig."
+          ]
         },
         {
           "label": "c · Julia 6",
           "answers": [
             "Computerspiele"
           ],
-          "prompt": "Er bleibt dann zu Hause und spielt ___."
+          "prompt": "Er bleibt dann zu Hause und spielt ___.",
+          "alternatives": [
+            "Er bleibt dann zu Hause und spielt Computerspiele."
+          ]
         },
         {
           "label": "c · Julia 7",
@@ -50380,112 +53259,161 @@ window.SPEKTRUM_BANKS={
             "3D-Brille",
             "3D Brille"
           ],
-          "prompt": "Er hat sich für seine Spiele extra eine ___ gekauft."
+          "prompt": "Er hat sich für seine Spiele extra eine ___ gekauft.",
+          "alternatives": [
+            "Er hat sich für seine Spiele extra eine 3D-Brille gekauft.",
+            "Er hat sich für seine Spiele extra eine 3D Brille gekauft."
+          ]
         },
         {
           "label": "c · Julia 8",
           "answers": [
             "Hausaufgaben und Tests"
           ],
-          "prompt": "Sonntags muss ich meistens arbeiten: Ich muss ___ korrigieren."
+          "prompt": "Sonntags muss ich meistens arbeiten: Ich muss ___ korrigieren.",
+          "alternatives": [
+            "Ich muss Hausaufgaben und Tests korrigieren."
+          ]
         },
         {
           "label": "d · Eva 1",
           "answers": [
             "arbeite"
           ],
-          "prompt": "Ich wohne in München und ___ als Ingenieurin für einen großen Konzern."
+          "prompt": "Ich wohne in München und ___ als Ingenieurin für einen großen Konzern.",
+          "alternatives": [
+            "Ich wohne in München und arbeite als Ingenieurin für einen großen Konzern."
+          ]
         },
         {
           "label": "d · Eva 2",
           "answers": [
             "mache"
           ],
-          "prompt": "Von Montag bis Freitag ___ ich in meiner Freizeit nicht viel."
+          "prompt": "Von Montag bis Freitag ___ ich in meiner Freizeit nicht viel.",
+          "alternatives": [
+            "Von Montag bis Freitag mache ich in meiner Freizeit nicht viel."
+          ]
         },
         {
           "label": "d · Eva 3",
           "answers": [
             "esse"
           ],
-          "prompt": "Nach der Arbeit ___ ich etwas …"
+          "prompt": "Nach der Arbeit ___ ich etwas …",
+          "alternatives": [
+            "Nach der Arbeit esse ich etwas"
+          ]
         },
         {
           "label": "d · Eva 4",
           "answers": [
             "sehe fern"
           ],
-          "prompt": "… und ___ ___."
+          "prompt": "… und ___ ___.",
+          "alternatives": [
+            "Und sehe fern."
+          ]
         },
         {
           "label": "d · Eva 5",
           "answers": [
             "sehe"
           ],
-          "prompt": "Am liebsten ___ ich Dokumentarfilme und Krimis."
+          "prompt": "Am liebsten ___ ich Dokumentarfilme und Krimis.",
+          "alternatives": [
+            "Am liebsten sehe ich Dokumentarfilme und Krimis."
+          ]
         },
         {
           "label": "d · Eva 6",
           "answers": [
             "gehe"
           ],
-          "prompt": "Danach ___ ich ins Bett."
+          "prompt": "Danach ___ ich ins Bett.",
+          "alternatives": [
+            "Danach gehe ich ins Bett."
+          ]
         },
         {
           "label": "d · Eva 7",
           "answers": [
             "koche"
           ],
-          "prompt": "Am Wochenende ___ ich gerne, am liebsten zusammen mit Freunden."
+          "prompt": "Am Wochenende ___ ich gerne, am liebsten zusammen mit Freunden.",
+          "alternatives": [
+            "Am Wochenende koche ich gerne, am liebsten zusammen mit Freunden."
+          ]
         },
         {
           "label": "d · Eva 8",
           "answers": [
             "gehe"
           ],
-          "prompt": "Ich ___ samstags auf den Markt …"
+          "prompt": "Ich ___ samstags auf den Markt …",
+          "alternatives": [
+            "Ich gehe samstags auf den Markt"
+          ]
         },
         {
           "label": "d · Eva 9",
           "answers": [
             "kaufe"
           ],
-          "prompt": "… und ___ frische Lebensmittel."
+          "prompt": "… und ___ frische Lebensmittel.",
+          "alternatives": [
+            "Und kaufe frische Lebensmittel."
+          ]
         },
         {
           "label": "d · Eva 10",
           "answers": [
             "kommen"
           ],
-          "prompt": "Nachmittags ___ meine Freunde."
+          "prompt": "Nachmittags ___ meine Freunde.",
+          "alternatives": [
+            "Nachmittags kommen meine Freunde."
+          ]
         },
         {
           "label": "d · Eva 11",
           "answers": [
             "mag"
           ],
-          "prompt": "Ich ___ besonders italienische Gerichte."
+          "prompt": "Ich ___ besonders italienische Gerichte.",
+          "alternatives": [
+            "Ich mag besonders italienische Gerichte."
+          ]
         },
         {
           "label": "d · Eva 12",
           "answers": [
             "mache"
           ],
-          "prompt": "Die Spaghetti ___ ich natürlich selbst."
+          "prompt": "Die Spaghetti ___ ich natürlich selbst.",
+          "alternatives": [
+            "Die Spaghetti mache ich natürlich selbst."
+          ]
         },
         {
           "label": "d · Eva 13",
           "answers": [
             "fahre"
           ],
-          "prompt": "Sonntags ___ ich manchmal mit meinem Freund an den Tegernsee."
+          "prompt": "Sonntags ___ ich manchmal mit meinem Freund an den Tegernsee.",
+          "alternatives": [
+            "Sonntags fahre ich manchmal mit meinem Freund an den Tegernsee."
+          ]
         },
         {
           "label": "d · Eva 14",
           "answers": [
             "gehen spazieren"
           ],
-          "prompt": "Wir ___ dort ___."
+          "prompt": "Wir ___ dort ___.",
+          "alternatives": [
+            "Wir gehen dort spazieren."
+          ]
         }
       ]
     },
@@ -50496,56 +53424,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Praktikum"
           ],
-          "prompt": "Sie hat in Amsterdam ein ___ gemacht."
+          "prompt": "Sie hat in Amsterdam ein ___ gemacht.",
+          "alternatives": [
+            "Sie hat in Amsterdam ein Praktikum gemacht."
+          ]
         },
         {
           "label": "a · 2",
           "answers": [
             "interessant"
           ],
-          "prompt": "Monika findet die Architektur in Amsterdam ___."
+          "prompt": "Monika findet die Architektur in Amsterdam ___.",
+          "alternatives": [
+            "Monika findet die Architektur in Amsterdam interessant."
+          ]
         },
         {
           "label": "a · 3",
           "answers": [
             "nicht"
           ],
-          "prompt": "Matthias war noch ___ in den Niederlanden."
+          "prompt": "Matthias war noch ___ in den Niederlanden.",
+          "alternatives": [
+            "Matthias war noch nicht in den Niederlanden."
+          ]
         },
         {
           "label": "a · 4",
           "answers": [
             "Marketingabteilung"
           ],
-          "prompt": "Er arbeitet bei der Firma Hausmann in der ___."
+          "prompt": "Er arbeitet bei der Firma Hausmann in der ___.",
+          "alternatives": [
+            "Er arbeitet bei der Firma Hausmann in der Marketingabteilung."
+          ]
         },
         {
           "label": "a · 5",
           "answers": [
             "Baufirma"
           ],
-          "prompt": "Sein Bruder arbeitet für eine große ___."
+          "prompt": "Sein Bruder arbeitet für eine große ___.",
+          "alternatives": [
+            "Sein Bruder arbeitet für eine große Baufirma."
+          ]
         },
         {
           "label": "a · 6",
           "answers": [
             "Architektin"
           ],
-          "prompt": "Monika hat noch keine Arbeit als ___ gefunden."
+          "prompt": "Monika hat noch keine Arbeit als ___ gefunden.",
+          "alternatives": [
+            "Monika hat noch keine Arbeit als Architektin gefunden."
+          ]
         },
         {
           "label": "a · 7",
           "answers": [
             "Probleme"
           ],
-          "prompt": "Er hat ___ mit seinem Arm."
+          "prompt": "Er hat ___ mit seinem Arm.",
+          "alternatives": [
+            "Er hat Probleme mit seinem Arm."
+          ]
         },
         {
           "label": "a · 8",
           "answers": [
             "Fußball"
           ],
-          "prompt": "Er spielt jetzt ___."
+          "prompt": "Er spielt jetzt ___.",
+          "alternatives": [
+            "Er spielt jetzt Fußball."
+          ]
         },
         {
           "label": "a · 9",
@@ -50553,7 +53505,11 @@ window.SPEKTRUM_BANKS={
             "Tango tanzen",
             "tanzen"
           ],
-          "prompt": "Monika geht jetzt mit ihrem Freund ___."
+          "prompt": "Monika geht jetzt mit ihrem Freund ___.",
+          "alternatives": [
+            "Monika geht jetzt mit ihrem Freund Tango tanzen.",
+            "Monika geht jetzt mit ihrem Freund tanzen."
+          ]
         }
       ]
     },
@@ -50624,21 +53580,30 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "soll"
           ],
-          "prompt": "Ralf ___ zwei Tage zu Hause bleiben."
+          "prompt": "Ralf ___ zwei Tage zu Hause bleiben.",
+          "alternatives": [
+            "Ralf soll zwei Tage zu Hause bleiben."
+          ]
         },
         {
           "label": "b · 2",
           "answers": [
             "soll"
           ],
-          "prompt": "Was ___ ich machen?"
+          "prompt": "Was ___ ich machen?",
+          "alternatives": [
+            "Was soll ich machen?"
+          ]
         },
         {
           "label": "b · 3",
           "answers": [
             "Sollst"
           ],
-          "prompt": "___ du nicht auch ein bisschen spazieren gehen?"
+          "prompt": "___ du nicht auch ein bisschen spazieren gehen?",
+          "alternatives": [
+            "Sollst du nicht auch ein bisschen spazieren gehen?"
+          ]
         },
         {
           "label": "c · Satz 1",
@@ -50691,49 +53656,70 @@ window.SPEKTRUM_BANKS={
             "aber"
           ],
           "label": "1",
-          "prompt": "Früher hat das Fitnessstudio 20 Euro im Monat gekostet, ___ heute muss ich 40 Euro zahlen."
+          "prompt": "Früher hat das Fitnessstudio 20 Euro im Monat gekostet, ___ heute muss ich 40 Euro zahlen.",
+          "alternatives": [
+            "Früher hat das Fitnessstudio 20 Euro im Monat gekostet, aber heute muss ich 40 Euro zahlen."
+          ]
         },
         {
           "answers": [
             "oder"
           ],
           "label": "2",
-          "prompt": "Ich fahre vielleicht zu meinen Eltern ___ ich gehe mit Freunden zum Fußball."
+          "prompt": "Ich fahre vielleicht zu meinen Eltern ___ ich gehe mit Freunden zum Fußball.",
+          "alternatives": [
+            "Ich fahre vielleicht zu meinen Eltern oder ich gehe mit Freunden zum Fußball."
+          ]
         },
         {
           "answers": [
             "denn"
           ],
           "label": "3",
-          "prompt": "Juan läuft jeden Morgen durch den Park, ___ er möchte sportlich aktiv sein."
+          "prompt": "Juan läuft jeden Morgen durch den Park, ___ er möchte sportlich aktiv sein.",
+          "alternatives": [
+            "Juan läuft jeden Morgen durch den Park, denn er möchte sportlich aktiv sein."
+          ]
         },
         {
           "answers": [
             "aber"
           ],
           "label": "4",
-          "prompt": "Ich möchte auch gern etwas für meine Fitness tun, ___ ich habe dafür keine Zeit."
+          "prompt": "Ich möchte auch gern etwas für meine Fitness tun, ___ ich habe dafür keine Zeit.",
+          "alternatives": [
+            "Ich möchte auch gern etwas für meine Fitness tun, aber ich habe dafür keine Zeit."
+          ]
         },
         {
           "answers": [
             "aber"
           ],
           "label": "5",
-          "prompt": "Susanne fährt jedes Jahr im Winter in die Berge, ___ sie kann überhaupt nicht Ski fahren."
+          "prompt": "Susanne fährt jedes Jahr im Winter in die Berge, ___ sie kann überhaupt nicht Ski fahren.",
+          "alternatives": [
+            "Susanne fährt jedes Jahr im Winter in die Berge, aber sie kann überhaupt nicht Ski fahren."
+          ]
         },
         {
           "answers": [
             "oder"
           ],
           "label": "6",
-          "prompt": "Wollen wir in den neuen James-Bond-Film gehen ___ wollen wir lieber zu Hause fernsehen?"
+          "prompt": "Wollen wir in den neuen James-Bond-Film gehen ___ wollen wir lieber zu Hause fernsehen?",
+          "alternatives": [
+            "Wollen wir in den neuen James-Bond-Film gehen oder wollen wir lieber zu Hause fernsehen?"
+          ]
         },
         {
           "answers": [
             "und"
           ],
           "label": "7",
-          "prompt": "Wir gehen zuerst ins Kino ___ danach gehen wir etwas essen."
+          "prompt": "Wir gehen zuerst ins Kino ___ danach gehen wir etwas essen.",
+          "alternatives": [
+            "Wir gehen zuerst ins Kino und danach gehen wir etwas essen."
+          ]
         }
       ]
     },
@@ -50744,63 +53730,90 @@ window.SPEKTRUM_BANKS={
             "gemacht"
           ],
           "label": "1",
-          "prompt": "Sie hat in Amsterdam ein Praktikum ___."
+          "prompt": "Sie hat in Amsterdam ein Praktikum ___.",
+          "alternatives": [
+            "Sie hat in Amsterdam ein Praktikum gemacht."
+          ]
         },
         {
           "answers": [
             "gibt"
           ],
           "label": "2",
-          "prompt": "Es ___ in Amsterdam viel Kunst und eine sehr interessante Architektur."
+          "prompt": "Es ___ in Amsterdam viel Kunst und eine sehr interessante Architektur.",
+          "alternatives": [
+            "Es gibt in Amsterdam viel Kunst und eine sehr interessante Architektur."
+          ]
         },
         {
           "answers": [
             "sucht"
           ],
           "label": "3",
-          "prompt": "Monika ___ im Moment eine Stelle als Architektin."
+          "prompt": "Monika ___ im Moment eine Stelle als Architektin.",
+          "alternatives": [
+            "Monika sucht im Moment eine Stelle als Architektin."
+          ]
         },
         {
           "answers": [
             "spielt"
           ],
           "label": "4",
-          "prompt": "Sie ___ in ihrer Freizeit Tennis."
+          "prompt": "Sie ___ in ihrer Freizeit Tennis.",
+          "alternatives": [
+            "Sie spielt in ihrer Freizeit Tennis."
+          ]
         },
         {
           "answers": [
             "geht"
           ],
           "label": "5",
-          "prompt": "Sie ___ mit ihrem Freund Tango tanzen."
+          "prompt": "Sie ___ mit ihrem Freund Tango tanzen.",
+          "alternatives": [
+            "Sie geht mit ihrem Freund Tango tanzen."
+          ]
         },
         {
           "answers": [
             "arbeitet"
           ],
           "label": "6",
-          "prompt": "Matthias ___ bei der Firma Hausmann in der Marketingabteilung."
+          "prompt": "Matthias ___ bei der Firma Hausmann in der Marketingabteilung.",
+          "alternatives": [
+            "Matthias arbeitet bei der Firma Hausmann in der Marketingabteilung."
+          ]
         },
         {
           "answers": [
             "hatte"
           ],
           "label": "7",
-          "prompt": "Beim Tennisspielen ___ er Probleme mit seinem Arm."
+          "prompt": "Beim Tennisspielen ___ er Probleme mit seinem Arm.",
+          "alternatives": [
+            "Beim Tennisspielen hatte er Probleme mit seinem Arm."
+          ]
         },
         {
           "answers": [
             "spielt"
           ],
           "label": "8",
-          "prompt": "Jetzt ___ er Fußball."
+          "prompt": "Jetzt ___ er Fußball.",
+          "alternatives": [
+            "Jetzt spielt er Fußball."
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "9",
-          "prompt": "Das ___ auch gesund."
+          "prompt": "Das ___ auch gesund.",
+          "alternatives": [
+            "Das ist auch gesund."
+          ]
         }
       ]
     },
@@ -50811,70 +53824,100 @@ window.SPEKTRUM_BANKS={
             "Termin"
           ],
           "label": "1",
-          "prompt": "Ralf hat angerufen und einen ___ vereinbart."
+          "prompt": "Ralf hat angerufen und einen ___ vereinbart.",
+          "alternatives": [
+            "Ralf hat angerufen und einen Termin vereinbart."
+          ]
         },
         {
           "answers": [
             "Fieber"
           ],
           "label": "2",
-          "prompt": "Er hatte Husten, Schnupfen und ___."
+          "prompt": "Er hatte Husten, Schnupfen und ___.",
+          "alternatives": [
+            "Er hatte Husten, Schnupfen und Fieber."
+          ]
         },
         {
           "answers": [
             "Geburtsdatum"
           ],
           "label": "3",
-          "prompt": "Die Assistentin hat Ralf nach seinem ___ gefragt."
+          "prompt": "Die Assistentin hat Ralf nach seinem ___ gefragt.",
+          "alternatives": [
+            "Die Assistentin hat Ralf nach seinem Geburtsdatum gefragt."
+          ]
         },
         {
           "answers": [
             "Krankenversicherung"
           ],
           "label": "4",
-          "prompt": "Sie hat auch nach seiner ___ gefragt. Er ist bei der AOK versichert."
+          "prompt": "Sie hat auch nach seiner ___ gefragt. Er ist bei der AOK versichert.",
+          "alternatives": [
+            "Sie hat auch nach seiner Krankenversicherung gefragt."
+          ]
         },
         {
           "answers": [
             "Krankheit"
           ],
           "label": "5",
-          "prompt": "Glücklicherweise hatte Ralf keine schwere ___."
+          "prompt": "Glücklicherweise hatte Ralf keine schwere ___.",
+          "alternatives": [
+            "Glücklicherweise hatte Ralf keine schwere Krankheit."
+          ]
         },
         {
           "answers": [
             "Erkältung"
           ],
           "label": "6",
-          "prompt": "Er hatte nur eine ganz normale ___."
+          "prompt": "Er hatte nur eine ganz normale ___.",
+          "alternatives": [
+            "Er hatte nur eine ganz normale Erkältung."
+          ]
         },
         {
           "answers": [
             "Rezept"
           ],
           "label": "7",
-          "prompt": "Dr. Körner hat Ralf ein ___ gegeben."
+          "prompt": "Dr. Körner hat Ralf ein ___ gegeben.",
+          "alternatives": [
+            "Körner hat Ralf ein Rezept gegeben."
+          ]
         },
         {
           "answers": [
             "Medikamente"
           ],
           "label": "8",
-          "prompt": "Die ___ hat Ralf dann aus der Apotheke geholt."
+          "prompt": "Die ___ hat Ralf dann aus der Apotheke geholt.",
+          "alternatives": [
+            "Die Medikamente hat Ralf dann aus der Apotheke geholt."
+          ]
         },
         {
           "answers": [
             "Apotheke"
           ],
           "label": "9",
-          "prompt": "Die Medikamente hat Ralf dann aus der ___ geholt."
+          "prompt": "Die Medikamente hat Ralf dann aus der ___ geholt.",
+          "alternatives": [
+            "Die Medikamente hat Ralf dann aus der Apotheke geholt."
+          ]
         },
         {
           "answers": [
             "Sport"
           ],
           "label": "10",
-          "prompt": "Er ist einige Tage zu Hause geblieben und hat keinen ___ gemacht."
+          "prompt": "Er ist einige Tage zu Hause geblieben und hat keinen ___ gemacht.",
+          "alternatives": [
+            "Er ist einige Tage zu Hause geblieben und hat keinen Sport gemacht."
+          ]
         }
       ]
     },
@@ -50967,42 +54010,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Eigentümer"
           ],
-          "prompt": "In Österreich gibt es viele ___ von Wohnungen oder Häusern."
+          "prompt": "In Österreich gibt es viele ___ von Wohnungen oder Häusern.",
+          "alternatives": [
+            "In Österreich gibt es viele Eigentümer von Wohnungen oder Häusern."
+          ]
         },
         {
           "label": "b · Wort 2",
           "answers": [
             "Mieter"
           ],
-          "prompt": "75 % der Bewohner deutscher Großstädte sind ___."
+          "prompt": "75 % der Bewohner deutscher Großstädte sind ___.",
+          "alternatives": [
+            "75 % der Bewohner deutscher Großstädte sind Mieter."
+          ]
         },
         {
           "label": "b · Wort 3",
           "answers": [
             "Miete"
           ],
-          "prompt": "Die höchste ___ bezahlt man in München."
+          "prompt": "Die höchste ___ bezahlt man in München.",
+          "alternatives": [
+            "Die höchste Miete bezahlt man in München."
+          ]
         },
         {
           "label": "b · Wort 4",
           "answers": [
             "Quadratmeter"
           ],
-          "prompt": "Eine Wohnung ist durchschnittlich 90 ___ groß."
+          "prompt": "Eine Wohnung ist durchschnittlich 90 ___ groß.",
+          "alternatives": [
+            "Eine Wohnung ist durchschnittlich 90 Quadratmeter groß."
+          ]
         },
         {
           "label": "b · Wort 5",
           "answers": [
             "Zimmer"
           ],
-          "prompt": "Für ein ___ mit Küchen- und Badbenutzung zahlt man in Zürich 320 bis 920 Euro."
+          "prompt": "Für ein ___ mit Küchen- und Badbenutzung zahlt man in Zürich 320 bis 920 Euro.",
+          "alternatives": [
+            "Für ein Zimmer mit Küchen- und Badbenutzung zahlt man in Zürich 320 bis 920 Euro."
+          ]
         },
         {
           "label": "b · Wort 6",
           "answers": [
             "Wohngemeinschaft"
           ],
-          "prompt": "Viele Studenten wohnen zusammen in einer ___."
+          "prompt": "Viele Studenten wohnen zusammen in einer ___.",
+          "alternatives": [
+            "Viele Studenten wohnen zusammen in einer Wohngemeinschaft."
+          ]
         },
         {
           "label": "b · Wort 7",
@@ -51063,168 +54124,240 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "meisten"
           ],
-          "prompt": "Die ___ Mieter gibt es in der Schweiz. (viel)"
+          "prompt": "Die ___ Mieter gibt es in der Schweiz. (viel)",
+          "alternatives": [
+            "Die meisten Mieter gibt es in der Schweiz."
+          ]
         },
         {
           "label": "a · 2",
           "answers": [
             "mehr"
           ],
-          "prompt": "In der Schweiz gibt es prozentual ___ Mieter als in Österreich. (viel)"
+          "prompt": "In der Schweiz gibt es prozentual ___ Mieter als in Österreich. (viel)",
+          "alternatives": [
+            "In der Schweiz gibt es prozentual mehr Mieter als in Österreich."
+          ]
         },
         {
           "label": "a · 3",
           "answers": [
             "teuerste"
           ],
-          "prompt": "Die ___ Stadt in Deutschland ist München. (teuer)"
+          "prompt": "Die ___ Stadt in Deutschland ist München. (teuer)",
+          "alternatives": [
+            "Die teuerste Stadt in Deutschland ist München."
+          ]
         },
         {
           "label": "a · 4",
           "answers": [
             "teurer"
           ],
-          "prompt": "München ist ___ als Frankfurt. (teuer)"
+          "prompt": "München ist ___ als Frankfurt. (teuer)",
+          "alternatives": [
+            "München ist teurer als Frankfurt."
+          ]
         },
         {
           "label": "a · 5",
           "answers": [
             "preiswertesten"
           ],
-          "prompt": "Im Osten von Deutschland sind Wohnungen am ___. (preiswert)"
+          "prompt": "Im Osten von Deutschland sind Wohnungen am ___. (preiswert)",
+          "alternatives": [
+            "Im Osten von Deutschland sind Wohnungen am preiswertesten."
+          ]
         },
         {
           "label": "a · 6",
           "answers": [
             "preiswerter"
           ],
-          "prompt": "Die Wohnungen sind ___ als im Westen. (preiswert)"
+          "prompt": "Die Wohnungen sind ___ als im Westen. (preiswert)",
+          "alternatives": [
+            "Die Wohnungen sind preiswerter als im Westen."
+          ]
         },
         {
           "label": "b · Tabellenlücke 1",
           "answers": [
             "preiswerteste"
           ],
-          "prompt": "Superlativ von preiswert: die ___ Stadt."
+          "prompt": "Superlativ von preiswert: die ___ Stadt.",
+          "alternatives": [
+            "Die preiswerteste Stadt."
+          ]
         },
         {
           "label": "b · Tabellenlücke 2",
           "answers": [
             "teuerste"
           ],
-          "prompt": "Superlativ von teuer: die ___ Stadt."
+          "prompt": "Superlativ von teuer: die ___ Stadt.",
+          "alternatives": [
+            "Die teuerste Stadt."
+          ]
         },
         {
           "label": "b · Tabellenlücke 3",
           "answers": [
             "höchsten"
           ],
-          "prompt": "Superlativ von hoch: am ___."
+          "prompt": "Superlativ von hoch: am ___.",
+          "alternatives": [
+            "Am höchsten."
+          ]
         },
         {
           "label": "b · Tabellenlücke 4",
           "answers": [
             "meisten"
           ],
-          "prompt": "Superlativ von viel: die ___ Mieter."
+          "prompt": "Superlativ von viel: die ___ Mieter.",
+          "alternatives": [
+            "Die meisten Mieter."
+          ]
         },
         {
           "label": "c · 1",
           "answers": [
             "kälteste"
           ],
-          "prompt": "Die ___ Stadt der Welt ist Jakutsk. (kalt)"
+          "prompt": "Die ___ Stadt der Welt ist Jakutsk. (kalt)",
+          "alternatives": [
+            "Die kälteste Stadt der Welt ist Jakutsk."
+          ]
         },
         {
           "label": "c · 2",
           "answers": [
             "kälter"
           ],
-          "prompt": "In Jakutsk ist es ___ als in Ottawa. (kalt)"
+          "prompt": "In Jakutsk ist es ___ als in Ottawa. (kalt)",
+          "alternatives": [
+            "In Jakutsk ist es kälter als in Ottawa."
+          ]
         },
         {
           "label": "c · 3",
           "answers": [
             "teuerste"
           ],
-          "prompt": "Die ___ Stadt der Welt ist Singapur. (teuer)"
+          "prompt": "Die ___ Stadt der Welt ist Singapur. (teuer)",
+          "alternatives": [
+            "Die teuerste Stadt der Welt ist Singapur."
+          ]
         },
         {
           "label": "c · 4",
           "answers": [
             "teurer"
           ],
-          "prompt": "In Singapur ist es ein bisschen ___ als in Hongkong. (teuer)"
+          "prompt": "In Singapur ist es ein bisschen ___ als in Hongkong. (teuer)",
+          "alternatives": [
+            "In Singapur ist es ein bisschen teurer als in Hongkong."
+          ]
         },
         {
           "label": "c · 5",
           "answers": [
             "größte"
           ],
-          "prompt": "Die ___ Stadt der Welt ist Tokio. (groß)"
+          "prompt": "Die ___ Stadt der Welt ist Tokio. (groß)",
+          "alternatives": [
+            "Die größte Stadt der Welt ist Tokio."
+          ]
         },
         {
           "label": "c · 6",
           "answers": [
             "größer"
           ],
-          "prompt": "Tokio ist ___ als Jakarta. (groß)"
+          "prompt": "Tokio ist ___ als Jakarta. (groß)",
+          "alternatives": [
+            "Tokio ist größer als Jakarta."
+          ]
         },
         {
           "label": "c · 7",
           "answers": [
             "lautesten"
           ],
-          "prompt": "Die ___ Städte der Welt gibt es in Indien. (laut)"
+          "prompt": "Die ___ Städte der Welt gibt es in Indien. (laut)",
+          "alternatives": [
+            "Die lautesten Städte der Welt gibt es in Indien."
+          ]
         },
         {
           "label": "c · 8",
           "answers": [
             "lauter"
           ],
-          "prompt": "In Delhi ist es noch etwas ___ als in Mumbai. (laut)"
+          "prompt": "In Delhi ist es noch etwas ___ als in Mumbai. (laut)",
+          "alternatives": [
+            "In Delhi ist es noch etwas lauter als in Mumbai."
+          ]
         },
         {
           "label": "c · 9",
           "answers": [
             "gefährlichste"
           ],
-          "prompt": "Die ___ Stadt der Welt ist Caracas. (gefährlich)"
+          "prompt": "Die ___ Stadt der Welt ist Caracas. (gefährlich)",
+          "alternatives": [
+            "Die gefährlichste Stadt der Welt ist Caracas."
+          ]
         },
         {
           "label": "c · 10",
           "answers": [
             "gefährlicher"
           ],
-          "prompt": "Hier ist es viel ___ als in New York. (gefährlich)"
+          "prompt": "Hier ist es viel ___ als in New York. (gefährlich)",
+          "alternatives": [
+            "Hier ist es viel gefährlicher als in New York."
+          ]
         },
         {
           "label": "c · 11",
           "answers": [
             "meisten"
           ],
-          "prompt": "Die ___ Millionäre Deutschlands wohnen in Düsseldorf. (viel)"
+          "prompt": "Die ___ Millionäre Deutschlands wohnen in Düsseldorf. (viel)",
+          "alternatives": [
+            "Die meisten Millionäre Deutschlands wohnen in Düsseldorf."
+          ]
         },
         {
           "label": "c · 12",
           "answers": [
             "mehr"
           ],
-          "prompt": "In Düsseldorf wohnen ___ Millionäre als in München. (viel)"
+          "prompt": "In Düsseldorf wohnen ___ Millionäre als in München. (viel)",
+          "alternatives": [
+            "In Düsseldorf wohnen mehr Millionäre als in München."
+          ]
         },
         {
           "label": "c · 13",
           "answers": [
             "schönste"
           ],
-          "prompt": "Welche ist die ___ Stadt der Welt? (schön)"
+          "prompt": "Welche ist die ___ Stadt der Welt? (schön)",
+          "alternatives": [
+            "Welche ist die schönste Stadt der Welt?"
+          ]
         },
         {
           "label": "c · 14",
           "answers": [
             "schöner"
           ],
-          "prompt": "Viele Menschen finden Rom ___ als Berlin. (schön)"
+          "prompt": "Viele Menschen finden Rom ___ als Berlin. (schön)",
+          "alternatives": [
+            "Viele Menschen finden Rom schöner als Berlin."
+          ]
         }
       ]
     },
@@ -51381,98 +54514,140 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Blumen"
           ],
-          "prompt": "Die ___ sind für dich."
+          "prompt": "Die ___ sind für dich.",
+          "alternatives": [
+            "Die Blumen sind für dich."
+          ]
         },
         {
           "label": "c · Wort 2",
           "answers": [
             "Flur"
           ],
-          "prompt": "Im Moment stehen wir im ___."
+          "prompt": "Im Moment stehen wir im ___.",
+          "alternatives": [
+            "Im Moment stehen wir im Flur."
+          ]
         },
         {
           "label": "c · Wort 3",
           "answers": [
             "Quadratmeter"
           ],
-          "prompt": "Das Wohnzimmer hat 40 ___."
+          "prompt": "Das Wohnzimmer hat 40 ___.",
+          "alternatives": [
+            "Das Wohnzimmer hat 40 Quadratmeter."
+          ]
         },
         {
           "label": "c · Wort 4",
           "answers": [
             "Esstisch"
           ],
-          "prompt": "Hier habe ich einen ___ mit sechs Stühlen."
+          "prompt": "Hier habe ich einen ___ mit sechs Stühlen.",
+          "alternatives": [
+            "Hier habe ich einen Esstisch mit sechs Stühlen."
+          ]
         },
         {
           "label": "c · Wort 5",
           "answers": [
             "Bücher"
           ],
-          "prompt": "Ich brauche noch ein Regal für meine ___."
+          "prompt": "Ich brauche noch ein Regal für meine ___.",
+          "alternatives": [
+            "Ich brauche noch ein Regal für meine Bücher."
+          ]
         },
         {
           "label": "c · Wort 6",
           "answers": [
             "Küche"
           ],
-          "prompt": "Du hast eine offene ___."
+          "prompt": "Du hast eine offene ___.",
+          "alternatives": [
+            "Du hast eine offene Küche."
+          ]
         },
         {
           "label": "c · Wort 7",
           "answers": [
             "Wochenende"
           ],
-          "prompt": "Ich koche ja nur am ___."
+          "prompt": "Ich koche ja nur am ___.",
+          "alternatives": [
+            "Ich koche ja nur am Wochenende."
+          ]
         },
         {
           "label": "c · Wort 8",
           "answers": [
             "Küchenmöbel"
           ],
-          "prompt": "Waren die ___ schon in der Wohnung?"
+          "prompt": "Waren die ___ schon in der Wohnung?",
+          "alternatives": [
+            "Waren die Küchenmöbel schon in der Wohnung?"
+          ]
         },
         {
           "label": "c · Wort 9",
           "answers": [
             "Fenster"
           ],
-          "prompt": "Dort am ___ steht mein alter Schreibtisch."
+          "prompt": "Dort am ___ steht mein alter Schreibtisch.",
+          "alternatives": [
+            "Dort am Fenster steht mein alter Schreibtisch."
+          ]
         },
         {
           "label": "c · Wort 10",
           "answers": [
             "Park"
           ],
-          "prompt": "Ich kann direkt auf den ___ sehen."
+          "prompt": "Ich kann direkt auf den ___ sehen.",
+          "alternatives": [
+            "Ich kann direkt auf den Park sehen."
+          ]
         },
         {
           "label": "c · Wort 11",
           "answers": [
             "Monat"
           ],
-          "prompt": "Was kostet die Wohnung im ___?"
+          "prompt": "Was kostet die Wohnung im ___?",
+          "alternatives": [
+            "Was kostet die Wohnung im Monat?"
+          ]
         },
         {
           "label": "c · Wort 12",
           "answers": [
             "Miete"
           ],
-          "prompt": "Ich zahle 890 Euro ___."
+          "prompt": "Ich zahle 890 Euro ___.",
+          "alternatives": [
+            "Ich zahle 890 Euro Miete."
+          ]
         },
         {
           "label": "c · Wort 13",
           "answers": [
             "Heizung"
           ],
-          "prompt": "Ohne Wasser, ___ und Strom."
+          "prompt": "Ohne Wasser, ___ und Strom.",
+          "alternatives": [
+            "Ohne Wasser, Heizung und Strom."
+          ]
         },
         {
           "label": "c · Wort 14",
           "answers": [
             "Job"
           ],
-          "prompt": "Du hast doch einen guten ___."
+          "prompt": "Du hast doch einen guten ___.",
+          "alternatives": [
+            "Du hast doch einen guten Job."
+          ]
         }
       ]
     },
@@ -51515,70 +54690,100 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "musst"
           ],
-          "prompt": "Aufräumen und sauber machen ___ du selber."
+          "prompt": "Aufräumen und sauber machen ___ du selber.",
+          "alternatives": [
+            "Aufräumen und sauber machen musst du selber."
+          ]
         },
         {
           "label": "b · 2",
           "answers": [
             "kannst"
           ],
-          "prompt": "Du ___ dein Zimmer abschließen."
+          "prompt": "Du ___ dein Zimmer abschließen.",
+          "alternatives": [
+            "Du kannst dein Zimmer abschließen."
+          ]
         },
         {
           "label": "b · 3",
           "answers": [
             "darfst"
           ],
-          "prompt": "Du ___ auch in deinem Zimmer nicht rauchen."
+          "prompt": "Du ___ auch in deinem Zimmer nicht rauchen.",
+          "alternatives": [
+            "Du darfst auch in deinem Zimmer nicht rauchen."
+          ]
         },
         {
           "label": "b · 4",
           "answers": [
             "darfst"
           ],
-          "prompt": "Außerdem ___ du keine Haustiere mitbringen."
+          "prompt": "Außerdem ___ du keine Haustiere mitbringen.",
+          "alternatives": [
+            "Außerdem darfst du keine Haustiere mitbringen."
+          ]
         },
         {
           "label": "b · 5",
           "answers": [
             "dürfen"
           ],
-          "prompt": "Nach 22.00 Uhr ___ wir keine laute Musik mehr hören."
+          "prompt": "Nach 22.00 Uhr ___ wir keine laute Musik mehr hören.",
+          "alternatives": [
+            "Nach 22.00 Uhr dürfen wir keine laute Musik mehr hören."
+          ]
         },
         {
           "label": "b · 6",
           "answers": [
             "musst"
           ],
-          "prompt": "Du ___ einmal im Monat das Bad sauber machen."
+          "prompt": "Du ___ einmal im Monat das Bad sauber machen.",
+          "alternatives": [
+            "Du musst einmal im Monat das Bad sauber machen."
+          ]
         },
         {
           "label": "b · 7",
           "answers": [
             "musst"
           ],
-          "prompt": "Dein Geschirr ___ du selber spülen."
+          "prompt": "Dein Geschirr ___ du selber spülen.",
+          "alternatives": [
+            "Dein Geschirr musst du selber spülen."
+          ]
         },
         {
           "label": "b · 8",
           "answers": [
             "darfst"
           ],
-          "prompt": "Die Waschmaschine ___ du zweimal in der Woche benutzen."
+          "prompt": "Die Waschmaschine ___ du zweimal in der Woche benutzen.",
+          "alternatives": [
+            "Die Waschmaschine darfst du zweimal in der Woche benutzen."
+          ]
         },
         {
           "label": "b · 9",
           "answers": [
             "Möchtest"
           ],
-          "prompt": "___ du das Zimmer?"
+          "prompt": "___ du das Zimmer?",
+          "alternatives": [
+            "Möchtest du das Zimmer?"
+          ]
         },
         {
           "label": "b · 10",
           "answers": [
             "kannst"
           ],
-          "prompt": "Du ___ auch gleich ein bisschen sauber machen."
+          "prompt": "Du ___ auch gleich ein bisschen sauber machen.",
+          "alternatives": [
+            "Du kannst auch gleich ein bisschen sauber machen."
+          ]
         }
       ]
     },
@@ -51589,14 +54794,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "können"
           ],
-          "prompt": "Morgen ___ wir nicht ins Kino gehen. (Möglichkeit)"
+          "prompt": "Morgen ___ wir nicht ins Kino gehen. (Möglichkeit)",
+          "alternatives": [
+            "Morgen können wir nicht ins Kino gehen."
+          ]
         },
         {
           "label": "a · Modalverb 2",
           "answers": [
             "kann"
           ],
-          "prompt": "Ich ___ überhaupt nicht kochen. (Fähigkeit)"
+          "prompt": "Ich ___ überhaupt nicht kochen. (Fähigkeit)",
+          "alternatives": [
+            "Ich kann überhaupt nicht kochen."
+          ]
         },
         {
           "label": "a · Modalverb 3",
@@ -51610,28 +54821,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "dürfen"
           ],
-          "prompt": "Hier ___ Kinder schwimmen. (Erlaubnis)"
+          "prompt": "Hier ___ Kinder schwimmen. (Erlaubnis)",
+          "alternatives": [
+            "Hier dürfen Kinder schwimmen."
+          ]
         },
         {
           "label": "a · Modalverb 5",
           "answers": [
             "darf"
           ],
-          "prompt": "In öffentlichen Gebäuden ___ man nicht rauchen."
+          "prompt": "In öffentlichen Gebäuden ___ man nicht rauchen.",
+          "alternatives": [
+            "In öffentlichen Gebäuden darf man nicht rauchen."
+          ]
         },
         {
           "label": "a · Modalverb 6",
           "answers": [
             "mag"
           ],
-          "prompt": "Diese Musik ___ Otto sehr."
+          "prompt": "Diese Musik ___ Otto sehr.",
+          "alternatives": [
+            "Diese Musik mag Otto sehr."
+          ]
         },
         {
           "label": "a · Modalverb 7",
           "answers": [
             "mag"
           ],
-          "prompt": "Ich ___ keinen Fisch. (Abneigung)"
+          "prompt": "Ich ___ keinen Fisch. (Abneigung)",
+          "alternatives": [
+            "Ich mag keinen Fisch."
+          ]
         },
         {
           "label": "a · Modalverb 8",
@@ -51748,49 +54971,70 @@ window.SPEKTRUM_BANKS={
             "dir"
           ],
           "label": "3",
-          "prompt": "(du) Wie gefällt ___ der Anzug?"
+          "prompt": "(du) Wie gefällt ___ der Anzug?",
+          "alternatives": [
+            "Wie gefällt dir der Anzug?"
+          ]
         },
         {
           "answers": [
             "ihm"
           ],
           "label": "4",
-          "prompt": "(er) Der Anzug passt ___ gut."
+          "prompt": "(er) Der Anzug passt ___ gut.",
+          "alternatives": [
+            "Der Anzug passt ihm gut."
+          ]
         },
         {
           "answers": [
             "mir"
           ],
           "label": "5",
-          "prompt": "(ich) Es tut ___ leid."
+          "prompt": "(ich) Es tut ___ leid.",
+          "alternatives": [
+            "Es tut mir leid."
+          ]
         },
         {
           "answers": [
             "dir"
           ],
           "label": "6",
-          "prompt": "(du) Wie geht es ___?"
+          "prompt": "(du) Wie geht es ___?",
+          "alternatives": [
+            "Wie geht es dir?"
+          ]
         },
         {
           "answers": [
             "mir"
           ],
           "label": "7",
-          "prompt": "(ich) Danke, ___ geht es gut."
+          "prompt": "(ich) Danke, ___ geht es gut.",
+          "alternatives": [
+            "Danke, mir geht es gut."
+          ]
         },
         {
           "answers": [
             "euch"
           ],
           "label": "8",
-          "prompt": "(ihr) Gehört ___ das schöne Auto?"
+          "prompt": "(ihr) Gehört ___ das schöne Auto?",
+          "alternatives": [
+            "Gehört euch das schöne Auto?"
+          ]
         },
         {
           "answers": [
             "uns"
           ],
           "label": "9",
-          "prompt": "(wir) Ja, das Auto gehört ___."
+          "prompt": "(wir) Ja, das Auto gehört ___.",
+          "alternatives": [
+            "Ja, das Auto gehört uns."
+          ]
         }
       ]
     },
@@ -51801,42 +55045,60 @@ window.SPEKTRUM_BANKS={
             "besitzen"
           ],
           "label": "1",
-          "prompt": "Rund 30 % der Deutschen ___ ein Einfamilienhaus."
+          "prompt": "Rund 30 % der Deutschen ___ ein Einfamilienhaus.",
+          "alternatives": [
+            "Rund 30 % der Deutschen besitzen ein Einfamilienhaus."
+          ]
         },
         {
           "answers": [
             "wohnen"
           ],
           "label": "2",
-          "prompt": "Die meisten Deutschen, etwa 57 %, ___ zur Miete."
+          "prompt": "Die meisten Deutschen, etwa 57 %, ___ zur Miete.",
+          "alternatives": [
+            "Die meisten Deutschen, etwa 57 %, wohnen zur Miete."
+          ]
         },
         {
           "answers": [
             "leben"
           ],
           "label": "3",
-          "prompt": "In den Großstädten ___ 75 % der Einwohner in Mietwohnungen."
+          "prompt": "In den Großstädten ___ 75 % der Einwohner in Mietwohnungen.",
+          "alternatives": [
+            "In den Großstädten leben 75 % der Einwohner in Mietwohnungen."
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "4",
-          "prompt": "Die durchschnittliche Wohnung ___ 90 Quadratmeter groß."
+          "prompt": "Die durchschnittliche Wohnung ___ 90 Quadratmeter groß.",
+          "alternatives": [
+            "Die durchschnittliche Wohnung ist 90 Quadratmeter groß."
+          ]
         },
         {
           "answers": [
             "sind"
           ],
           "label": "5",
-          "prompt": "München, Stuttgart und Frankfurt ___ die teuersten Städte in Deutschland."
+          "prompt": "München, Stuttgart und Frankfurt ___ die teuersten Städte in Deutschland.",
+          "alternatives": [
+            "München, Stuttgart und Frankfurt sind die teuersten Städte in Deutschland."
+          ]
         },
         {
           "answers": [
             "zahlen"
           ],
           "label": "6",
-          "prompt": "In München ___ die Mieter durchschnittlich 15,44 Euro pro Quadratmeter."
+          "prompt": "In München ___ die Mieter durchschnittlich 15,44 Euro pro Quadratmeter.",
+          "alternatives": [
+            "In München zahlen die Mieter durchschnittlich 15,44 Euro pro Quadratmeter."
+          ]
         },
         {
           "answers": [
@@ -51844,7 +55106,11 @@ window.SPEKTRUM_BANKS={
             "wohnen"
           ],
           "label": "7",
-          "prompt": "Etwa 5 % der Deutschen ___ in Wohngemeinschaften."
+          "prompt": "Etwa 5 % der Deutschen ___ in Wohngemeinschaften.",
+          "alternatives": [
+            "Etwa 5 % der Deutschen leben in Wohngemeinschaften.",
+            "Etwa 5 % der Deutschen wohnen in Wohngemeinschaften."
+          ]
         },
         {
           "answers": [
@@ -51852,14 +55118,21 @@ window.SPEKTRUM_BANKS={
             "leben"
           ],
           "label": "8",
-          "prompt": "40,3 % der Deutschen ___ allein."
+          "prompt": "40,3 % der Deutschen ___ allein.",
+          "alternatives": [
+            "40,3 % der Deutschen wohnen allein.",
+            "40,3 % der Deutschen leben allein."
+          ]
         },
         {
           "answers": [
             "bestehen"
           ],
           "label": "9",
-          "prompt": "Die meisten Haushalte in Deutschland ___ aus zwei oder drei Personen."
+          "prompt": "Die meisten Haushalte in Deutschland ___ aus zwei oder drei Personen.",
+          "alternatives": [
+            "Die meisten Haushalte in Deutschland bestehen aus zwei oder drei Personen."
+          ]
         }
       ]
     },
@@ -51870,119 +55143,170 @@ window.SPEKTRUM_BANKS={
             "gesucht"
           ],
           "label": "1",
-          "prompt": "Ich habe lange ___."
+          "prompt": "Ich habe lange ___.",
+          "alternatives": [
+            "Ich habe lange gesucht."
+          ]
         },
         {
           "answers": [
             "gefunden"
           ],
           "label": "2",
-          "prompt": "Jetzt habe ich eine schöne Wohnung ___."
+          "prompt": "Jetzt habe ich eine schöne Wohnung ___.",
+          "alternatives": [
+            "Jetzt habe ich eine schöne Wohnung gefunden."
+          ]
         },
         {
           "answers": [
             "liegt"
           ],
           "label": "3",
-          "prompt": "Sie ___ in der Innenstadt, direkt neben der Universität."
+          "prompt": "Sie ___ in der Innenstadt, direkt neben der Universität.",
+          "alternatives": [
+            "Sie liegt in der Innenstadt, direkt neben der Universität."
+          ]
         },
         {
           "answers": [
             "habe"
           ],
           "label": "4",
-          "prompt": "Ich ___ zwei Zimmer, eine kleine Küche und ein Bad mit Dusche."
+          "prompt": "Ich ___ zwei Zimmer, eine kleine Küche und ein Bad mit Dusche.",
+          "alternatives": [
+            "Ich habe zwei Zimmer, eine kleine Küche und ein Bad mit Dusche."
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "5",
-          "prompt": "Die Wohnung ___ modern und hell."
+          "prompt": "Die Wohnung ___ modern und hell.",
+          "alternatives": [
+            "Die Wohnung ist modern und hell."
+          ]
         },
         {
           "answers": [
             "hat"
           ],
           "label": "6",
-          "prompt": "Sie ___ große Fenster."
+          "prompt": "Sie ___ große Fenster.",
+          "alternatives": [
+            "Sie hat große Fenster."
+          ]
         },
         {
           "answers": [
             "mag"
           ],
           "label": "7",
-          "prompt": "Das ___ ich."
+          "prompt": "Das ___ ich.",
+          "alternatives": [
+            "Das mag ich."
+          ]
         },
         {
           "answers": [
             "gibt"
           ],
           "label": "8",
-          "prompt": "In der Gegend ___ es viele Geschäfte und Restaurants."
+          "prompt": "In der Gegend ___ es viele Geschäfte und Restaurants.",
+          "alternatives": [
+            "In der Gegend gibt es viele Geschäfte und Restaurants."
+          ]
         },
         {
           "answers": [
             "hat"
           ],
           "label": "9",
-          "prompt": "Die Wohnung ___ aber auch einen Nachteil."
+          "prompt": "Die Wohnung ___ aber auch einen Nachteil.",
+          "alternatives": [
+            "Die Wohnung hat aber auch einen Nachteil."
+          ]
         },
         {
           "answers": [
             "liegt"
           ],
           "label": "10",
-          "prompt": "Sie ___ an einer Kreuzung."
+          "prompt": "Sie ___ an einer Kreuzung.",
+          "alternatives": [
+            "Sie liegt an einer Kreuzung."
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "11",
-          "prompt": "Das heißt, sie ___ sehr laut."
+          "prompt": "Das heißt, sie ___ sehr laut.",
+          "alternatives": [
+            "Das heißt, sie ist sehr laut."
+          ]
         },
         {
           "answers": [
             "kann"
           ],
           "label": "12",
-          "prompt": "Aber ich ___ gut schlafen."
+          "prompt": "Aber ich ___ gut schlafen.",
+          "alternatives": [
+            "Aber ich kann gut schlafen."
+          ]
         },
         {
           "answers": [
             "stört"
           ],
           "label": "13",
-          "prompt": "Der Lärm ___ mich nicht."
+          "prompt": "Der Lärm ___ mich nicht.",
+          "alternatives": [
+            "Der Lärm stört mich nicht."
+          ]
         },
         {
           "answers": [
             "zahle"
           ],
           "label": "14",
-          "prompt": "Ich ___ 550 Euro Miete im Monat."
+          "prompt": "Ich ___ 550 Euro Miete im Monat.",
+          "alternatives": [
+            "Ich zahle 550 Euro Miete im Monat."
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "15",
-          "prompt": "Das ___ ein normaler Preis für eine Wohnung im Stadtzentrum."
+          "prompt": "Das ___ ein normaler Preis für eine Wohnung im Stadtzentrum.",
+          "alternatives": [
+            "Das ist ein normaler Preis für eine Wohnung im Stadtzentrum."
+          ]
         },
         {
           "answers": [
             "besuchst"
           ],
           "label": "16",
-          "prompt": "Ich hoffe, du ___ mich bald."
+          "prompt": "Ich hoffe, du ___ mich bald.",
+          "alternatives": [
+            "Ich hoffe, du besuchst mich bald."
+          ]
         },
         {
           "answers": [
             "gehen"
           ],
           "label": "17",
-          "prompt": "Dann können wir zusammen in ein gutes Restaurant oder ins Kino ___."
+          "prompt": "Dann können wir zusammen in ein gutes Restaurant oder ins Kino ___.",
+          "alternatives": [
+            "Dann können wir zusammen in ein gutes Restaurant oder ins Kino gehen."
+          ]
         }
       ]
     },
@@ -51993,42 +55317,60 @@ window.SPEKTRUM_BANKS={
             "preiswerter"
           ],
           "label": "1",
-          "prompt": "Luise bezahlt nicht so viel Miete. Ihre Wohnung ist ___."
+          "prompt": "Luise bezahlt nicht so viel Miete. Ihre Wohnung ist ___.",
+          "alternatives": [
+            "Ihre Wohnung ist preiswerter."
+          ]
         },
         {
           "answers": [
             "älter"
           ],
           "label": "2",
-          "prompt": "Das Hochhaus ist neu. Das Haus von Luise ist ___."
+          "prompt": "Das Hochhaus ist neu. Das Haus von Luise ist ___.",
+          "alternatives": [
+            "Das Haus von Luise ist älter."
+          ]
         },
         {
           "answers": [
             "kleiner"
           ],
           "label": "3",
-          "prompt": "Kerstins Wohnzimmer ist groß. Das Wohnzimmer von Luise ist viel ___."
+          "prompt": "Kerstins Wohnzimmer ist groß. Das Wohnzimmer von Luise ist viel ___.",
+          "alternatives": [
+            "Das Wohnzimmer von Luise ist viel kleiner."
+          ]
         },
         {
           "answers": [
             "heller"
           ],
           "label": "4",
-          "prompt": "Das Wohnzimmer von Luise liegt Richtung Süden. Es ist viel ___."
+          "prompt": "Das Wohnzimmer von Luise liegt Richtung Süden. Es ist viel ___.",
+          "alternatives": [
+            "Es ist viel heller."
+          ]
         },
         {
           "answers": [
             "schlechter"
           ],
           "label": "5",
-          "prompt": "In der Innenstadt sind die Einkaufsmöglichkeiten gut. Am Stadtrand sind sie viel ___."
+          "prompt": "In der Innenstadt sind die Einkaufsmöglichkeiten gut. Am Stadtrand sind sie viel ___.",
+          "alternatives": [
+            "Am Stadtrand sind sie viel schlechter."
+          ]
         },
         {
           "answers": [
             "unordentlicher"
           ],
           "label": "6",
-          "prompt": "Kerstins Wohnung ist immer ordentlich. Luises Wohnung ist etwas ___."
+          "prompt": "Kerstins Wohnung ist immer ordentlich. Luises Wohnung ist etwas ___.",
+          "alternatives": [
+            "Luises Wohnung ist etwas unordentlicher."
+          ]
         }
       ]
     },
@@ -52039,49 +55381,70 @@ window.SPEKTRUM_BANKS={
             "meisten"
           ],
           "label": "1",
-          "prompt": "Hier wohnen die ___ hundertjährigen Menschen. (viel)"
+          "prompt": "Hier wohnen die ___ hundertjährigen Menschen. (viel)",
+          "alternatives": [
+            "Hier wohnen die meisten hundertjährigen Menschen."
+          ]
         },
         {
           "answers": [
             "höchste"
           ],
           "label": "2",
-          "prompt": "Der ___ Berg der Welt ist der Mount Everest. (hoch)"
+          "prompt": "Der ___ Berg der Welt ist der Mount Everest. (hoch)",
+          "alternatives": [
+            "Der höchste Berg der Welt ist der Mount Everest."
+          ]
         },
         {
           "answers": [
             "längste"
           ],
           "label": "3",
-          "prompt": "Der ___ Fluss der Welt ist der Nil. (lang)"
+          "prompt": "Der ___ Fluss der Welt ist der Nil. (lang)",
+          "alternatives": [
+            "Der längste Fluss der Welt ist der Nil."
+          ]
         },
         {
           "answers": [
             "größte"
           ],
           "label": "4",
-          "prompt": "Die ___ Insel ist Grönland. (groß)"
+          "prompt": "Die ___ Insel ist Grönland. (groß)",
+          "alternatives": [
+            "Die größte Insel ist Grönland."
+          ]
         },
         {
           "answers": [
             "tiefste"
           ],
           "label": "5",
-          "prompt": "Der ___ See ist der Baikalsee. (tief)"
+          "prompt": "Der ___ See ist der Baikalsee. (tief)",
+          "alternatives": [
+            "Der tiefste See ist der Baikalsee."
+          ]
         },
         {
           "answers": [
             "älteste"
           ],
           "label": "6",
-          "prompt": "Er ist auch der ___ Süßwassersee der Erde. (alt)"
+          "prompt": "Er ist auch der ___ Süßwassersee der Erde. (alt)",
+          "alternatives": [
+            "Er ist auch der älteste Süßwassersee der Erde."
+          ]
         },
         {
           "answers": [
             "häufigste"
           ],
           "label": "7",
-          "prompt": "Das ___ Wort in der deutschen Sprache ist das Wort „der“. (häufig)"
+          "prompt": "Das ___ Wort in der deutschen Sprache ist das Wort „der“. (häufig)",
+          "alternatives": [
+            "Das häufigste Wort in der deutschen Sprache ist das Wort „der“."
+          ]
         }
       ]
     },
@@ -52092,42 +55455,60 @@ window.SPEKTRUM_BANKS={
             "dürfen"
           ],
           "label": "1",
-          "prompt": "Hier ___ Sie nicht telefonieren. Dort ist ein Verbotsschild."
+          "prompt": "Hier ___ Sie nicht telefonieren. Dort ist ein Verbotsschild.",
+          "alternatives": [
+            "Hier dürfen Sie nicht telefonieren."
+          ]
         },
         {
           "answers": [
             "darfst"
           ],
           "label": "2",
-          "prompt": "In unserer Wohngemeinschaft ___ du nicht rauchen."
+          "prompt": "In unserer Wohngemeinschaft ___ du nicht rauchen.",
+          "alternatives": [
+            "In unserer Wohngemeinschaft darfst du nicht rauchen."
+          ]
         },
         {
           "answers": [
             "dürfen"
           ],
           "label": "3",
-          "prompt": "Wir ___ hier nicht parken. Es ist verboten."
+          "prompt": "Wir ___ hier nicht parken. Es ist verboten.",
+          "alternatives": [
+            "Wir dürfen hier nicht parken."
+          ]
         },
         {
           "answers": [
             "Dürft"
           ],
           "label": "4",
-          "prompt": "___ ihr im Klassenzimmer essen?"
+          "prompt": "___ ihr im Klassenzimmer essen?",
+          "alternatives": [
+            "Dürft ihr im Klassenzimmer essen?"
+          ]
         },
         {
           "answers": [
             "darf"
           ],
           "label": "5",
-          "prompt": "Mein Sohn ist sieben Jahre alt. Er ___ noch nicht alleine zur Schule gehen."
+          "prompt": "Mein Sohn ist sieben Jahre alt. Er ___ noch nicht alleine zur Schule gehen.",
+          "alternatives": [
+            "Er darf noch nicht alleine zur Schule gehen."
+          ]
         },
         {
           "answers": [
             "darf"
           ],
           "label": "6",
-          "prompt": "Der Hund ___ nicht ins Geschäft, er muss vor der Tür bleiben."
+          "prompt": "Der Hund ___ nicht ins Geschäft, er muss vor der Tür bleiben.",
+          "alternatives": [
+            "Der Hund darf nicht ins Geschäft, er muss vor der Tür bleiben."
+          ]
         }
       ]
     },
@@ -52138,14 +55519,22 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "muss"
           ],
-          "prompt": "Mein Chef sagt, ich soll einen Sprachkurs machen. Ich ___ mein Englisch verbessern."
+          "prompt": "Mein Chef sagt, ich soll einen Sprachkurs machen. Ich ___ mein Englisch verbessern.",
+          "alternatives": [
+            "Ich muss mein Englisch verbessern.",
+            "soll",
+            "Ich soll mein Englisch verbessern."
+          ]
         },
         {
           "label": "Modalverb 2",
           "answers": [
             "kann"
           ],
-          "prompt": "Vielleicht ___ ich dir helfen."
+          "prompt": "Vielleicht ___ ich dir helfen.",
+          "alternatives": [
+            "Vielleicht kann ich dir helfen."
+          ]
         },
         {
           "label": "Modalverb 3",
@@ -52153,14 +55542,21 @@ window.SPEKTRUM_BANKS={
             "willst",
             "möchtest"
           ],
-          "prompt": "Wann ___ du anfangen?"
+          "prompt": "Wann ___ du anfangen?",
+          "alternatives": [
+            "Wann willst du anfangen?",
+            "Wann möchtest du anfangen?"
+          ]
         },
         {
           "label": "Modalverb 4",
           "answers": [
             "kann"
           ],
-          "prompt": "Ich ___ aber nur am Abend einen Kurs besuchen."
+          "prompt": "Ich ___ aber nur am Abend einen Kurs besuchen.",
+          "alternatives": [
+            "Ich kann aber nur am Abend einen Kurs besuchen."
+          ]
         },
         {
           "label": "Modalverb 5",
@@ -52168,28 +55564,45 @@ window.SPEKTRUM_BANKS={
             "möchte",
             "will"
           ],
-          "prompt": "Ich ___ gerne einen Kurs besuchen."
+          "prompt": "Ich ___ gerne einen Kurs besuchen.",
+          "alternatives": [
+            "Ich möchte gerne einen Kurs besuchen.",
+            "Ich will gerne einen Kurs besuchen."
+          ]
         },
         {
           "label": "Modalverb 6",
           "answers": [
             "musst"
           ],
-          "prompt": "Dann ___ du zuerst einen Test machen."
+          "prompt": "Dann ___ du zuerst einen Test machen.",
+          "alternatives": [
+            "Dann musst du zuerst einen Test machen."
+          ]
         },
         {
           "label": "Modalverb 7",
           "answers": [
             "Kann"
           ],
-          "prompt": "___ ich den Test jetzt machen?"
+          "prompt": "___ ich den Test jetzt machen?",
+          "alternatives": [
+            "Kann ich den Test jetzt machen?",
+            "Darf",
+            "Darf ich den Test jetzt machen?"
+          ]
         },
         {
           "label": "Modalverb 8",
           "answers": [
             "kannst"
           ],
-          "prompt": "Du ___ gerne morgen zwischen 10.00 und 12.00 Uhr kommen."
+          "prompt": "Du ___ gerne morgen zwischen 10.00 und 12.00 Uhr kommen.",
+          "alternatives": [
+            "Du kannst gerne morgen zwischen 10.00 und 12.00 Uhr kommen.",
+            "darfst",
+            "Du darfst gerne morgen zwischen 10.00 und 12.00 Uhr kommen."
+          ]
         },
         {
           "label": "Modalverb 9",
@@ -52197,7 +55610,13 @@ window.SPEKTRUM_BANKS={
             "Möchtest",
             "Willst"
           ],
-          "prompt": "Wir gehen heute Abend in eine Bar. ___ du mitkommen?"
+          "prompt": "Wir gehen heute Abend in eine Bar. ___ du mitkommen?",
+          "alternatives": [
+            "Möchtest du mitkommen?",
+            "Willst du mitkommen?",
+            "Wir gehen heute Abend in eine Bar. Möchtest du mitkommen?",
+            "Wir gehen heute Abend in eine Bar. Willst du mitkommen?"
+          ]
         },
         {
           "label": "Modalverb 10",
@@ -52205,28 +55624,41 @@ window.SPEKTRUM_BANKS={
             "möchte",
             "will"
           ],
-          "prompt": "Ich ___ schon …"
+          "prompt": "Ich ___ schon …",
+          "alternatives": [
+            "Ich möchte schon",
+            "Ich will schon"
+          ]
         },
         {
           "label": "Modalverb 11",
           "answers": [
             "kann"
           ],
-          "prompt": "… aber ich ___ leider nicht."
+          "prompt": "… aber ich ___ leider nicht.",
+          "alternatives": [
+            "Aber ich kann leider nicht."
+          ]
         },
         {
           "label": "Modalverb 12",
           "answers": [
             "muss"
           ],
-          "prompt": "Ich ___ heute Abend bis 20.00 Uhr arbeiten."
+          "prompt": "Ich ___ heute Abend bis 20.00 Uhr arbeiten.",
+          "alternatives": [
+            "Ich muss heute Abend bis 20.00 Uhr arbeiten."
+          ]
         },
         {
           "label": "Modalverb 13",
           "answers": [
             "kannst"
           ],
-          "prompt": "Du ___ auch nach 20.00 Uhr kommen."
+          "prompt": "Du ___ auch nach 20.00 Uhr kommen.",
+          "alternatives": [
+            "Du kannst auch nach 20.00 Uhr kommen."
+          ]
         },
         {
           "label": "Modalverb 14",
@@ -52234,7 +55666,11 @@ window.SPEKTRUM_BANKS={
             "möchte",
             "will"
           ],
-          "prompt": "Ich ___ nach der Arbeit schnell nach Hause fahren."
+          "prompt": "Ich ___ nach der Arbeit schnell nach Hause fahren.",
+          "alternatives": [
+            "Ich möchte nach der Arbeit schnell nach Hause fahren.",
+            "Ich will nach der Arbeit schnell nach Hause fahren."
+          ]
         },
         {
           "label": "Modalverb 15",
@@ -52243,14 +55679,22 @@ window.SPEKTRUM_BANKS={
             "muss",
             "möchte"
           ],
-          "prompt": "Morgen ___ ich fit sein."
+          "prompt": "Morgen ___ ich fit sein.",
+          "alternatives": [
+            "Morgen will ich fit sein.",
+            "Morgen muss ich fit sein.",
+            "Morgen möchte ich fit sein."
+          ]
         },
         {
           "label": "Modalverb 16",
           "answers": [
             "muss"
           ],
-          "prompt": "Ich ___ ein Projekt präsentieren."
+          "prompt": "Ich ___ ein Projekt präsentieren.",
+          "alternatives": [
+            "Ich muss ein Projekt präsentieren."
+          ]
         }
       ]
     },
@@ -52261,56 +55705,80 @@ window.SPEKTRUM_BANKS={
             "mir"
           ],
           "label": "1",
-          "prompt": "Kannst du ___ helfen? (ich)"
+          "prompt": "Kannst du ___ helfen? (ich)",
+          "alternatives": [
+            "Kannst du mir helfen?"
+          ]
         },
         {
           "answers": [
             "mir"
           ],
           "label": "2",
-          "prompt": "Es tut ___ leid, aber ich habe keine Zeit. (ich)"
+          "prompt": "Es tut ___ leid, aber ich habe keine Zeit. (ich)",
+          "alternatives": [
+            "Es tut mir leid, aber ich habe keine Zeit."
+          ]
         },
         {
           "answers": [
             "Ihnen"
           ],
           "label": "3",
-          "prompt": "Wie geht es ___? (Sie)"
+          "prompt": "Wie geht es ___? (Sie)",
+          "alternatives": [
+            "Wie geht es Ihnen?"
+          ]
         },
         {
           "answers": [
             "Sie"
           ],
           "label": "4",
-          "prompt": "Wann kann ich ___ anrufen? (Sie)"
+          "prompt": "Wann kann ich ___ anrufen? (Sie)",
+          "alternatives": [
+            "Wann kann ich Sie anrufen?"
+          ]
         },
         {
           "answers": [
             "Ihnen"
           ],
           "label": "5",
-          "prompt": "Gehört das Fahrrad ___? (Sie)"
+          "prompt": "Gehört das Fahrrad ___? (Sie)",
+          "alternatives": [
+            "Gehört das Fahrrad Ihnen?"
+          ]
         },
         {
           "answers": [
             "mich"
           ],
           "label": "6",
-          "prompt": "Können Sie ___ über die Ergebnisse informieren? (ich)"
+          "prompt": "Können Sie ___ über die Ergebnisse informieren? (ich)",
+          "alternatives": [
+            "Können Sie mich über die Ergebnisse informieren?"
+          ]
         },
         {
           "answers": [
             "mich"
           ],
           "label": "7",
-          "prompt": "Können Sie ___ bitte mit Frau Krause verbinden? (ich)"
+          "prompt": "Können Sie ___ bitte mit Frau Krause verbinden? (ich)",
+          "alternatives": [
+            "Können Sie mich bitte mit Frau Krause verbinden?"
+          ]
         },
         {
           "answers": [
             "mir"
           ],
           "label": "8",
-          "prompt": "Die Schuhe passen ___ nicht. (ich)"
+          "prompt": "Die Schuhe passen ___ nicht. (ich)",
+          "alternatives": [
+            "Die Schuhe passen mir nicht."
+          ]
         }
       ]
     },
@@ -52510,91 +55978,130 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "war"
           ],
-          "prompt": "Wann ___ ich das letzte Mal in Paris?"
+          "prompt": "Wann ___ ich das letzte Mal in Paris?",
+          "alternatives": [
+            "Wann war ich das letzte Mal in Paris?"
+          ]
         },
         {
           "label": "c · Verb 2",
           "answers": [
             "habe"
           ],
-          "prompt": "Ich ___ etwas für dich: einen Bordeaux."
+          "prompt": "Ich ___ etwas für dich: einen Bordeaux.",
+          "alternatives": [
+            "Ich habe etwas für dich"
+          ]
         },
         {
           "label": "c · Verb 3",
           "answers": [
             "wirst"
           ],
-          "prompt": "Du ___ doch heute 35, oder?"
+          "prompt": "Du ___ doch heute 35, oder?",
+          "alternatives": [
+            "Du wirst doch heute 35, oder?"
+          ]
         },
         {
           "label": "c · Verb 4",
           "answers": [
             "bist"
           ],
-          "prompt": "Wie lange ___ du schon in Berlin?"
+          "prompt": "Wie lange ___ du schon in Berlin?",
+          "alternatives": [
+            "Wie lange bist du schon in Berlin?"
+          ]
         },
         {
           "label": "c · Verb 5",
           "answers": [
             "war"
           ],
-          "prompt": "Ich ___ heute den ganzen Tag im Technikmuseum."
+          "prompt": "Ich ___ heute den ganzen Tag im Technikmuseum.",
+          "alternatives": [
+            "Ich war heute den ganzen Tag im Technikmuseum."
+          ]
         },
         {
           "label": "c · Verb 6",
           "answers": [
             "weiß"
           ],
-          "prompt": "Ich ___, du bist ein Technik-Freak."
+          "prompt": "Ich ___, du bist ein Technik-Freak.",
+          "alternatives": [
+            "Ich weiß, du bist ein Technik-Freak."
+          ]
         },
         {
           "label": "c · Verb 7",
           "answers": [
             "bist"
           ],
-          "prompt": "Du ___ ein Technik-Freak."
+          "prompt": "Du ___ ein Technik-Freak.",
+          "alternatives": [
+            "Du bist ein Technik-Freak."
+          ]
         },
         {
           "label": "c · Verb 8",
           "answers": [
             "bin"
           ],
-          "prompt": "Ich ___ Ingenieur."
+          "prompt": "Ich ___ Ingenieur.",
+          "alternatives": [
+            "Ich bin Ingenieur."
+          ]
         },
         {
           "label": "c · Verb 9",
           "answers": [
             "bietet"
           ],
-          "prompt": "Aber Berlin ___ noch viel mehr."
+          "prompt": "Aber Berlin ___ noch viel mehr.",
+          "alternatives": [
+            "Aber Berlin bietet noch viel mehr."
+          ]
         },
         {
           "label": "c · Verb 10",
           "answers": [
             "nimmst"
           ],
-          "prompt": "Am besten ist es, du ___ die Buslinie 100."
+          "prompt": "Am besten ist es, du ___ die Buslinie 100.",
+          "alternatives": [
+            "Am besten ist es, du nimmst die Buslinie 100."
+          ]
         },
         {
           "label": "c · Verb 11",
           "answers": [
             "kostet"
           ],
-          "prompt": "Die ganze Fahrt ___ nur 2,70 Euro."
+          "prompt": "Die ganze Fahrt ___ nur 2,70 Euro.",
+          "alternatives": [
+            "Die ganze Fahrt kostet nur 2,70 Euro."
+          ]
         },
         {
           "label": "c · Verb 12",
           "answers": [
             "kann"
           ],
-          "prompt": "Man ___ viele Sehenswürdigkeiten sehen."
+          "prompt": "Man ___ viele Sehenswürdigkeiten sehen.",
+          "alternatives": [
+            "Man kann viele Sehenswürdigkeiten sehen."
+          ]
         },
         {
           "label": "c · Verb 13",
           "answers": [
             "mache"
           ],
-          "prompt": "Das klingt gut. Das ___ ich."
+          "prompt": "Das klingt gut. Das ___ ich.",
+          "alternatives": [
+            "Das mache ich."
+          ]
         }
       ]
     },
@@ -52605,56 +56112,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "wirst"
           ],
-          "prompt": "Wann ___ du Vater?"
+          "prompt": "Wann ___ du Vater?",
+          "alternatives": [
+            "Wann wirst du Vater?"
+          ]
         },
         {
           "label": "b · 2",
           "answers": [
             "werde"
           ],
-          "prompt": "Räum bitte die Küche auf! Ich ___ sonst noch verrückt!"
+          "prompt": "Räum bitte die Küche auf! Ich ___ sonst noch verrückt!",
+          "alternatives": [
+            "Ich werde sonst noch verrückt!"
+          ]
         },
         {
           "label": "b · 3",
           "answers": [
             "werden"
           ],
-          "prompt": "Jolly und Aris sind Zwillinge. Sie ___ am Montag zehn Jahre alt."
+          "prompt": "Jolly und Aris sind Zwillinge. Sie ___ am Montag zehn Jahre alt.",
+          "alternatives": [
+            "Sie werden am Montag zehn Jahre alt."
+          ]
         },
         {
           "label": "b · 4",
           "answers": [
             "wird"
           ],
-          "prompt": "Mathias studiert Germanistik. Er ___ Deutschlehrer."
+          "prompt": "Mathias studiert Germanistik. Er ___ Deutschlehrer.",
+          "alternatives": [
+            "Er wird Deutschlehrer."
+          ]
         },
         {
           "label": "b · 5",
           "answers": [
             "werde"
           ],
-          "prompt": "Ich arbeite so fleißig, aber ich ___ nie Direktor."
+          "prompt": "Ich arbeite so fleißig, aber ich ___ nie Direktor.",
+          "alternatives": [
+            "Ich arbeite so fleißig, aber ich werde nie Direktor."
+          ]
         },
         {
           "label": "b · 6",
           "answers": [
             "wird"
           ],
-          "prompt": "Die Sonne geht auf. Es ___ hell."
+          "prompt": "Die Sonne geht auf. Es ___ hell.",
+          "alternatives": [
+            "Es wird hell."
+          ]
         },
         {
           "label": "b · 7",
           "answers": [
             "wird"
           ],
-          "prompt": "Das Wetter ___ schlechter."
+          "prompt": "Das Wetter ___ schlechter.",
+          "alternatives": [
+            "Das Wetter wird schlechter."
+          ]
         },
         {
           "label": "b · 8",
           "answers": [
             "werde"
           ],
-          "prompt": "Ich fühle mich nicht gut. Ich glaube, ich ___ krank."
+          "prompt": "Ich fühle mich nicht gut. Ich glaube, ich ___ krank.",
+          "alternatives": [
+            "Ich glaube, ich werde krank."
+          ]
         },
         {
           "label": "c · Perfekt 1",
@@ -52890,7 +56421,8 @@ window.SPEKTRUM_BANKS={
             "18.00 Uhr",
             "18:00"
           ],
-          "prompt": "Um wie viel Uhr starten die Teilnehmer?"
+          "prompt": "Um wie viel Uhr starten die Teilnehmer?",
+          "answerFormat": "time"
         },
         {
           "label": "a · Basel: Teilnehmer 2003",
@@ -52959,42 +56491,60 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "findet statt"
           ],
-          "prompt": "Das Schwimmen ___ seit vielen Jahren ___."
+          "prompt": "Das Schwimmen ___ seit vielen Jahren ___.",
+          "alternatives": [
+            "Das Schwimmen findet seit vielen Jahren statt."
+          ]
         },
         {
           "label": "d · Verb 2",
           "answers": [
             "nehmen teil"
           ],
-          "prompt": "Es ___ mehrere Hundert bis mehrere Tausend Menschen ___."
+          "prompt": "Es ___ mehrere Hundert bis mehrere Tausend Menschen ___.",
+          "alternatives": [
+            "Es nehmen mehrere Hundert bis mehrere Tausend Menschen teil."
+          ]
         },
         {
           "label": "d · Verb 3",
           "answers": [
             "besuchen"
           ],
-          "prompt": "Zahlreiche Gäste ___ jedes Jahr die Salzburger Festspiele."
+          "prompt": "Zahlreiche Gäste ___ jedes Jahr die Salzburger Festspiele.",
+          "alternatives": [
+            "Zahlreiche Gäste besuchen jedes Jahr die Salzburger Festspiele."
+          ]
         },
         {
           "label": "d · Verb 4",
           "answers": [
             "gibt"
           ],
-          "prompt": "In Deutschland ___ es viele große Messen."
+          "prompt": "In Deutschland ___ es viele große Messen.",
+          "alternatives": [
+            "In Deutschland gibt es viele große Messen."
+          ]
         },
         {
           "label": "d · Verb 5",
           "answers": [
             "finden"
           ],
-          "prompt": "Auf der Grünen Woche ___ Besucher ein fantastisches Angebot."
+          "prompt": "Auf der Grünen Woche ___ Besucher ein fantastisches Angebot.",
+          "alternatives": [
+            "Auf der Grünen Woche finden Besucher ein fantastisches Angebot."
+          ]
         },
         {
           "label": "d · Verb 6",
           "answers": [
             "werden"
           ],
-          "prompt": "Seit einigen Jahren ___ Bioprodukte immer wichtiger."
+          "prompt": "Seit einigen Jahren ___ Bioprodukte immer wichtiger.",
+          "alternatives": [
+            "Seit einigen Jahren werden Bioprodukte immer wichtiger."
+          ]
         }
       ]
     },
@@ -53077,63 +56627,90 @@ window.SPEKTRUM_BANKS={
             "liegt"
           ],
           "label": "1",
-          "prompt": "Im internationalen Vergleich ___ Berlin bei den Besucherzahlen auf dem dritten Platz in Europa."
+          "prompt": "Im internationalen Vergleich ___ Berlin bei den Besucherzahlen auf dem dritten Platz in Europa.",
+          "alternatives": [
+            "Im internationalen Vergleich liegt Berlin bei den Besucherzahlen auf dem dritten Platz in Europa."
+          ]
         },
         {
           "answers": [
             "zeigen"
           ],
           "label": "2",
-          "prompt": "Das ___ die Tourismuszahlen der Stadt Berlin."
+          "prompt": "Das ___ die Tourismuszahlen der Stadt Berlin.",
+          "alternatives": [
+            "Das zeigen die Tourismuszahlen der Stadt Berlin."
+          ]
         },
         {
           "answers": [
             "interessieren"
           ],
           "label": "3",
-          "prompt": "Die Themen Zeitgeschichte und Kultur ___ die Touristen besonders."
+          "prompt": "Die Themen Zeitgeschichte und Kultur ___ die Touristen besonders.",
+          "alternatives": [
+            "Die Themen Zeitgeschichte und Kultur interessieren die Touristen besonders."
+          ]
         },
         {
           "answers": [
             "streiken"
           ],
           "label": "4",
-          "prompt": "Ab heute ___ wieder die Piloten der Lufthansa."
+          "prompt": "Ab heute ___ wieder die Piloten der Lufthansa.",
+          "alternatives": [
+            "Ab heute streiken wieder die Piloten der Lufthansa."
+          ]
         },
         {
           "answers": [
             "will"
           ],
           "label": "5",
-          "prompt": "Die Lufthansa ___ den Konzern umbauen."
+          "prompt": "Die Lufthansa ___ den Konzern umbauen.",
+          "alternatives": [
+            "Die Lufthansa will den Konzern umbauen."
+          ]
         },
         {
           "answers": [
             "bekommen"
           ],
           "label": "6",
-          "prompt": "Neue Piloten sollen weniger Gehalt ___."
+          "prompt": "Neue Piloten sollen weniger Gehalt ___.",
+          "alternatives": [
+            "Neue Piloten sollen weniger Gehalt bekommen."
+          ]
         },
         {
           "answers": [
             "besucht"
           ],
           "label": "7",
-          "prompt": "Heute ___ der chinesische Ministerpräsident Deutschland."
+          "prompt": "Heute ___ der chinesische Ministerpräsident Deutschland.",
+          "alternatives": [
+            "Heute besucht der chinesische Ministerpräsident Deutschland."
+          ]
         },
         {
           "answers": [
             "steht"
           ],
           "label": "8",
-          "prompt": "Als Erstes ___ ein Besuch beim Bundespräsidenten im Schloss Bellevue auf dem Plan."
+          "prompt": "Als Erstes ___ ein Besuch beim Bundespräsidenten im Schloss Bellevue auf dem Plan.",
+          "alternatives": [
+            "Als Erstes steht ein Besuch beim Bundespräsidenten im Schloss Bellevue auf dem Plan."
+          ]
         },
         {
           "answers": [
             "finden statt"
           ],
           "label": "9",
-          "prompt": "Danach ___ Gespräche im Bundeskanzleramt ___."
+          "prompt": "Danach ___ Gespräche im Bundeskanzleramt ___.",
+          "alternatives": [
+            "Danach finden Gespräche im Bundeskanzleramt statt."
+          ]
         }
       ]
     },
@@ -53144,21 +56721,30 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Leben"
           ],
-          "prompt": "Das Zentrum beschäftigt sich mit Paul Klee, seinem ___ und seinen Bildern."
+          "prompt": "Das Zentrum beschäftigt sich mit Paul Klee, seinem ___ und seinen Bildern.",
+          "alternatives": [
+            "Das Zentrum beschäftigt sich mit Paul Klee, seinem Leben und seinen Bildern."
+          ]
         },
         {
           "label": "a · Wort 2",
           "answers": [
             "Sammlung"
           ],
-          "prompt": "Die ___ umfasst rund 4 000 Gemälde, Aquarelle und Zeichnungen."
+          "prompt": "Die ___ umfasst rund 4 000 Gemälde, Aquarelle und Zeichnungen.",
+          "alternatives": [
+            "Die Sammlung umfasst rund 4 000 Gemälde, Aquarelle und Zeichnungen."
+          ]
         },
         {
           "label": "a · Wort 3",
           "answers": [
             "Angebote"
           ],
-          "prompt": "Es gibt besondere kulturelle ___, zum Beispiel ein Kindermuseum."
+          "prompt": "Es gibt besondere kulturelle ___, zum Beispiel ein Kindermuseum.",
+          "alternatives": [
+            "Es gibt besondere kulturelle Angebote, zum Beispiel ein Kindermuseum."
+          ]
         },
         {
           "label": "a · Wort 4",
@@ -53179,63 +56765,90 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "für"
           ],
-          "prompt": "Zwei Eintrittskarten ___ Erwachsene, bitte."
+          "prompt": "Zwei Eintrittskarten ___ Erwachsene, bitte.",
+          "alternatives": [
+            "Zwei Eintrittskarten für Erwachsene, bitte."
+          ]
         },
         {
           "label": "b · Präposition 2",
           "answers": [
             "von"
           ],
-          "prompt": "Dann bekomme ich 40 Franken ___ Ihnen."
+          "prompt": "Dann bekomme ich 40 Franken ___ Ihnen.",
+          "alternatives": [
+            "Dann bekomme ich 40 Franken von Ihnen."
+          ]
         },
         {
           "label": "b · Präposition 3",
           "answers": [
             "mit"
           ],
-          "prompt": "Kann ich auch ___ Karte bezahlen?"
+          "prompt": "Kann ich auch ___ Karte bezahlen?",
+          "alternatives": [
+            "Kann ich auch mit Karte bezahlen?"
+          ]
         },
         {
           "label": "b · Präposition 4",
           "answers": [
             "Bis"
           ],
-          "prompt": "Wie lange haben Sie heute geöffnet? ___ 17 Uhr."
+          "prompt": "Wie lange haben Sie heute geöffnet? ___ 17 Uhr.",
+          "alternatives": [
+            "Bis 17 Uhr."
+          ]
         },
         {
           "label": "b · Präposition 5",
           "answers": [
             "Von"
           ],
-          "prompt": "___ Dienstag bis Sonntag haben wir geöffnet."
+          "prompt": "___ Dienstag bis Sonntag haben wir geöffnet.",
+          "alternatives": [
+            "Von Dienstag bis Sonntag haben wir geöffnet."
+          ]
         },
         {
           "label": "b · Präposition 6",
           "answers": [
             "bis"
           ],
-          "prompt": "Von Dienstag ___ Sonntag haben wir geöffnet."
+          "prompt": "Von Dienstag ___ Sonntag haben wir geöffnet.",
+          "alternatives": [
+            "Von Dienstag bis Sonntag haben wir geöffnet."
+          ]
         },
         {
           "label": "b · Präposition 7",
           "answers": [
             "bis"
           ],
-          "prompt": "Wir haben jeden Tag ___ 17 Uhr geöffnet."
+          "prompt": "Wir haben jeden Tag ___ 17 Uhr geöffnet.",
+          "alternatives": [
+            "Wir haben jeden Tag bis 17 Uhr geöffnet."
+          ]
         },
         {
           "label": "b · Präposition 8",
           "answers": [
             "Am"
           ],
-          "prompt": "___ Montag haben wir geschlossen."
+          "prompt": "___ Montag haben wir geschlossen.",
+          "alternatives": [
+            "Am Montag haben wir geschlossen."
+          ]
         },
         {
           "label": "b · Präposition 9",
           "answers": [
             "für"
           ],
-          "prompt": "Danke ___ die Auskunft."
+          "prompt": "Danke ___ die Auskunft.",
+          "alternatives": [
+            "Danke für die Auskunft."
+          ]
         }
       ]
     },
@@ -53246,7 +56859,10 @@ window.SPEKTRUM_BANKS={
             "älteste"
           ],
           "label": "1",
-          "prompt": "Der Tiergarten Schönbrunn ist der ___ Zoo der Welt."
+          "prompt": "Der Tiergarten Schönbrunn ist der ___ Zoo der Welt.",
+          "alternatives": [
+            "Der Tiergarten Schönbrunn ist der älteste Zoo der Welt."
+          ]
         },
         {
           "answers": [
@@ -53281,35 +56897,44 @@ window.SPEKTRUM_BANKS={
             "18.30 Uhr"
           ],
           "label": "6",
-          "prompt": "Was ist laut Hörtext die späteste Schließzeit?"
+          "prompt": "Was ist laut Hörtext die späteste Schließzeit?",
+          "answerFormat": "time"
         },
         {
           "answers": [
             "halbe"
           ],
           "label": "7",
-          "prompt": "Eine ___ Stunde vor Ende der Besuchszeit kann man keine Tickets mehr kaufen."
+          "prompt": "Eine ___ Stunde vor Ende der Besuchszeit kann man keine Tickets mehr kaufen.",
+          "alternatives": [
+            "Eine halbe Stunde vor Ende der Besuchszeit kann man keine Tickets mehr kaufen."
+          ]
         },
         {
           "answers": [
             "16,50 Euro"
           ],
           "label": "8",
-          "prompt": "Wie viel kostet der Eintritt für Erwachsene laut Hörtext?"
+          "prompt": "Wie viel kostet der Eintritt für Erwachsene laut Hörtext?",
+          "answerFormat": "price"
         },
         {
           "answers": [
             "8 Euro"
           ],
           "label": "9",
-          "prompt": "Wie viel kostet der Eintritt für Kinder und Jugendliche?"
+          "prompt": "Wie viel kostet der Eintritt für Kinder und Jugendliche?",
+          "answerFormat": "price"
         },
         {
           "answers": [
             "frei"
           ],
           "label": "10",
-          "prompt": "Für Kinder bis 6 Jahre ist der Zoobesuch ___."
+          "prompt": "Für Kinder bis 6 Jahre ist der Zoobesuch ___.",
+          "alternatives": [
+            "Für Kinder bis 6 Jahre ist der Zoobesuch frei."
+          ]
         }
       ]
     },
@@ -53320,14 +56945,20 @@ window.SPEKTRUM_BANKS={
             "Einladung"
           ],
           "label": "1",
-          "prompt": "Vielen Dank für die ___."
+          "prompt": "Vielen Dank für die ___.",
+          "alternatives": [
+            "Vielen Dank für die Einladung."
+          ]
         },
         {
           "answers": [
             "Wunsch"
           ],
           "label": "2",
-          "prompt": "Hast du einen besonderen ___?"
+          "prompt": "Hast du einen besonderen ___?",
+          "alternatives": [
+            "Hast du einen besonderen Wunsch?"
+          ]
         },
         {
           "answers": [
@@ -53341,42 +56972,60 @@ window.SPEKTRUM_BANKS={
             "Party"
           ],
           "label": "4",
-          "prompt": "Ich freue mich auf die ___."
+          "prompt": "Ich freue mich auf die ___.",
+          "alternatives": [
+            "Ich freue mich auf die Party."
+          ]
         },
         {
           "answers": [
             "Grüße"
           ],
           "label": "5",
-          "prompt": "Viele ___"
+          "prompt": "Viele ___",
+          "alternatives": [
+            "Viele Grüße"
+          ]
         },
         {
           "answers": [
             "kommen"
           ],
           "label": "6",
-          "prompt": "Leider kann ich nicht zu deiner Geburtstagsparty ___."
+          "prompt": "Leider kann ich nicht zu deiner Geburtstagsparty ___.",
+          "alternatives": [
+            "Leider kann ich nicht zu deiner Geburtstagsparty kommen."
+          ]
         },
         {
           "answers": [
             "fahren"
           ],
           "label": "7",
-          "prompt": "Ich muss am Wochenende nach Dortmund ___."
+          "prompt": "Ich muss am Wochenende nach Dortmund ___.",
+          "alternatives": [
+            "Ich muss am Wochenende nach Dortmund fahren."
+          ]
         },
         {
           "answers": [
             "bin"
           ],
           "label": "8",
-          "prompt": "Ich ___ erst am Montag zurück."
+          "prompt": "Ich ___ erst am Montag zurück.",
+          "alternatives": [
+            "Ich bin erst am Montag zurück."
+          ]
         },
         {
           "answers": [
             "rufe an"
           ],
           "label": "9",
-          "prompt": "Ich ___ dich Montagabend ___."
+          "prompt": "Ich ___ dich Montagabend ___.",
+          "alternatives": [
+            "Ich rufe dich Montagabend an."
+          ]
         }
       ]
     },
@@ -53430,98 +57079,140 @@ window.SPEKTRUM_BANKS={
             "mussten"
           ],
           "label": "1",
-          "prompt": "Wir ___ unseren Hund in die Tierklinik bringen. (müssen)"
+          "prompt": "Wir ___ unseren Hund in die Tierklinik bringen. (müssen)",
+          "alternatives": [
+            "Wir mussten unseren Hund in die Tierklinik bringen."
+          ]
         },
         {
           "answers": [
             "mussten"
           ],
           "label": "2",
-          "prompt": "Wir ___ meine Tante besuchen. (müssen)"
+          "prompt": "Wir ___ meine Tante besuchen. (müssen)",
+          "alternatives": [
+            "Wir mussten meine Tante besuchen."
+          ]
         },
         {
           "answers": [
             "konnte"
           ],
           "label": "3",
-          "prompt": "Sie ___ nicht alleine aufräumen und kochen. (können)"
+          "prompt": "Sie ___ nicht alleine aufräumen und kochen. (können)",
+          "alternatives": [
+            "Sie konnte nicht alleine aufräumen und kochen."
+          ]
         },
         {
           "answers": [
             "mussten"
           ],
           "label": "4",
-          "prompt": "Wir ___ ihr helfen. (müssen)"
+          "prompt": "Wir ___ ihr helfen. (müssen)",
+          "alternatives": [
+            "Wir mussten ihr helfen."
+          ]
         },
         {
           "answers": [
             "wollte"
           ],
           "label": "5",
-          "prompt": "Ich ___ die Übungen machen. (wollen)"
+          "prompt": "Ich ___ die Übungen machen. (wollen)",
+          "alternatives": [
+            "Ich wollte die Übungen machen."
+          ]
         },
         {
           "answers": [
             "konnte"
           ],
           "label": "6",
-          "prompt": "Aber ich ___ mein Buch nicht finden. (können)"
+          "prompt": "Aber ich ___ mein Buch nicht finden. (können)",
+          "alternatives": [
+            "Aber ich konnte mein Buch nicht finden."
+          ]
         },
         {
           "answers": [
             "konnte"
           ],
           "label": "7",
-          "prompt": "Ohne Buch ___ ich natürlich nichts machen. (können)"
+          "prompt": "Ohne Buch ___ ich natürlich nichts machen. (können)",
+          "alternatives": [
+            "Ohne Buch konnte ich natürlich nichts machen."
+          ]
         },
         {
           "answers": [
             "musste"
           ],
           "label": "8",
-          "prompt": "Ich ___ meinem Vater helfen. (müssen)"
+          "prompt": "Ich ___ meinem Vater helfen. (müssen)",
+          "alternatives": [
+            "Ich musste meinem Vater helfen."
+          ]
         },
         {
           "answers": [
             "mussten"
           ],
           "label": "9",
-          "prompt": "Wir ___ das Auto reparieren. (müssen)"
+          "prompt": "Wir ___ das Auto reparieren. (müssen)",
+          "alternatives": [
+            "Wir mussten das Auto reparieren."
+          ]
         },
         {
           "answers": [
             "wollte"
           ],
           "label": "10",
-          "prompt": "Ich ___ die Übungen machen, aber es war schon 23.00 Uhr. (wollen)"
+          "prompt": "Ich ___ die Übungen machen, aber es war schon 23.00 Uhr. (wollen)",
+          "alternatives": [
+            "Ich wollte die Übungen machen, aber es war schon 23.00 Uhr."
+          ]
         },
         {
           "answers": [
             "musste"
           ],
           "label": "11",
-          "prompt": "Meine Mutter ist ins Zimmer gekommen und ich ___ das Licht ausmachen. (müssen)"
+          "prompt": "Meine Mutter ist ins Zimmer gekommen und ich ___ das Licht ausmachen. (müssen)",
+          "alternatives": [
+            "Meine Mutter ist ins Zimmer gekommen und ich musste das Licht ausmachen."
+          ]
         },
         {
           "answers": [
             "konnte"
           ],
           "label": "12",
-          "prompt": "Ich ___ nicht mehr lesen oder schreiben. (können)"
+          "prompt": "Ich ___ nicht mehr lesen oder schreiben. (können)",
+          "alternatives": [
+            "Ich konnte nicht mehr lesen oder schreiben."
+          ]
         },
         {
           "answers": [
             "wollte"
           ],
           "label": "13",
-          "prompt": "Mein kleiner Bruder ___ seine Hausaufgaben nicht alleine machen. (wollen)"
+          "prompt": "Mein kleiner Bruder ___ seine Hausaufgaben nicht alleine machen. (wollen)",
+          "alternatives": [
+            "Mein kleiner Bruder wollte seine Hausaufgaben nicht alleine machen."
+          ]
         },
         {
           "answers": [
             "musste"
           ],
           "label": "14",
-          "prompt": "Ich ___ ihm helfen. (müssen)"
+          "prompt": "Ich ___ ihm helfen. (müssen)",
+          "alternatives": [
+            "Ich musste ihm helfen."
+          ]
         }
       ]
     },
@@ -53532,84 +57223,120 @@ window.SPEKTRUM_BANKS={
             "bedienen"
           ],
           "label": "1",
-          "prompt": "Emma und Julia arbeiten als Kellnerinnen. Sie ___ Gäste."
+          "prompt": "Emma und Julia arbeiten als Kellnerinnen. Sie ___ Gäste.",
+          "alternatives": [
+            "Sie bedienen Gäste."
+          ]
         },
         {
           "answers": [
             "bin"
           ],
           "label": "2",
-          "prompt": "Ich ___ Ingenieur."
+          "prompt": "Ich ___ Ingenieur.",
+          "alternatives": [
+            "Ich bin Ingenieur."
+          ]
         },
         {
           "answers": [
             "habe"
           ],
           "label": "3",
-          "prompt": "Ich ___ jeden Tag Besprechungen."
+          "prompt": "Ich ___ jeden Tag Besprechungen.",
+          "alternatives": [
+            "Ich habe jeden Tag Besprechungen."
+          ]
         },
         {
           "answers": [
             "studiert"
           ],
           "label": "4",
-          "prompt": "Alex ___ an der Universität Dortmund."
+          "prompt": "Alex ___ an der Universität Dortmund.",
+          "alternatives": [
+            "Alex studiert an der Universität Dortmund."
+          ]
         },
         {
           "answers": [
             "liest"
           ],
           "label": "5",
-          "prompt": "Er ___ viele Bücher."
+          "prompt": "Er ___ viele Bücher.",
+          "alternatives": [
+            "Er liest viele Bücher."
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "6",
-          "prompt": "Dr. Klein ___ Arzt."
+          "prompt": "Dr. Klein ___ Arzt.",
+          "alternatives": [
+            "Klein ist Arzt."
+          ]
         },
         {
           "answers": [
             "untersucht"
           ],
           "label": "7",
-          "prompt": "Er ___ Patienten."
+          "prompt": "Er ___ Patienten.",
+          "alternatives": [
+            "Er untersucht Patienten."
+          ]
         },
         {
           "answers": [
             "seid"
           ],
           "label": "8",
-          "prompt": "Ihr ___ Manager."
+          "prompt": "Ihr ___ Manager.",
+          "alternatives": [
+            "Ihr seid Manager."
+          ]
         },
         {
           "answers": [
             "Präsentiert"
           ],
           "label": "9",
-          "prompt": "___ ihr viele Projekte?"
+          "prompt": "___ ihr viele Projekte?",
+          "alternatives": [
+            "Präsentiert ihr viele Projekte?"
+          ]
         },
         {
           "answers": [
             "ist"
           ],
           "label": "10",
-          "prompt": "Herr Ebert ___ unser Chef."
+          "prompt": "Herr Ebert ___ unser Chef.",
+          "alternatives": [
+            "Herr Ebert ist unser Chef."
+          ]
         },
         {
           "answers": [
             "spricht"
           ],
           "label": "11",
-          "prompt": "Er ___ heute erst mit den Mitarbeitern."
+          "prompt": "Er ___ heute erst mit den Mitarbeitern.",
+          "alternatives": [
+            "Er spricht heute erst mit den Mitarbeitern."
+          ]
         },
         {
           "answers": [
             "fährt"
           ],
           "label": "12",
-          "prompt": "Danach ___ er nach Köln."
+          "prompt": "Danach ___ er nach Köln.",
+          "alternatives": [
+            "Danach fährt er nach Köln."
+          ]
         }
       ]
     },
@@ -53620,35 +57347,50 @@ window.SPEKTRUM_BANKS={
             "muss"
           ],
           "label": "1",
-          "prompt": "Außerdem ___ sie die Gäste vom Flughafen abholen."
+          "prompt": "Außerdem ___ sie die Gäste vom Flughafen abholen.",
+          "alternatives": [
+            "Außerdem muss sie die Gäste vom Flughafen abholen."
+          ]
         },
         {
           "answers": [
             "soll"
           ],
           "label": "2",
-          "prompt": "Der Chef hat gesagt, sie ___ die Produktbeschreibung übersetzen."
+          "prompt": "Der Chef hat gesagt, sie ___ die Produktbeschreibung übersetzen.",
+          "alternatives": [
+            "Der Chef hat gesagt, sie soll die Produktbeschreibung übersetzen."
+          ]
         },
         {
           "answers": [
             "kann"
           ],
           "label": "3",
-          "prompt": "Frau Müller ___ die Dokumente aber nicht übersetzen …"
+          "prompt": "Frau Müller ___ die Dokumente aber nicht übersetzen …",
+          "alternatives": [
+            "Frau Müller kann die Dokumente aber nicht übersetzen"
+          ]
         },
         {
           "answers": [
             "kann"
           ],
           "label": "4",
-          "prompt": "… denn sie ___ kein Französisch."
+          "prompt": "… denn sie ___ kein Französisch.",
+          "alternatives": [
+            "Denn sie kann kein Französisch."
+          ]
         },
         {
           "answers": [
             "will"
           ],
           "label": "5",
-          "prompt": "Frau Müller ___ heute pünktlich nach Hause gehen, sie hat Karten für die Oper."
+          "prompt": "Frau Müller ___ heute pünktlich nach Hause gehen, sie hat Karten für die Oper.",
+          "alternatives": [
+            "Frau Müller will heute pünktlich nach Hause gehen, sie hat Karten für die Oper."
+          ]
         }
       ]
     },
@@ -53666,7 +57408,10 @@ window.SPEKTRUM_BANKS={
             "Treib regelmäßig Sport"
           ],
           "label": "2",
-          "prompt": "Geben Sie den Tipp mit du: regelmäßig Sport treiben."
+          "prompt": "Geben Sie den Tipp mit du: regelmäßig Sport treiben.",
+          "alternatives": [
+            "Treibe regelmäßig Sport"
+          ]
         },
         {
           "answers": [
@@ -53691,35 +57436,50 @@ window.SPEKTRUM_BANKS={
             "Mir"
           ],
           "label": "1",
-          "prompt": "___ geht es gut."
+          "prompt": "___ geht es gut.",
+          "alternatives": [
+            "Mir geht es gut."
+          ]
         },
         {
           "answers": [
             "dich"
           ],
           "label": "2",
-          "prompt": "Ich habe ___ lange nicht gesehen."
+          "prompt": "Ich habe ___ lange nicht gesehen.",
+          "alternatives": [
+            "Ich habe dich lange nicht gesehen."
+          ]
         },
         {
           "answers": [
             "ich"
           ],
           "label": "3",
-          "prompt": "Seit ein paar Wochen habe ___ eine neue Wohnung."
+          "prompt": "Seit ein paar Wochen habe ___ eine neue Wohnung.",
+          "alternatives": [
+            "Seit ein paar Wochen habe ich eine neue Wohnung."
+          ]
         },
         {
           "answers": [
             "dich"
           ],
           "label": "4",
-          "prompt": "Ich möchte ___ einladen."
+          "prompt": "Ich möchte ___ einladen.",
+          "alternatives": [
+            "Ich möchte dich einladen."
+          ]
         },
         {
           "answers": [
             "du"
           ],
           "label": "5",
-          "prompt": "Kannst ___ kommen?"
+          "prompt": "Kannst ___ kommen?",
+          "alternatives": [
+            "Kannst du kommen?"
+          ]
         }
       ]
     },
@@ -53730,21 +57490,30 @@ window.SPEKTRUM_BANKS={
             "Wann"
           ],
           "label": "1",
-          "prompt": "___ beginnt das Fußballspiel?"
+          "prompt": "___ beginnt das Fußballspiel?",
+          "alternatives": [
+            "Wann beginnt das Fußballspiel?"
+          ]
         },
         {
           "answers": [
             "Wie lange"
           ],
           "label": "2",
-          "prompt": "___ möchten Sie bleiben? (Dauer)"
+          "prompt": "___ möchten Sie bleiben? (Dauer)",
+          "alternatives": [
+            "Wie lange möchten Sie bleiben?"
+          ]
         },
         {
           "answers": [
             "Wohin"
           ],
           "label": "3",
-          "prompt": "___ ist Sebastian gefahren?"
+          "prompt": "___ ist Sebastian gefahren?",
+          "alternatives": [
+            "Wohin ist Sebastian gefahren?"
+          ]
         },
         {
           "answers": [
@@ -53752,14 +57521,21 @@ window.SPEKTRUM_BANKS={
             "Wie viel"
           ],
           "label": "4",
-          "prompt": "___ kostet der Pullover?"
+          "prompt": "___ kostet der Pullover?",
+          "alternatives": [
+            "Was kostet der Pullover?",
+            "Wie viel kostet der Pullover?"
+          ]
         },
         {
           "answers": [
             "Wie"
           ],
           "label": "5",
-          "prompt": "___ geht es dir?"
+          "prompt": "___ geht es dir?",
+          "alternatives": [
+            "Wie geht es dir?"
+          ]
         }
       ]
     },
@@ -53770,49 +57546,70 @@ window.SPEKTRUM_BANKS={
             "mit"
           ],
           "label": "1",
-          "prompt": "Ich trinke meinen Kaffee nur ___ Milch."
+          "prompt": "Ich trinke meinen Kaffee nur ___ Milch.",
+          "alternatives": [
+            "Ich trinke meinen Kaffee nur mit Milch."
+          ]
         },
         {
           "answers": [
             "auf"
           ],
           "label": "2",
-          "prompt": "Der Brief liegt ___ dem Tisch."
+          "prompt": "Der Brief liegt ___ dem Tisch.",
+          "alternatives": [
+            "Der Brief liegt auf dem Tisch."
+          ]
         },
         {
           "answers": [
             "um"
           ],
           "label": "3",
-          "prompt": "Der Unterricht beginnt ___ 15.00 Uhr."
+          "prompt": "Der Unterricht beginnt ___ 15.00 Uhr.",
+          "alternatives": [
+            "Der Unterricht beginnt um 15.00 Uhr."
+          ]
         },
         {
           "answers": [
             "seit"
           ],
           "label": "4",
-          "prompt": "Ich lerne ___ zwei Jahren Deutsch."
+          "prompt": "Ich lerne ___ zwei Jahren Deutsch.",
+          "alternatives": [
+            "Ich lerne seit zwei Jahren Deutsch."
+          ]
         },
         {
           "answers": [
             "zu"
           ],
           "label": "5",
-          "prompt": "Ich fahre ___ Claudia."
+          "prompt": "Ich fahre ___ Claudia.",
+          "alternatives": [
+            "Ich fahre zu Claudia."
+          ]
         },
         {
           "answers": [
             "von"
           ],
           "label": "6",
-          "prompt": "Die Vorwahl ___ Deutschland ist 0049."
+          "prompt": "Die Vorwahl ___ Deutschland ist 0049.",
+          "alternatives": [
+            "Die Vorwahl von Deutschland ist 0049."
+          ]
         },
         {
           "answers": [
             "Ohne"
           ],
           "label": "7",
-          "prompt": "___ Sonnenbrille fahre ich nie in den Urlaub."
+          "prompt": "___ Sonnenbrille fahre ich nie in den Urlaub.",
+          "alternatives": [
+            "Ohne Sonnenbrille fahre ich nie in den Urlaub."
+          ]
         }
       ]
     },
@@ -53823,49 +57620,71 @@ window.SPEKTRUM_BANKS={
             "Am schönsten"
           ],
           "label": "1",
-          "prompt": "Urlaub in den Bergen finde ich schöner. ___ finde ich Urlaub am Meer."
+          "prompt": "Urlaub in den Bergen finde ich schöner. ___ finde ich Urlaub am Meer.",
+          "alternatives": [
+            "Am schönsten finde ich Urlaub am Meer.",
+            "Urlaub in den Bergen finde ich schöner. Am schönsten finde ich Urlaub am Meer."
+          ]
         },
         {
           "answers": [
             "besser"
           ],
           "label": "2",
-          "prompt": "Der Wein schmeckt gut. Dieser Wein schmeckt ___."
+          "prompt": "Der Wein schmeckt gut. Dieser Wein schmeckt ___.",
+          "alternatives": [
+            "Dieser Wein schmeckt besser."
+          ]
         },
         {
           "answers": [
             "am besten"
           ],
           "label": "3",
-          "prompt": "Mir persönlich schmeckt dieser Wein hier ___. (gut, Superlativ)"
+          "prompt": "Mir persönlich schmeckt dieser Wein hier ___. (gut, Superlativ)",
+          "alternatives": [
+            "Mir persönlich schmeckt dieser Wein hier am besten."
+          ]
         },
         {
           "answers": [
             "mehr"
           ],
           "label": "4",
-          "prompt": "Klaus hat auf der Party viel gegessen. Otto hat noch ___ gegessen."
+          "prompt": "Klaus hat auf der Party viel gegessen. Otto hat noch ___ gegessen.",
+          "alternatives": [
+            "Otto hat noch mehr gegessen."
+          ]
         },
         {
           "answers": [
             "Am meisten"
           ],
           "label": "5",
-          "prompt": "___ hat Peter gegessen. (viel, Superlativ)"
+          "prompt": "___ hat Peter gegessen. (viel, Superlativ)",
+          "alternatives": [
+            "Am meisten hat Peter gegessen."
+          ]
         },
         {
           "answers": [
             "höher"
           ],
           "label": "6",
-          "prompt": "In Berlin sind die Wohnungsmieten hoch, in Frankfurt sind sie aber noch ___."
+          "prompt": "In Berlin sind die Wohnungsmieten hoch, in Frankfurt sind sie aber noch ___.",
+          "alternatives": [
+            "In Berlin sind die Wohnungsmieten hoch, in Frankfurt sind sie aber noch höher."
+          ]
         },
         {
           "answers": [
             "höchsten"
           ],
           "label": "7",
-          "prompt": "Die ___ Mieten zahlt man in München."
+          "prompt": "Die ___ Mieten zahlt man in München.",
+          "alternatives": [
+            "Die höchsten Mieten zahlt man in München."
+          ]
         }
       ]
     },
@@ -53876,56 +57695,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "lernt"
           ],
-          "prompt": "Um 9.30 Uhr ___ Peter für eine Prüfung."
+          "prompt": "Um 9.30 Uhr ___ Peter für eine Prüfung.",
+          "alternatives": [
+            "Um 9.30 Uhr lernt Peter für eine Prüfung."
+          ]
         },
         {
           "label": "b · 2",
           "answers": [
             "macht"
           ],
-          "prompt": "Um 10.00 Uhr ___ Vera Gymnastik."
+          "prompt": "Um 10.00 Uhr ___ Vera Gymnastik.",
+          "alternatives": [
+            "Um 10.00 Uhr macht Vera Gymnastik."
+          ]
         },
         {
           "label": "b · 3",
           "answers": [
             "fährt"
           ],
-          "prompt": "Um 10.15 Uhr ___ Konrad nach Köln."
+          "prompt": "Um 10.15 Uhr ___ Konrad nach Köln.",
+          "alternatives": [
+            "Um 10.15 Uhr fährt Konrad nach Köln."
+          ]
         },
         {
           "label": "b · 4",
           "answers": [
             "geht"
           ],
-          "prompt": "Um 10.30 Uhr ___ Max zum Arzt."
+          "prompt": "Um 10.30 Uhr ___ Max zum Arzt.",
+          "alternatives": [
+            "Um 10.30 Uhr geht Max zum Arzt."
+          ]
         },
         {
           "label": "b · 5",
           "answers": [
             "schreibt"
           ],
-          "prompt": "Um 10.45 Uhr ___ Olaf eine E-Mail."
+          "prompt": "Um 10.45 Uhr ___ Olaf eine E-Mail.",
+          "alternatives": [
+            "Um 10.45 Uhr schreibt Olaf eine E-Mail."
+          ]
         },
         {
           "label": "b · 6",
           "answers": [
             "telefoniert"
           ],
-          "prompt": "Um 11.00 Uhr ___ Otto mit Frau Köhler."
+          "prompt": "Um 11.00 Uhr ___ Otto mit Frau Köhler.",
+          "alternatives": [
+            "Um 11.00 Uhr telefoniert Otto mit Frau Köhler."
+          ]
         },
         {
           "label": "b · 7",
           "answers": [
             "hat"
           ],
-          "prompt": "Um 11.30 Uhr ___ der Chef eine Besprechung."
+          "prompt": "Um 11.30 Uhr ___ der Chef eine Besprechung.",
+          "alternatives": [
+            "Um 11.30 Uhr hat der Chef eine Besprechung."
+          ]
         },
         {
           "label": "b · 8",
           "answers": [
             "macht"
           ],
-          "prompt": "Um 12.00 Uhr ___ Roger Pause."
+          "prompt": "Um 12.00 Uhr ___ Roger Pause.",
+          "alternatives": [
+            "Um 12.00 Uhr macht Roger Pause."
+          ]
         }
       ]
     },
@@ -54000,7 +57843,14 @@ window.SPEKTRUM_BANKS={
             "08:00",
             "8 Uhr"
           ],
-          "prompt": "Ich gehe um ___ zum Arzt."
+          "prompt": "Ich gehe um ___ zum Arzt.",
+          "alternatives": [
+            "Ich gehe um 8.00 Uhr zum Arzt.",
+            "Ich gehe um 8:00 zum Arzt.",
+            "Ich gehe um 08:00 zum Arzt.",
+            "Ich gehe um 8 Uhr zum Arzt."
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "c · Uhr 2",
@@ -54008,7 +57858,12 @@ window.SPEKTRUM_BANKS={
             "11.30 Uhr",
             "11:30"
           ],
-          "prompt": "Die Besprechung beginnt um ___."
+          "prompt": "Die Besprechung beginnt um ___.",
+          "alternatives": [
+            "Die Besprechung beginnt um 11.30 Uhr.",
+            "Die Besprechung beginnt um 11:30."
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "c · Uhr 3",
@@ -54016,7 +57871,12 @@ window.SPEKTRUM_BANKS={
             "12.45 Uhr",
             "12:45"
           ],
-          "prompt": "Frau Müller macht um ___ Pause."
+          "prompt": "Frau Müller macht um ___ Pause.",
+          "alternatives": [
+            "Frau Müller macht um 12.45 Uhr Pause.",
+            "Frau Müller macht um 12:45 Pause."
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "c · Uhr 4",
@@ -54024,7 +57884,12 @@ window.SPEKTRUM_BANKS={
             "15.30 Uhr",
             "15:30"
           ],
-          "prompt": "Susi fährt um ___ nach Berlin."
+          "prompt": "Susi fährt um ___ nach Berlin.",
+          "alternatives": [
+            "Susi fährt um 15.30 Uhr nach Berlin.",
+            "Susi fährt um 15:30 nach Berlin."
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "c · Uhr 5",
@@ -54033,7 +57898,13 @@ window.SPEKTRUM_BANKS={
             "10:00",
             "10 Uhr"
           ],
-          "prompt": "Heute geht es nicht. Vielleicht morgen um ___?"
+          "prompt": "Heute geht es nicht. Vielleicht morgen um ___?",
+          "alternatives": [
+            "Vielleicht morgen um 10.00 Uhr?",
+            "Vielleicht morgen um 10:00?",
+            "Vielleicht morgen um 10 Uhr?"
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "c · Uhr 6",
@@ -54041,7 +57912,12 @@ window.SPEKTRUM_BANKS={
             "17.15 Uhr",
             "17:15"
           ],
-          "prompt": "Das Fußballspiel beginnt um ___."
+          "prompt": "Das Fußballspiel beginnt um ___.",
+          "alternatives": [
+            "Das Fußballspiel beginnt um 17.15 Uhr.",
+            "Das Fußballspiel beginnt um 17:15."
+          ],
+          "answerFormat": "time"
         }
       ]
     },
@@ -54060,7 +57936,10 @@ window.SPEKTRUM_BANKS={
             "Ich gehe um 11.30 Uhr ins Museum.",
             "Ich gehe um 11:30 Uhr ins Museum."
           ],
-          "prompt": "Antworten Sie mit der Uhrzeit: Museum · 11.30 Uhr."
+          "prompt": "Antworten Sie mit der Uhrzeit: Museum · 11.30 Uhr.",
+          "alternatives": [
+            "Um 11.30 Uhr gehe ich ins Museum."
+          ]
         },
         {
           "label": "Aufgabe 2 · Frage",
@@ -54075,7 +57954,10 @@ window.SPEKTRUM_BANKS={
             "Ich trinke um 14.15 Uhr Kaffee.",
             "Ich trinke um 14:15 Uhr Kaffee."
           ],
-          "prompt": "Antworten Sie mit der Uhrzeit: Kaffee · 14.15 Uhr."
+          "prompt": "Antworten Sie mit der Uhrzeit: Kaffee · 14.15 Uhr.",
+          "alternatives": [
+            "Um 14.15 Uhr trinke ich Kaffee."
+          ]
         },
         {
           "label": "Aufgabe 3 · Frage",
@@ -54090,7 +57972,11 @@ window.SPEKTRUM_BANKS={
             "Der Unterricht beginnt um 17.00 Uhr.",
             "Der Unterricht beginnt um 17 Uhr."
           ],
-          "prompt": "Antworten Sie mit der Uhrzeit: Unterricht · 17.00 Uhr."
+          "prompt": "Antworten Sie mit der Uhrzeit: Unterricht · 17.00 Uhr.",
+          "alternatives": [
+            "Um 17.00 Uhr beginnt der Unterricht.",
+            "Um 17 Uhr beginnt der Unterricht."
+          ]
         },
         {
           "label": "Aufgabe 4 · Frage",
@@ -54105,7 +57991,10 @@ window.SPEKTRUM_BANKS={
             "Die Pause ist um 18.30 Uhr.",
             "Die Pause ist um 18:30 Uhr."
           ],
-          "prompt": "Antworten Sie mit der Uhrzeit: Pause · 18.30 Uhr."
+          "prompt": "Antworten Sie mit der Uhrzeit: Pause · 18.30 Uhr.",
+          "alternatives": [
+            "Um 18.30 Uhr ist die Pause."
+          ]
         },
         {
           "label": "Aufgabe 5 · Frage",
@@ -54120,7 +58009,11 @@ window.SPEKTRUM_BANKS={
             "Ich spiele um 20.00 Uhr Fußball.",
             "Ich spiele um 20 Uhr Fußball."
           ],
-          "prompt": "Antworten Sie mit der Uhrzeit: Fußball · 20.00 Uhr."
+          "prompt": "Antworten Sie mit der Uhrzeit: Fußball · 20.00 Uhr.",
+          "alternatives": [
+            "Um 20.00 Uhr spiele ich Fußball.",
+            "Um 20 Uhr spiele ich Fußball."
+          ]
         }
       ]
     },
@@ -54145,7 +58038,11 @@ window.SPEKTRUM_BANKS={
             "16.30 Uhr",
             "16:30"
           ],
-          "prompt": "Wann fährt der Chef nach Berlin?"
+          "prompt": "Wann fährt der Chef nach Berlin?",
+          "alternatives": [
+            "Um 16.30 Uhr fährt der Chef nach Berlin."
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "b · 3",
@@ -54163,7 +58060,11 @@ window.SPEKTRUM_BANKS={
             "10.00 Uhr",
             "10 Uhr"
           ],
-          "prompt": "Wann beginnt die Videokonferenz?"
+          "prompt": "Wann beginnt die Videokonferenz?",
+          "alternatives": [
+            "Um 10.00 Uhr beginnt die Videokonferenz."
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "b · 5",
@@ -54172,7 +58073,11 @@ window.SPEKTRUM_BANKS={
             "18.30 Uhr",
             "18:30"
           ],
-          "prompt": "Wann beginnt der Unterricht?"
+          "prompt": "Wann beginnt der Unterricht?",
+          "alternatives": [
+            "Um 18.30 Uhr beginnt der Unterricht."
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "b · 6",
@@ -54192,7 +58097,11 @@ window.SPEKTRUM_BANKS={
             "16.30 Uhr",
             "16:30"
           ],
-          "prompt": "Wann ist das Fußballspiel zu Ende?"
+          "prompt": "Wann ist das Fußballspiel zu Ende?",
+          "alternatives": [
+            "Um 16.30 Uhr ist das Fußballspiel zu Ende."
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "c · 1 · Frage",
@@ -54240,7 +58149,10 @@ window.SPEKTRUM_BANKS={
             "vier Stunden",
             "4 Stunden"
           ],
-          "prompt": "Antworten Sie mit der Zeitangabe: für die Prüfung lernen · vier Stunden."
+          "prompt": "Antworten Sie mit der Zeitangabe: für die Prüfung lernen · vier Stunden.",
+          "alternatives": [
+            "Heute lerne ich vier Stunden."
+          ]
         },
         {
           "label": "c · 4 · Frage",
@@ -54271,7 +58183,8 @@ window.SPEKTRUM_BANKS={
             "bis 15.50 Uhr",
             "15.50 Uhr"
           ],
-          "prompt": "Antworten Sie mit der Zeitangabe: Präsentation · bis 15.50 Uhr."
+          "prompt": "Antworten Sie mit der Zeitangabe: Präsentation · bis 15.50 Uhr.",
+          "answerFormat": "time"
         }
       ]
     },
@@ -54282,7 +58195,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wir können am Freitag zusammen Hausaufgaben machen."
           ],
-          "prompt": "Bilden Sie einen Satz: wir · am Freitag · zusammen Hausaufgaben machen · können"
+          "prompt": "Bilden Sie einen Satz: wir · am Freitag · zusammen Hausaufgaben machen · können",
+          "alternatives": [
+            "Am Freitag können wir zusammen Hausaufgaben machen."
+          ]
         },
         {
           "label": "b · 2",
@@ -54303,7 +58219,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wir können am Samstag zusammen kochen."
           ],
-          "prompt": "Bilden Sie einen Satz: wir · am Samstag · zusammen kochen · können"
+          "prompt": "Bilden Sie einen Satz: wir · am Samstag · zusammen kochen · können",
+          "alternatives": [
+            "Am Samstag können wir zusammen kochen."
+          ]
         },
         {
           "label": "b · 5",
@@ -54345,7 +58264,11 @@ window.SPEKTRUM_BANKS={
             "Am Wochenende sehen sie 2,5 Stunden fern.",
             "Am Wochenende sehen sie 2 1/2 Stunden fern."
           ],
-          "prompt": "Bilden Sie einen Satz: fernsehen · am Wochenende · 2½ Stunden."
+          "prompt": "Bilden Sie einen Satz: fernsehen · am Wochenende · 2½ Stunden.",
+          "alternatives": [
+            "Sie sehen am Wochenende zweieinhalb Stunden fern.",
+            "Sie sehen am Wochenende 2 1/2 Stunden fern."
+          ]
         },
         {
           "label": "Satz 3",
@@ -54361,7 +58284,10 @@ window.SPEKTRUM_BANKS={
             "Am Wochenende treiben sie 45 Minuten Sport.",
             "Die Österreicher treiben am Wochenende 45 Minuten Sport."
           ],
-          "prompt": "Bilden Sie einen Satz: Sport treiben · am Wochenende · 45 Minuten."
+          "prompt": "Bilden Sie einen Satz: Sport treiben · am Wochenende · 45 Minuten.",
+          "alternatives": [
+            "Sie treiben am Wochenende 45 Minuten Sport."
+          ]
         },
         {
           "label": "Satz 5",
@@ -54371,7 +58297,13 @@ window.SPEKTRUM_BANKS={
             "Am Wochenende sprechen sie etwa zwei Stunden mit Freunden.",
             "Am Wochenende feiern sie etwa zwei Stunden Partys."
           ],
-          "prompt": "Bilden Sie einen Satz: mit Freunden sprechen · am Wochenende · etwa 2 Stunden."
+          "prompt": "Bilden Sie einen Satz: mit Freunden sprechen · am Wochenende · etwa 2 Stunden.",
+          "alternatives": [
+            "Sie sprechen am Wochenende etwa 2 Stunden mit Freunden.",
+            "Sie feiern am Wochenende etwa 2 Stunden Partys.",
+            "Sie sprechen am Wochenende etwa zwei Stunden mit Freunden.",
+            "Sie feiern am Wochenende etwa zwei Stunden Partys."
+          ]
         },
         {
           "label": "Satz 6",
@@ -54511,7 +58443,8 @@ window.SPEKTRUM_BANKS={
             "9:30",
             "09:30"
           ],
-          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: halb zehn."
+          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: halb zehn.",
+          "answerFormat": "time"
         },
         {
           "label": "Uhrzeit 2",
@@ -54519,7 +58452,8 @@ window.SPEKTRUM_BANKS={
             "14.23 Uhr",
             "14:23"
           ],
-          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: vierzehn Uhr dreiundzwanzig."
+          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: vierzehn Uhr dreiundzwanzig.",
+          "answerFormat": "time"
         },
         {
           "label": "Uhrzeit 3",
@@ -54527,7 +58461,8 @@ window.SPEKTRUM_BANKS={
             "11.45 Uhr",
             "11:45"
           ],
-          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: Viertel vor zwölf."
+          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: Viertel vor zwölf.",
+          "answerFormat": "time"
         },
         {
           "label": "Uhrzeit 4",
@@ -54536,7 +58471,8 @@ window.SPEKTRUM_BANKS={
             "9:10",
             "09:10"
           ],
-          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: zehn nach neun."
+          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: zehn nach neun.",
+          "answerFormat": "time"
         },
         {
           "label": "Uhrzeit 5",
@@ -54544,7 +58480,8 @@ window.SPEKTRUM_BANKS={
             "17.19 Uhr",
             "17:19"
           ],
-          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: siebzehn Uhr neunzehn."
+          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: siebzehn Uhr neunzehn.",
+          "answerFormat": "time"
         },
         {
           "label": "Uhrzeit 6",
@@ -54552,7 +58489,8 @@ window.SPEKTRUM_BANKS={
             "11.15 Uhr",
             "11:15"
           ],
-          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: Viertel nach elf."
+          "prompt": "Schreiben Sie die Uhrzeit in Ziffern: Viertel nach elf.",
+          "answerFormat": "time"
         }
       ]
     },
@@ -54617,7 +58555,11 @@ window.SPEKTRUM_BANKS={
             "Ich kann am Sonntag Tennis spielen.",
             "Ich kann am Samstag Tennis spielen."
           ],
-          "prompt": "Bilden Sie einen Satz: ich · am Sonntag · Tennis spielen · können"
+          "prompt": "Bilden Sie einen Satz: ich · am Sonntag · Tennis spielen · können",
+          "alternatives": [
+            "Am Sonntag kann ich Tennis spielen.",
+            "Am Samstag kann ich Tennis spielen."
+          ]
         },
         {
           "label": "Satz 2",
@@ -54645,14 +58587,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Du kannst jetzt Pause machen."
           ],
-          "prompt": "Bilden Sie einen Satz: du · jetzt · Pause machen · können"
+          "prompt": "Bilden Sie einen Satz: du · jetzt · Pause machen · können",
+          "alternatives": [
+            "Jetzt kannst du Pause machen."
+          ]
         },
         {
           "label": "Satz 6",
           "answers": [
             "Ihr könnt heute zwei Stunden fernsehen."
           ],
-          "prompt": "Bilden Sie einen Satz: ihr · heute · zwei Stunden · fernsehen · können"
+          "prompt": "Bilden Sie einen Satz: ihr · heute · zwei Stunden · fernsehen · können",
+          "alternatives": [
+            "Heute könnt ihr zwei Stunden fernsehen."
+          ]
         }
       ]
     },
@@ -54699,7 +58647,11 @@ window.SPEKTRUM_BANKS={
             "Er steht um 6.00 Uhr auf.",
             "Er steht um 6 Uhr auf."
           ],
-          "prompt": "Andreas ist Manager. Was macht sie oder er beruflich?"
+          "prompt": "Andreas ist Manager. Was macht sie oder er beruflich?",
+          "alternatives": [
+            "Um 6.00 Uhr steht er auf.",
+            "Um 6 Uhr steht er auf."
+          ]
         },
         {
           "label": "Satz 7",
@@ -54714,7 +58666,11 @@ window.SPEKTRUM_BANKS={
             "Sie beginnt um 8.00 Uhr mit der Arbeit.",
             "Sie beginnt um 8 Uhr mit der Arbeit."
           ],
-          "prompt": "Lydia ist Sekretärin. Was macht sie oder er beruflich?"
+          "prompt": "Lydia ist Sekretärin. Was macht sie oder er beruflich?",
+          "alternatives": [
+            "Um 8.00 Uhr beginnt sie mit der Arbeit.",
+            "Um 8 Uhr beginnt sie mit der Arbeit."
+          ]
         },
         {
           "label": "Satz 9",
@@ -54732,70 +58688,100 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "FRAU"
           ],
-          "prompt": "Ich möchte bitte ___ Ehrmann sprechen."
+          "prompt": "Ich möchte bitte ___ Ehrmann sprechen.",
+          "alternatives": [
+            "Ich möchte bitte FRAU Ehrmann sprechen."
+          ]
         },
         {
           "label": "Rätsel 2",
           "answers": [
             "DRINGEND"
           ],
-          "prompt": "Ist es ___?"
+          "prompt": "Ist es ___?",
+          "alternatives": [
+            "Ist es DRINGEND?"
+          ]
         },
         {
           "label": "Rätsel 3",
           "answers": [
             "PROJEKT"
           ],
-          "prompt": "Ja, ich möchte ein ___ präsentieren."
+          "prompt": "Ja, ich möchte ein ___ präsentieren.",
+          "alternatives": [
+            "Ja, ich möchte ein PROJEKT präsentieren."
+          ]
         },
         {
           "label": "Rätsel 4",
           "answers": [
             "BESPRECHUNG"
           ],
-          "prompt": "Frau Ehrmann hat gerade eine ___."
+          "prompt": "Frau Ehrmann hat gerade eine ___.",
+          "alternatives": [
+            "Frau Ehrmann hat gerade eine BESPRECHUNG."
+          ]
         },
         {
           "label": "Rätsel 5",
           "answers": [
             "AM"
           ],
-          "prompt": "Hat Frau Ehrmann ___ Nachmittag Zeit?"
+          "prompt": "Hat Frau Ehrmann ___ Nachmittag Zeit?",
+          "alternatives": [
+            "Hat Frau Ehrmann AM Nachmittag Zeit?"
+          ]
         },
         {
           "label": "Rätsel 6",
           "answers": [
             "BERICHT"
           ],
-          "prompt": "Dann schreibt Frau Ehrmann einen ___."
+          "prompt": "Dann schreibt Frau Ehrmann einen ___.",
+          "alternatives": [
+            "Dann schreibt Frau Ehrmann einen BERICHT."
+          ]
         },
         {
           "label": "Rätsel 7",
           "answers": [
             "LEIDER"
           ],
-          "prompt": "Sie können heute ___ nicht mit Frau Ehrmann sprechen."
+          "prompt": "Sie können heute ___ nicht mit Frau Ehrmann sprechen.",
+          "alternatives": [
+            "Sie können heute LEIDER nicht mit Frau Ehrmann sprechen."
+          ]
         },
         {
           "label": "Rätsel 8",
           "answers": [
             "DONNERSTAG"
           ],
-          "prompt": "Vielleicht ist es am ___ möglich."
+          "prompt": "Vielleicht ist es am ___ möglich.",
+          "alternatives": [
+            "Vielleicht ist es am DONNERSTAG möglich."
+          ]
         },
         {
           "label": "Rätsel 9",
           "answers": [
             "RUFE"
           ],
-          "prompt": "Dann ___ ich morgen wieder an."
+          "prompt": "Dann ___ ich morgen wieder an.",
+          "alternatives": [
+            "Dann RUFE ich morgen wieder an."
+          ]
         },
         {
           "label": "Rätsel 10",
           "answers": [
             "KONFERENZ"
           ],
-          "prompt": "Am Vormittag besucht Frau Ehrmann eine ___."
+          "prompt": "Am Vormittag besucht Frau Ehrmann eine ___.",
+          "alternatives": [
+            "Am Vormittag besucht Frau Ehrmann eine KONFERENZ."
+          ]
         },
         {
           "label": "Lösungswort",
@@ -55404,14 +59390,21 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich habe keine Gabel."
           ],
-          "prompt": "Verneinen Sie mit „haben“: Gabel."
+          "prompt": "Verneinen Sie mit „haben“: Gabel.",
+          "alternatives": [
+            "Es tut mir leid, ich habe keine Gabel.",
+            "Ich habe keine Gabel."
+          ]
         },
         {
           "label": "b · Satz 3",
           "answers": [
             "Ohne Gabel kann ich nicht essen."
           ],
-          "prompt": "Bilden Sie einen Satz mit „ohne“: Gabel · essen."
+          "prompt": "Bilden Sie einen Satz mit „ohne“: Gabel · essen.",
+          "alternatives": [
+            "Ich kann ohne Gabel nicht essen."
+          ]
         },
         {
           "label": "b · Satz 4",
@@ -55425,14 +59418,21 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich habe keinen Topf."
           ],
-          "prompt": "Verneinen Sie mit „haben“: Topf."
+          "prompt": "Verneinen Sie mit „haben“: Topf.",
+          "alternatives": [
+            "Es tut mir leid, ich habe keinen Topf.",
+            "Ich habe keinen Topf."
+          ]
         },
         {
           "label": "b · Satz 6",
           "answers": [
             "Ohne Topf kann ich nicht kochen."
           ],
-          "prompt": "Bilden Sie einen Satz mit „ohne“: Topf · kochen."
+          "prompt": "Bilden Sie einen Satz mit „ohne“: Topf · kochen.",
+          "alternatives": [
+            "Ich kann ohne Topf nicht kochen."
+          ]
         },
         {
           "label": "b · Satz 7",
@@ -55446,14 +59446,21 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich habe kein Glas."
           ],
-          "prompt": "Verneinen Sie mit „haben“: Glas."
+          "prompt": "Verneinen Sie mit „haben“: Glas.",
+          "alternatives": [
+            "Es tut mir leid, ich habe kein Glas.",
+            "Ich habe kein Glas."
+          ]
         },
         {
           "label": "b · Satz 9",
           "answers": [
             "Ohne Glas kann ich nicht trinken."
           ],
-          "prompt": "Bilden Sie einen Satz mit „ohne“: Glas · trinken."
+          "prompt": "Bilden Sie einen Satz mit „ohne“: Glas · trinken.",
+          "alternatives": [
+            "Ich kann ohne Glas nicht trinken."
+          ]
         },
         {
           "label": "b · Satz 10",
@@ -55467,14 +59474,21 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich habe keinen Löffel."
           ],
-          "prompt": "Verneinen Sie mit „haben“: Löffel."
+          "prompt": "Verneinen Sie mit „haben“: Löffel.",
+          "alternatives": [
+            "Es tut mir leid, ich habe keinen Löffel.",
+            "Ich habe keinen Löffel."
+          ]
         },
         {
           "label": "b · Satz 12",
           "answers": [
             "Ohne Löffel kann ich nicht essen."
           ],
-          "prompt": "Bilden Sie einen Satz mit „ohne“: Löffel · essen."
+          "prompt": "Bilden Sie einen Satz mit „ohne“: Löffel · essen.",
+          "alternatives": [
+            "Ich kann ohne Löffel nicht essen."
+          ]
         },
         {
           "label": "b · Satz 13",
@@ -55489,14 +59503,21 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich habe kein Salz."
           ],
-          "prompt": "Verneinen Sie mit „haben“: Salz."
+          "prompt": "Verneinen Sie mit „haben“: Salz.",
+          "alternatives": [
+            "Es tut mir leid, ich habe kein Salz.",
+            "Ich habe kein Salz."
+          ]
         },
         {
           "label": "b · Satz 15",
           "answers": [
             "Ohne Salz kann ich nicht kochen."
           ],
-          "prompt": "Bilden Sie einen Satz mit „ohne“: Salz · kochen."
+          "prompt": "Bilden Sie einen Satz mit „ohne“: Salz · kochen.",
+          "alternatives": [
+            "Ich kann ohne Salz nicht kochen."
+          ]
         },
         {
           "label": "b · Satz 16",
@@ -55510,14 +59531,21 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich habe keine Tasse."
           ],
-          "prompt": "Verneinen Sie mit „haben“: Tasse."
+          "prompt": "Verneinen Sie mit „haben“: Tasse.",
+          "alternatives": [
+            "Es tut mir leid, ich habe keine Tasse.",
+            "Ich habe keine Tasse."
+          ]
         },
         {
           "label": "b · Satz 18",
           "answers": [
             "Ohne Tasse kann ich nicht trinken."
           ],
-          "prompt": "Bilden Sie einen Satz mit „ohne“: Tasse · trinken."
+          "prompt": "Bilden Sie einen Satz mit „ohne“: Tasse · trinken.",
+          "alternatives": [
+            "Ich kann ohne Tasse nicht trinken."
+          ]
         }
       ]
     },
@@ -55528,84 +59556,120 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "deutsche"
           ],
-          "prompt": "Welche Gerichte aus Deutschland bieten die Restaurants an? ___ Gerichte."
+          "prompt": "Welche Gerichte aus Deutschland bieten die Restaurants an? ___ Gerichte.",
+          "alternatives": [
+            "Deutsche Gerichte."
+          ]
         },
         {
           "label": "a · Adjektiv 2",
           "answers": [
             "internationale"
           ],
-          "prompt": "Man kann aber auch ___ Gerichte aus anderen Ländern essen."
+          "prompt": "Man kann aber auch ___ Gerichte aus anderen Ländern essen.",
+          "alternatives": [
+            "Man kann aber auch internationale Gerichte aus anderen Ländern essen."
+          ]
         },
         {
           "label": "a · Adjektiv 3",
           "answers": [
             "italienische"
           ],
-          "prompt": "In Berlin findet man 190 ___ Restaurants. (Italien)"
+          "prompt": "In Berlin findet man 190 ___ Restaurants. (Italien)",
+          "alternatives": [
+            "In Berlin findet man 190 italienische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 4",
           "answers": [
             "französische"
           ],
-          "prompt": "64 ___ Restaurants. (Frankreich)"
+          "prompt": "64 ___ Restaurants. (Frankreich)",
+          "alternatives": [
+            "64 französische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 5",
           "answers": [
             "indische"
           ],
-          "prompt": "36 ___ Restaurants. (Indien)"
+          "prompt": "36 ___ Restaurants. (Indien)",
+          "alternatives": [
+            "36 indische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 6",
           "answers": [
             "spanische"
           ],
-          "prompt": "30 ___ Restaurants. (Spanien)"
+          "prompt": "30 ___ Restaurants. (Spanien)",
+          "alternatives": [
+            "30 spanische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 7",
           "answers": [
             "chinesische"
           ],
-          "prompt": "29 ___ Restaurants. (China)"
+          "prompt": "29 ___ Restaurants. (China)",
+          "alternatives": [
+            "29 chinesische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 8",
           "answers": [
             "griechische"
           ],
-          "prompt": "26 ___ Restaurants. (Griechenland)"
+          "prompt": "26 ___ Restaurants. (Griechenland)",
+          "alternatives": [
+            "26 griechische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 9",
           "answers": [
             "thailändische"
           ],
-          "prompt": "23 ___ Restaurants. (Thailand)"
+          "prompt": "23 ___ Restaurants. (Thailand)",
+          "alternatives": [
+            "23 thailändische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 10",
           "answers": [
             "mexikanische"
           ],
-          "prompt": "10 ___ Restaurants. (Mexiko)"
+          "prompt": "10 ___ Restaurants. (Mexiko)",
+          "alternatives": [
+            "10 mexikanische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 11",
           "answers": [
             "russische"
           ],
-          "prompt": "8 ___ Restaurants. (Russland)"
+          "prompt": "8 ___ Restaurants. (Russland)",
+          "alternatives": [
+            "8 russische Restaurants."
+          ]
         },
         {
           "label": "a · Adjektiv 12",
           "answers": [
             "interessante"
           ],
-          "prompt": "Auch für Feinschmecker gibt es in Deutschland ___ Angebote."
+          "prompt": "Auch für Feinschmecker gibt es in Deutschland ___ Angebote.",
+          "alternatives": [
+            "Auch für Feinschmecker gibt es in Deutschland interessante Angebote."
+          ]
         }
       ]
     },
@@ -55821,28 +59885,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Der Erfinder war der Konditor Paul Fürst."
           ],
-          "prompt": "Bilden Sie einen Satz: der Erfinder · der Konditor Paul Fürst · sein (Vergangenheit)"
+          "prompt": "Bilden Sie einen Satz: der Erfinder · der Konditor Paul Fürst · sein (Vergangenheit)",
+          "alternatives": [
+            "Der Konditor Paul Fürst war der Erfinder."
+          ]
         },
         {
           "label": "Satz 2",
           "answers": [
             "Die Kugel hat den Namen von Wolfgang Amadeus Mozart."
           ],
-          "prompt": "Bilden Sie einen Satz: die Kugel · den Namen von Wolfgang Amadeus Mozart · haben"
+          "prompt": "Bilden Sie einen Satz: die Kugel · den Namen von Wolfgang Amadeus Mozart · haben",
+          "alternatives": [
+            "Von Wolfgang Amadeus Mozart hat die Kugel ihren Namen."
+          ]
         },
         {
           "label": "Satz 3",
           "answers": [
             "Die Konditorei Fürst produziert die originalen Mozartkugeln mit der Hand."
           ],
-          "prompt": "Bilden Sie einen Satz: die Konditorei Fürst · die originalen Mozartkugeln · mit der Hand · produzieren"
+          "prompt": "Bilden Sie einen Satz: die Konditorei Fürst · die originalen Mozartkugeln · mit der Hand · produzieren",
+          "alternatives": [
+            "Mit der Hand produziert die Konditorei Fürst die originalen Mozartkugeln."
+          ]
         },
         {
           "label": "Satz 4",
           "answers": [
             "Man kann originale Mozartkugeln nur in wenigen Geschäften in Salzburg kaufen."
           ],
-          "prompt": "Bilden Sie einen Satz: man · originale Mozartkugeln · nur · in wenigen Geschäften · in Salzburg · kaufen können"
+          "prompt": "Bilden Sie einen Satz: man · originale Mozartkugeln · nur · in wenigen Geschäften · in Salzburg · kaufen können",
+          "alternatives": [
+            "Nur in wenigen Geschäften in Salzburg kann man originale Mozartkugeln kaufen."
+          ]
         }
       ]
     },
@@ -56439,28 +60515,40 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie hat um 7.30 Uhr gefrühstückt."
           ],
-          "prompt": "Schreiben Sie im Perfekt: Sie frühstückt um 7.30 Uhr."
+          "prompt": "Schreiben Sie im Perfekt: Sie frühstückt um 7.30 Uhr.",
+          "alternatives": [
+            "Um 7.30 Uhr hat sie gefrühstückt."
+          ]
         },
         {
           "label": "c · Perfekt 2",
           "answers": [
             "Danach hat sie Gymnastik gemacht."
           ],
-          "prompt": "Schreiben Sie im Perfekt: Danach macht sie Gymnastik."
+          "prompt": "Schreiben Sie im Perfekt: Danach macht sie Gymnastik.",
+          "alternatives": [
+            "Sie hat danach Gymnastik gemacht."
+          ]
         },
         {
           "label": "c · Perfekt 3",
           "answers": [
             "Um 8.00 Uhr ist Martina ins Büro gefahren."
           ],
-          "prompt": "Schreiben Sie im Perfekt: Um 8.00 Uhr fährt Martina ins Büro."
+          "prompt": "Schreiben Sie im Perfekt: Um 8.00 Uhr fährt Martina ins Büro.",
+          "alternatives": [
+            "Martina ist um 8.00 Uhr ins Büro gefahren."
+          ]
         },
         {
           "label": "c · Perfekt 4",
           "answers": [
             "Von 8.30 bis 12.00 Uhr hat sie gearbeitet."
           ],
-          "prompt": "Schreiben Sie im Perfekt: Von 8.30 bis 12.00 Uhr arbeitet sie."
+          "prompt": "Schreiben Sie im Perfekt: Von 8.30 bis 12.00 Uhr arbeitet sie.",
+          "alternatives": [
+            "Sie hat von 8.30 bis 12.00 Uhr gearbeitet."
+          ]
         },
         {
           "label": "c · Perfekt 5",
@@ -56509,7 +60597,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Danach ist sie mit Freunden in ein Restaurant gegangen."
           ],
-          "prompt": "Schreiben Sie im Perfekt: Danach geht sie mit Freunden in ein Restaurant."
+          "prompt": "Schreiben Sie im Perfekt: Danach geht sie mit Freunden in ein Restaurant.",
+          "alternatives": [
+            "Sie ist danach mit Freunden in ein Restaurant gegangen."
+          ]
         },
         {
           "label": "c · Perfekt 12",
@@ -56547,7 +60638,8 @@ window.SPEKTRUM_BANKS={
         {
           "label": "Frage 3",
           "answers": [
-            "Wann hast du Mittagspause gemacht?"
+            "Wann hast du Mittagspause gemacht?",
+            "Wann hast du eine Mittagspause gemacht?"
           ],
           "prompt": "Fragen Sie mit „wann“ im Perfekt: Mittagspause machen."
         },
@@ -56613,7 +60705,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Thomas lernt viel und er besucht alle Vorlesungen."
           ],
-          "prompt": "Verbinden Sie mit und: lernen · Thomas · viel + er · alle Vorlesungen · besuchen"
+          "prompt": "Verbinden Sie mit und: lernen · Thomas · viel + er · alle Vorlesungen · besuchen",
+          "alternatives": [
+            "Thomas lernt viel und besucht alle Vorlesungen."
+          ]
         },
         {
           "label": "b · Satz 2",
@@ -56627,14 +60722,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "André geht abends gern auf Partys und er schläft morgens lange."
           ],
-          "prompt": "Verbinden Sie mit und: Andre · abends · auf Partys · gern · gehen + schlafen · morgens · lange · er"
+          "prompt": "Verbinden Sie mit und: Andre · abends · auf Partys · gern · gehen + schlafen · morgens · lange · er",
+          "alternatives": [
+            "André geht abends gern auf Partys und schläft morgens lange."
+          ]
         },
         {
           "label": "b · Satz 4",
           "answers": [
             "Eva wohnt mit anderen Studenten zusammen und sie kocht gern für alle."
           ],
-          "prompt": "Verbinden Sie mit und: Eva · mit anderen Studenten · zusammen · wohnen + gern · sie · kochen · für alle"
+          "prompt": "Verbinden Sie mit und: Eva · mit anderen Studenten · zusammen · wohnen + gern · sie · kochen · für alle",
+          "alternatives": [
+            "Eva wohnt mit anderen Studenten zusammen und kocht gern für alle."
+          ]
         }
       ]
     },
@@ -56838,7 +60939,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich hatte keine Zeit."
           ],
-          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: keine Zeit."
+          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: keine Zeit.",
+          "alternatives": [
+            "Es tut mir leid, ich hatte keine Zeit.",
+            "Entschuldigung, ich hatte keine Zeit."
+          ]
         },
         {
           "label": "Dialog 2 · Frage",
@@ -56852,7 +60957,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich hatte kein Auto."
           ],
-          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: kein Auto."
+          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: kein Auto.",
+          "alternatives": [
+            "Es tut mir leid, ich hatte kein Auto.",
+            "Entschuldigung, ich hatte kein Auto."
+          ]
         },
         {
           "label": "Dialog 3 · Frage",
@@ -56866,7 +60975,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich war nicht im Supermarkt."
           ],
-          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: nicht im Supermarkt."
+          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: nicht im Supermarkt.",
+          "alternatives": [
+            "Es tut mir leid, ich war nicht im Supermarkt.",
+            "Entschuldigung, ich war nicht im Supermarkt."
+          ]
         },
         {
           "label": "Dialog 4 · Frage",
@@ -56880,7 +60993,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich hatte kein Geld."
           ],
-          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: kein Geld."
+          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: kein Geld.",
+          "alternatives": [
+            "Es tut mir leid, ich hatte kein Geld.",
+            "Entschuldigung, ich hatte kein Geld."
+          ]
         },
         {
           "label": "Dialog 5 · Frage",
@@ -56894,7 +61011,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich war nicht im Büro."
           ],
-          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: nicht im Büro."
+          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: nicht im Büro.",
+          "alternatives": [
+            "Es tut mir leid, ich war nicht im Büro.",
+            "Entschuldigung, ich war nicht im Büro."
+          ]
         },
         {
           "label": "Dialog 6 · Frage",
@@ -56908,7 +61029,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, ich war zu müde."
           ],
-          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: zu müde."
+          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: zu müde.",
+          "alternatives": [
+            "Es tut mir leid, ich war zu müde.",
+            "Entschuldigung, ich war zu müde."
+          ]
         },
         {
           "label": "Dialog 7 · Frage",
@@ -56922,7 +61047,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Tut mir leid, der Krimi war langweilig."
           ],
-          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: der Krimi war langweilig."
+          "prompt": "Entschuldigen Sie sich und nennen Sie den Grund: der Krimi war langweilig.",
+          "alternatives": [
+            "Es tut mir leid, der Krimi war langweilig.",
+            "Entschuldigung, der Krimi war langweilig."
+          ]
         }
       ]
     },
@@ -57001,7 +61130,10 @@ window.SPEKTRUM_BANKS={
             "Die Zimmersuche war Wahnsinn!",
             "Die Zimmersuche war schrecklich!"
           ],
-          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die Zimmersuche ___"
+          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die Zimmersuche ___",
+          "alternatives": [
+            "Die Zimmersuche war furchtbar."
+          ]
         },
         {
           "label": "Satz 2",
@@ -57009,7 +61141,10 @@ window.SPEKTRUM_BANKS={
             "Die Partys waren toll.",
             "Die Partys waren schön."
           ],
-          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die Partys ___"
+          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die Partys ___",
+          "alternatives": [
+            "Die Partys waren super."
+          ]
         },
         {
           "label": "Satz 3",
@@ -57017,28 +61152,40 @@ window.SPEKTRUM_BANKS={
             "Das Studium war nicht so interessant.",
             "Das Studium war langweilig."
           ],
-          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Das Studium ___"
+          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Das Studium ___",
+          "alternatives": [
+            "Das Studium war uninteressant."
+          ]
         },
         {
           "label": "Satz 4",
           "answers": [
             "Die Diskussionen waren zu abstrakt."
           ],
-          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die Diskussionen ___"
+          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die Diskussionen ___",
+          "alternatives": [
+            "Die Diskussionen waren allzu abstrakt."
+          ]
         },
         {
           "label": "Satz 5",
           "answers": [
             "Die Bücher waren langweilig."
           ],
-          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die Bücher ___"
+          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die Bücher ___",
+          "alternatives": [
+            "Die Bücher waren nicht interessant."
+          ]
         },
         {
           "label": "Satz 6",
           "answers": [
             "Der Kontakt mit den Professoren war unpersönlich."
           ],
-          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Der Kontakt mit den Professoren ___"
+          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Der Kontakt mit den Professoren ___",
+          "alternatives": [
+            "Der Kontakt zu den Professoren war unpersönlich."
+          ]
         },
         {
           "label": "Satz 7",
@@ -57046,7 +61193,10 @@ window.SPEKTRUM_BANKS={
             "Das Essen in der Mensa war lecker.",
             "Das Essen in der Mensa war gut."
           ],
-          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Das Essen in der Mensa ___"
+          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Das Essen in der Mensa ___",
+          "alternatives": [
+            "Das Mensaessen war lecker."
+          ]
         },
         {
           "label": "Satz 8",
@@ -57054,7 +61204,10 @@ window.SPEKTRUM_BANKS={
             "Die technischen Geräte waren neu.",
             "Die technischen Geräte waren modern."
           ],
-          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die technischen Geräte ___"
+          "prompt": "Wie war das Studium? Ergänzen Sie nach dem Bild: Die technischen Geräte ___",
+          "alternatives": [
+            "Die technischen Geräte waren ganz neu."
+          ]
         }
       ]
     },
@@ -57160,105 +61313,153 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Das ist Franz."
           ],
-          "prompt": "Stellen Sie Franz mit Namen vor."
+          "prompt": "Stellen Sie Franz mit Namen vor.",
+          "alternatives": [
+            "Er heißt Franz.",
+            "Sein Name ist Franz."
+          ]
         },
         {
           "label": "Franz 2",
           "answers": [
             "Er kommt aus Deutschland."
           ],
-          "prompt": "Woher kommt die Person oder Gruppe „Franz“?"
+          "prompt": "Woher kommt Franz? Bilden Sie einen Satz.",
+          "alternatives": [
+            "Franz kommt aus Deutschland."
+          ]
         },
         {
           "label": "Franz 3",
           "answers": [
             "Er wohnt in München."
           ],
-          "prompt": "Wo wohnt Franz? Bilden Sie einen Satz."
+          "prompt": "Wo wohnt Franz? Bilden Sie einen Satz.",
+          "alternatives": [
+            "Franz wohnt in München."
+          ]
         },
         {
           "label": "Franz 4",
           "answers": [
             "Er spricht Deutsch."
           ],
-          "prompt": "Welche Sprachen spricht Franz? Bilden Sie einen Satz."
+          "prompt": "Welche Sprachen spricht Franz? Bilden Sie einen Satz.",
+          "alternatives": [
+            "Franz spricht Deutsch."
+          ]
         },
         {
           "label": "Franz 5",
           "answers": [
             "Er spielt gern Fußball."
           ],
-          "prompt": "Was macht Franz gern? Bilden Sie einen Satz."
+          "prompt": "Was macht Franz gern? Bilden Sie einen Satz.",
+          "alternatives": [
+            "Franz spielt gern Fußball."
+          ]
         },
         {
           "label": "Martina 1",
           "answers": [
             "Das ist Martina."
           ],
-          "prompt": "Stellen Sie Martina mit Namen vor."
+          "prompt": "Stellen Sie Martina mit Namen vor.",
+          "alternatives": [
+            "Sie heißt Martina.",
+            "Ihr Name ist Martina."
+          ]
         },
         {
           "label": "Martina 2",
           "answers": [
             "Sie kommt aus der Schweiz."
           ],
-          "prompt": "Woher kommt die Person oder Gruppe „Martina“?"
+          "prompt": "Woher kommt Martina? Bilden Sie einen Satz.",
+          "alternatives": [
+            "Martina kommt aus der Schweiz."
+          ]
         },
         {
           "label": "Martina 3",
           "answers": [
             "Sie wohnt in Bern."
           ],
-          "prompt": "Wo wohnt Martina? Bilden Sie einen Satz."
+          "prompt": "Wo wohnt Martina? Bilden Sie einen Satz.",
+          "alternatives": [
+            "Martina wohnt in Bern."
+          ]
         },
         {
           "label": "Martina 4",
           "answers": [
             "Sie spricht Deutsch und Französisch."
           ],
-          "prompt": "Welche Sprachen spricht Martina? Bilden Sie einen Satz."
+          "prompt": "Welche Sprachen spricht Martina? Bilden Sie einen Satz.",
+          "alternatives": [
+            "Martina spricht Deutsch und Französisch.",
+            "Sie spricht Französisch und Deutsch."
+          ]
         },
         {
           "label": "Martina 5",
           "answers": [
             "Sie lernt gern Sprachen."
           ],
-          "prompt": "Was macht Martina gern? Bilden Sie einen Satz."
+          "prompt": "Was macht Martina gern? Bilden Sie einen Satz.",
+          "alternatives": [
+            "Martina lernt gern Sprachen."
+          ]
         },
         {
           "label": "Lars, Rasmus und Johan 1",
           "answers": [
             "Das sind Lars, Rasmus und Johan."
           ],
-          "prompt": "Stellen Sie Lars, Rasmus und Johan mit Namen vor."
+          "prompt": "Stellen Sie Lars, Rasmus und Johan mit Namen vor.",
+          "alternatives": [
+            "Sie heißen Lars, Rasmus und Johan."
+          ]
         },
         {
           "label": "Lars, Rasmus und Johan 2",
           "answers": [
             "Sie kommen aus Dänemark."
           ],
-          "prompt": "Woher kommt die Person oder Gruppe „Lars, Rasmus und Johan“?"
+          "prompt": "Woher kommen Lars, Rasmus und Johan?",
+          "alternatives": [
+            "Lars, Rasmus und Johan kommen aus Dänemark."
+          ]
         },
         {
           "label": "Lars, Rasmus und Johan 3",
           "answers": [
             "Sie wohnen in Kopenhagen."
           ],
-          "prompt": "Wo wohnen Lars, Rasmus und Johan?"
+          "prompt": "Wo wohnen Lars, Rasmus und Johan?",
+          "alternatives": [
+            "Lars, Rasmus und Johan wohnen in Kopenhagen."
+          ]
         },
         {
           "label": "Lars, Rasmus und Johan 4",
           "answers": [
             "Sie sprechen Dänisch, Schwedisch und Englisch."
           ],
-          "prompt": "Welche Sprachen sprechen Lars, Rasmus und Johan?"
+          "prompt": "Welche Sprachen sprechen Lars, Rasmus und Johan?",
+          "alternatives": [
+            "Lars, Rasmus und Johan sprechen Dänisch, Schwedisch und Englisch."
+          ]
         },
         {
           "label": "Lars, Rasmus und Johan 5",
           "answers": [
             "Sie spielen gern Jazz."
           ],
-          "prompt": "Was machen Lars, Rasmus und Johan gern?"
+          "prompt": "Was machen Lars, Rasmus und Johan gern?",
+          "alternatives": [
+            "Lars, Rasmus und Johan spielen gern Jazz."
+          ]
         }
       ]
     },
@@ -57537,7 +61738,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "0049",
             "+49"
-          ]
+          ],
+          "answerFormat": "phone"
         },
         {
           "label": "a · Österreich: Fläche",
@@ -57589,7 +61791,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "0043",
             "+43"
-          ]
+          ],
+          "answerFormat": "phone"
         },
         {
           "label": "a · Schweiz: Fläche",
@@ -57640,7 +61843,8 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "0041",
             "+41"
-          ]
+          ],
+          "answerFormat": "phone"
         }
       ]
     },
@@ -57651,35 +61855,53 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Christoph Waltz ist Schauspieler."
           ],
-          "prompt": "Christoph Waltz: Beruf. Schreiben Sie einen Satz."
+          "prompt": "Christoph Waltz: Beruf. Schreiben Sie einen Satz.",
+          "alternatives": [
+            "Christoph Waltz ist von Beruf Schauspieler."
+          ]
         },
         {
           "label": "a · Satz 2",
           "answers": [
             "Er kommt aus Österreich."
           ],
-          "prompt": "Christoph Waltz: Herkunft. Schreiben Sie einen Satz."
+          "prompt": "Christoph Waltz: Herkunft. Schreiben Sie einen Satz.",
+          "alternatives": [
+            "Christoph Waltz kommt aus Österreich.",
+            "Er stammt aus Österreich."
+          ]
         },
         {
           "label": "a · Satz 3",
           "answers": [
             "Er wohnt heute in Los Angeles und Berlin."
           ],
-          "prompt": "Christoph Waltz: Wohnorte heute. Schreiben Sie einen Satz."
+          "prompt": "Christoph Waltz: Wohnorte heute. Schreiben Sie einen Satz.",
+          "alternatives": [
+            "Heute wohnt er in Los Angeles und Berlin.",
+            "Heute lebt er in Los Angeles und Berlin.",
+            "Christoph Waltz wohnt heute in Berlin und Los Angeles."
+          ]
         },
         {
           "label": "a · Satz 4",
           "answers": [
             "Er ist Oscar- und Golden-Globe-Preisträger."
           ],
-          "prompt": "Christoph Waltz: Auszeichnungen. Schreiben Sie einen Satz."
+          "prompt": "Christoph Waltz: Auszeichnungen. Schreiben Sie einen Satz.",
+          "alternatives": [
+            "Er hat einen Oscar und einen Golden Globe gewonnen."
+          ]
         },
         {
           "label": "a · Satz 5",
           "answers": [
             "Er arbeitet mit Quentin Tarantino."
           ],
-          "prompt": "Christoph Waltz: Zusammenarbeit mit einem Regisseur. Schreiben Sie einen Satz."
+          "prompt": "Christoph Waltz: Zusammenarbeit mit einem Regisseur. Schreiben Sie einen Satz.",
+          "alternatives": [
+            "Er arbeitet mit Quentin Tarantino zusammen."
+          ]
         },
         {
           "label": "a · Satz 6",
@@ -57694,7 +61916,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Er ist verheiratet."
           ],
-          "prompt": "Christoph Waltz: Familienstand. Schreiben Sie einen Satz."
+          "prompt": "Christoph Waltz: Familienstand. Schreiben Sie einen Satz.",
+          "alternatives": [
+            "Christoph Waltz ist verheiratet."
+          ]
         }
       ]
     },
@@ -57769,35 +61994,52 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Annett Louisan ist Sängerin."
           ],
-          "prompt": "Welchen Beruf hat Annett Louisan?"
+          "prompt": "Welchen Beruf hat Annett Louisan?",
+          "alternatives": [
+            "Annett Louisan ist von Beruf Sängerin."
+          ]
         },
         {
           "label": "Satz 2",
           "answers": [
             "Sie singt deutsche Lieder und Chansons."
           ],
-          "prompt": "Was singt sie?"
+          "prompt": "Was singt sie?",
+          "alternatives": [
+            "Sie singt Chansons und deutsche Lieder."
+          ]
         },
         {
           "label": "Satz 3",
           "answers": [
             "Sie lebt heute in Hamburg."
           ],
-          "prompt": "Wo lebt sie heute?"
+          "prompt": "Wo lebt sie heute?",
+          "alternatives": [
+            "Heute lebt sie in Hamburg.",
+            "Heute wohnt sie in Hamburg.",
+            "Annett Louisan lebt heute in Hamburg."
+          ]
         },
         {
           "label": "Satz 4",
           "answers": [
             "Sie ist verheiratet."
           ],
-          "prompt": "Wie ist ihr Familienstand?"
+          "prompt": "Wie ist ihr Familienstand?",
+          "alternatives": [
+            "Annett Louisan ist verheiratet."
+          ]
         },
         {
           "label": "Satz 5",
           "answers": [
             "Ihre CDs haben großen Erfolg."
           ],
-          "prompt": "Wie erfolgreich sind ihre CDs?"
+          "prompt": "Wie erfolgreich sind ihre CDs?",
+          "alternatives": [
+            "Ihre CDs sind sehr erfolgreich."
+          ]
         }
       ]
     },
@@ -58322,6 +62564,14 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Internetverbindung",
             "g"
+          ],
+          "matchLetters": [
+            "g",
+            "d"
+          ],
+          "alternatives": [
+            "d",
+            "Internetproblem"
           ]
         },
         {
@@ -58329,6 +62579,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Arbeitsatmosphäre",
             "i"
+          ],
+          "matchLetters": [
+            "i",
+            "b",
+            "e",
+            "k"
+          ],
+          "alternatives": [
+            "b",
+            "Arbeitsmöglichkeiten",
+            "e",
+            "Arbeitsraum",
+            "k",
+            "Arbeitspartner"
           ]
         },
         {
@@ -58338,6 +62602,15 @@ window.SPEKTRUM_BANKS={
             "Flugverbindung",
             "a",
             "g"
+          ],
+          "matchLetters": [
+            "a",
+            "g",
+            "h"
+          ],
+          "alternatives": [
+            "h",
+            "Flugnummer"
           ]
         },
         {
@@ -58345,6 +62618,14 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Besprechungsraum",
             "e"
+          ],
+          "matchLetters": [
+            "e",
+            "i"
+          ],
+          "alternatives": [
+            "i",
+            "Besprechungsatmosphäre"
           ]
         },
         {
@@ -58352,6 +62633,17 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Geschäftspartner",
             "k"
+          ],
+          "matchLetters": [
+            "k",
+            "g",
+            "e"
+          ],
+          "alternatives": [
+            "g",
+            "Geschäftsverbindung",
+            "e",
+            "Geschäftsraum"
           ]
         },
         {
@@ -58359,6 +62651,17 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Kühlschrank",
             "c"
+          ],
+          "matchLetters": [
+            "c",
+            "e",
+            "f"
+          ],
+          "alternatives": [
+            "e",
+            "Kühlraum",
+            "f",
+            "Kühlmaschine"
           ]
         },
         {
@@ -58373,6 +62676,14 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Geschirrspüler",
             "j"
+          ],
+          "matchLetters": [
+            "j",
+            "c"
+          ],
+          "alternatives": [
+            "c",
+            "Geschirrschrank"
           ]
         },
         {
@@ -58380,6 +62691,14 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Waschmaschine",
             "f"
+          ],
+          "matchLetters": [
+            "f",
+            "e"
+          ],
+          "alternatives": [
+            "e",
+            "Waschraum"
           ]
         },
         {
@@ -58387,6 +62706,17 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Computerproblem",
             "d"
+          ],
+          "matchLetters": [
+            "d",
+            "e",
+            "c"
+          ],
+          "alternatives": [
+            "e",
+            "Computerraum",
+            "c",
+            "Computerschrank"
           ]
         }
       ]
@@ -58521,7 +62851,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Er kann heute nicht spielen."
           ],
-          "prompt": "Bilden Sie den Satz: er · heute nicht spielen können."
+          "prompt": "Bilden Sie den Satz: er · heute nicht spielen können.",
+          "alternatives": [
+            "Heute kann er nicht spielen."
+          ]
         },
         {
           "label": "a · Satz 10",
@@ -58616,35 +62949,50 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Nehmen"
           ],
-          "prompt": "___ Sie Platz."
+          "prompt": "___ Sie Platz.",
+          "alternatives": [
+            "Nehmen Sie Platz."
+          ]
         },
         {
           "label": "a · Verb 2",
           "answers": [
             "Bleiben"
           ],
-          "prompt": "___ Sie zwei oder drei Tage zu Hause."
+          "prompt": "___ Sie zwei oder drei Tage zu Hause.",
+          "alternatives": [
+            "Bleiben Sie zwei oder drei Tage zu Hause."
+          ]
         },
         {
           "label": "a · Verb 3",
           "answers": [
             "Trinken"
           ],
-          "prompt": "___ Sie viel Wasser."
+          "prompt": "___ Sie viel Wasser.",
+          "alternatives": [
+            "Trinken Sie viel Wasser."
+          ]
         },
         {
           "label": "a · Verb 4",
           "answers": [
             "Essen"
           ],
-          "prompt": "___ Sie Obst und Gemüse."
+          "prompt": "___ Sie Obst und Gemüse.",
+          "alternatives": [
+            "Essen Sie Obst und Gemüse."
+          ]
         },
         {
           "label": "a · Verb 5",
           "answers": [
             "Schlafen"
           ],
-          "prompt": "___ Sie viel."
+          "prompt": "___ Sie viel.",
+          "alternatives": [
+            "Schlafen Sie viel."
+          ]
         },
         {
           "label": "a · Verbposition",
@@ -58701,14 +63049,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Trink heißen Tee mit Honig."
           ],
-          "prompt": "Formulieren Sie den Rat (du): heißen Tee mit Honig trinken."
+          "prompt": "Formulieren Sie den Rat (du): heißen Tee mit Honig trinken.",
+          "alternatives": [
+            "Trinke heißen Tee mit Honig."
+          ]
         },
         {
           "label": "d · du 2",
           "answers": [
             "Treib keinen Sport."
           ],
-          "prompt": "Formulieren Sie den Rat (du): keinen Sport treiben."
+          "prompt": "Formulieren Sie den Rat (du): keinen Sport treiben.",
+          "alternatives": [
+            "Treibe keinen Sport."
+          ]
         },
         {
           "label": "d · du 3",
@@ -58729,7 +63083,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Rauch nicht."
           ],
-          "prompt": "Formulieren Sie den Rat (du): nicht rauchen."
+          "prompt": "Formulieren Sie den Rat (du): nicht rauchen.",
+          "alternatives": [
+            "Rauche nicht."
+          ]
         },
         {
           "label": "d · du 6",
@@ -59147,14 +63504,20 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Trink heiße Milch mit Honig."
           ],
-          "prompt": "Geben Sie Otto einen Rat mit du: heiße Milch mit Honig trinken."
+          "prompt": "Geben Sie Otto einen Rat mit du: heiße Milch mit Honig trinken.",
+          "alternatives": [
+            "Trinke heiße Milch mit Honig."
+          ]
         },
         {
           "label": "a · du 3",
           "answers": [
             "Trag immer eine Mütze."
           ],
-          "prompt": "Geben Sie Otto einen Rat mit du: immer eine Mütze tragen."
+          "prompt": "Geben Sie Otto einen Rat mit du: immer eine Mütze tragen.",
+          "alternatives": [
+            "Trage immer eine Mütze."
+          ]
         },
         {
           "label": "a · du 4",
@@ -59168,7 +63531,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Geh ins Bett."
           ],
-          "prompt": "Geben Sie Otto einen Rat mit du: ins Bett gehen."
+          "prompt": "Geben Sie Otto einen Rat mit du: ins Bett gehen.",
+          "alternatives": [
+            "Gehe ins Bett."
+          ]
         },
         {
           "label": "c · ihr 1",
@@ -59367,7 +63733,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wir sollen heute länger arbeiten."
           ],
-          "prompt": "Bilden Sie einen Satz mit sollen: wir • heute länger arbeiten"
+          "prompt": "Bilden Sie einen Satz mit sollen: wir • heute länger arbeiten",
+          "alternatives": [
+            "Heute sollen wir länger arbeiten."
+          ]
         },
         {
           "label": "Satz 3",
@@ -59546,133 +63915,190 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "studieren"
           ],
-          "prompt": "Ich soll mehr ___ …"
+          "prompt": "Ich soll mehr ___ …",
+          "alternatives": [
+            "Ich soll mehr studieren"
+          ]
         },
         {
           "label": "b1 · 2",
           "answers": [
             "ausgehen"
           ],
-          "prompt": "… und weniger ___."
+          "prompt": "… und weniger ___.",
+          "alternatives": [
+            "Und weniger ausgehen."
+          ]
         },
         {
           "label": "b1 · 3",
           "answers": [
             "muss"
           ],
-          "prompt": "Aber ein bisschen Spaß ___ sein."
+          "prompt": "Aber ein bisschen Spaß ___ sein.",
+          "alternatives": [
+            "Aber ein bisschen Spaß muss sein."
+          ]
         },
         {
           "label": "b1 · 4",
           "answers": [
             "ist"
           ],
-          "prompt": "Es ___ nachts sehr laut."
+          "prompt": "Es ___ nachts sehr laut.",
+          "alternatives": [
+            "Es ist nachts sehr laut."
+          ]
         },
         {
           "label": "b1 · 5",
           "answers": [
             "stört"
           ],
-          "prompt": "Aber das ___ mich nicht."
+          "prompt": "Aber das ___ mich nicht.",
+          "alternatives": [
+            "Aber das stört mich nicht."
+          ]
         },
         {
           "label": "b1 · 6",
           "answers": [
             "sind"
           ],
-          "prompt": "Die Wohnungen in Leipzig ___ preiswerter als in anderen Städten."
+          "prompt": "Die Wohnungen in Leipzig ___ preiswerter als in anderen Städten.",
+          "alternatives": [
+            "Die Wohnungen in Leipzig sind preiswerter als in anderen Städten."
+          ]
         },
         {
           "label": "b2 · 1",
           "answers": [
             "fahre"
           ],
-          "prompt": "Ich ___ die Kinder jeden Morgen mit dem Auto zur Schule."
+          "prompt": "Ich ___ die Kinder jeden Morgen mit dem Auto zur Schule.",
+          "alternatives": [
+            "Ich fahre die Kinder jeden Morgen mit dem Auto zur Schule."
+          ]
         },
         {
           "label": "b2 · 2",
           "answers": [
             "finde"
           ],
-          "prompt": "Das ___ ich etwas stressig."
+          "prompt": "Das ___ ich etwas stressig.",
+          "alternatives": [
+            "Das finde ich etwas stressig."
+          ]
         },
         {
           "label": "b2 · 3",
           "answers": [
             "stehe"
           ],
-          "prompt": "Ich ___ oft im Stau."
+          "prompt": "Ich ___ oft im Stau.",
+          "alternatives": [
+            "Ich stehe oft im Stau."
+          ]
         },
         {
           "label": "b2 · 4",
           "answers": [
             "haben"
           ],
-          "prompt": "Am Wochenende ___ wir hier absolute Ruhe."
+          "prompt": "Am Wochenende ___ wir hier absolute Ruhe.",
+          "alternatives": [
+            "Am Wochenende haben wir hier absolute Ruhe."
+          ]
         },
         {
           "label": "b2 · 5",
           "answers": [
             "arbeite"
           ],
-          "prompt": "Ich ___ viel im Garten."
+          "prompt": "Ich ___ viel im Garten.",
+          "alternatives": [
+            "Ich arbeite viel im Garten."
+          ]
         },
         {
           "label": "b2 · 6",
           "answers": [
             "mag"
           ],
-          "prompt": "Ich ___ meine Blumen und die Pflanzen."
+          "prompt": "Ich ___ meine Blumen und die Pflanzen.",
+          "alternatives": [
+            "Ich mag meine Blumen und die Pflanzen."
+          ]
         },
         {
           "label": "c · 1",
           "answers": [
             "Hochhaus"
           ],
-          "prompt": "Ich wohne in einem ___ am Stadtrand."
+          "prompt": "Ich wohne in einem ___ am Stadtrand.",
+          "alternatives": [
+            "Ich wohne in einem Hochhaus am Stadtrand."
+          ]
         },
         {
           "label": "c · 2",
           "answers": [
             "Etage"
           ],
-          "prompt": "Meine Wohnung liegt in der 17. ___."
+          "prompt": "Meine Wohnung liegt in der 17. ___.",
+          "alternatives": [
+            "Meine Wohnung liegt in der 17. Etage."
+          ]
         },
         {
           "label": "c · 3",
           "answers": [
             "Fahrstuhl"
           ],
-          "prompt": "Manchmal geht der ___ nicht."
+          "prompt": "Manchmal geht der ___ nicht.",
+          "alternatives": [
+            "Manchmal geht der Fahrstuhl nicht."
+          ]
         },
         {
           "label": "c · 4",
           "answers": [
             "Treppe"
           ],
-          "prompt": "Dann muss ich die ___ nehmen."
+          "prompt": "Dann muss ich die ___ nehmen.",
+          "alternatives": [
+            "Dann muss ich die Treppe nehmen."
+          ]
         },
         {
           "label": "c · 5",
           "answers": [
             "Lärm"
           ],
-          "prompt": "Meine Nachbarn machen viel ___."
+          "prompt": "Meine Nachbarn machen viel ___.",
+          "alternatives": [
+            "Meine Nachbarn machen viel Lärm."
+          ]
         },
         {
           "label": "c · 6",
           "answers": [
             "Gegend"
           ],
-          "prompt": "In unserer ___ gibt es viele Hochhäuser."
+          "prompt": "In unserer ___ gibt es viele Hochhäuser.",
+          "alternatives": [
+            "In unserer Gegend gibt es viele Hochhäuser."
+          ]
         },
         {
           "label": "c · 7",
           "answers": [
             "Supermarkt"
           ],
-          "prompt": "Aber es gibt nur einen ___."
+          "prompt": "Aber es gibt nur einen ___.",
+          "alternatives": [
+            "Aber es gibt nur einen Supermarkt."
+          ]
         }
       ]
     },
@@ -59771,70 +64197,100 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "du"
           ],
-          "prompt": "Kommst ___ mit ins Kino?"
+          "prompt": "Kommst ___ mit ins Kino?",
+          "alternatives": [
+            "Kommst du mit ins Kino?"
+          ]
         },
         {
           "label": "Dialog 1 · Pronomen 2",
           "answers": [
             "ich"
           ],
-          "prompt": "Nein, ___ muss noch Staub saugen."
+          "prompt": "Nein, ___ muss noch Staub saugen.",
+          "alternatives": [
+            "Nein, ich muss noch Staub saugen."
+          ]
         },
         {
           "label": "Dialog 1 · Pronomen 3",
           "answers": [
             "ich"
           ],
-          "prompt": "Soll ___ dir helfen?"
+          "prompt": "Soll ___ dir helfen?",
+          "alternatives": [
+            "Soll ich dir helfen?"
+          ]
         },
         {
           "label": "Dialog 1 · Pronomen 4",
           "answers": [
             "dir"
           ],
-          "prompt": "Soll ich ___ helfen?"
+          "prompt": "Soll ich ___ helfen?",
+          "alternatives": [
+            "Soll ich dir helfen?"
+          ]
         },
         {
           "label": "Dialog 2 · Pronomen 1",
           "answers": [
             "du"
           ],
-          "prompt": "Kommst ___ mit ins Kino?"
+          "prompt": "Kommst ___ mit ins Kino?",
+          "alternatives": [
+            "Kommst du mit ins Kino?"
+          ]
         },
         {
           "label": "Dialog 2 · Pronomen 2",
           "answers": [
             "ich"
           ],
-          "prompt": "Nein, ___ muss noch Staub saugen."
+          "prompt": "Nein, ___ muss noch Staub saugen.",
+          "alternatives": [
+            "Nein, ich muss noch Staub saugen."
+          ]
         },
         {
           "label": "Dialog 2 · Pronomen 3",
           "answers": [
             "du"
           ],
-          "prompt": "Kannst ___ mir helfen?"
+          "prompt": "Kannst ___ mir helfen?",
+          "alternatives": [
+            "Kannst du mir helfen?"
+          ]
         },
         {
           "label": "Dialog 2 · Pronomen 4",
           "answers": [
             "mir"
           ],
-          "prompt": "Kannst du ___ helfen?"
+          "prompt": "Kannst du ___ helfen?",
+          "alternatives": [
+            "Kannst du mir helfen?"
+          ]
         },
         {
           "label": "Dialog 2 · Pronomen 5",
           "answers": [
             "mir"
           ],
-          "prompt": "Tut ___ leid …"
+          "prompt": "Tut ___ leid …",
+          "alternatives": [
+            "Tut mir leid"
+          ]
         },
         {
           "label": "Dialog 2 · Pronomen 6",
           "answers": [
             "ich"
           ],
-          "prompt": "… ___ habe überhaupt keine Zeit."
+          "prompt": "… ___ habe überhaupt keine Zeit.",
+          "alternatives": [
+            "Ich habe überhaupt keine Zeit."
+          ]
         }
       ]
     },
@@ -59894,6 +64350,15 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wohnzimmer",
             "das Wohnzimmer"
+          ],
+          "alternatives": [
+            "im Wohnzimmer",
+            "Schlafzimmer",
+            "das Schlafzimmer",
+            "im Schlafzimmer",
+            "Küche",
+            "die Küche",
+            "in der Küche"
           ]
         },
         {
@@ -59903,6 +64368,16 @@ window.SPEKTRUM_BANKS={
             "Schlafzimmer",
             "das Wohnzimmer",
             "das Schlafzimmer"
+          ],
+          "alternatives": [
+            "im Wohnzimmer",
+            "im Schlafzimmer",
+            "Flur",
+            "der Flur",
+            "im Flur",
+            "Küche",
+            "die Küche",
+            "in der Küche"
           ]
         },
         {
@@ -59910,6 +64385,12 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wohnzimmer",
             "das Wohnzimmer"
+          ],
+          "alternatives": [
+            "im Wohnzimmer",
+            "Schlafzimmer",
+            "das Schlafzimmer",
+            "im Schlafzimmer"
           ]
         },
         {
@@ -59917,6 +64398,15 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wohnzimmer",
             "das Wohnzimmer"
+          ],
+          "alternatives": [
+            "im Wohnzimmer",
+            "Schlafzimmer",
+            "das Schlafzimmer",
+            "im Schlafzimmer",
+            "Flur",
+            "der Flur",
+            "im Flur"
           ]
         },
         {
@@ -59924,6 +64414,12 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wohnzimmer",
             "das Wohnzimmer"
+          ],
+          "alternatives": [
+            "im Wohnzimmer",
+            "Schlafzimmer",
+            "das Schlafzimmer",
+            "im Schlafzimmer"
           ]
         },
         {
@@ -59931,6 +64427,18 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wohnzimmer",
             "das Wohnzimmer"
+          ],
+          "alternatives": [
+            "im Wohnzimmer",
+            "Schlafzimmer",
+            "das Schlafzimmer",
+            "im Schlafzimmer",
+            "Flur",
+            "der Flur",
+            "im Flur",
+            "Küche",
+            "die Küche",
+            "in der Küche"
           ]
         },
         {
@@ -59938,6 +64446,15 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Wohnzimmer",
             "das Wohnzimmer"
+          ],
+          "alternatives": [
+            "im Wohnzimmer",
+            "Schlafzimmer",
+            "das Schlafzimmer",
+            "im Schlafzimmer",
+            "Flur",
+            "der Flur",
+            "im Flur"
           ]
         },
         {
@@ -59947,6 +64464,10 @@ window.SPEKTRUM_BANKS={
             "Wohnzimmer",
             "die Küche",
             "das Wohnzimmer"
+          ],
+          "alternatives": [
+            "in der Küche",
+            "im Wohnzimmer"
           ]
         },
         {
@@ -59956,6 +64477,16 @@ window.SPEKTRUM_BANKS={
             "Wohnzimmer",
             "die Küche",
             "das Wohnzimmer"
+          ],
+          "alternatives": [
+            "in der Küche",
+            "im Wohnzimmer",
+            "Schlafzimmer",
+            "das Schlafzimmer",
+            "im Schlafzimmer",
+            "Flur",
+            "der Flur",
+            "im Flur"
           ]
         },
         {
@@ -59963,6 +64494,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Schlafzimmer",
             "das Schlafzimmer"
+          ],
+          "alternatives": [
+            "im Schlafzimmer"
           ]
         },
         {
@@ -59970,6 +64504,12 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Schlafzimmer",
             "das Schlafzimmer"
+          ],
+          "alternatives": [
+            "im Schlafzimmer",
+            "Flur",
+            "der Flur",
+            "im Flur"
           ]
         },
         {
@@ -59977,6 +64517,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Flur",
             "der Flur"
+          ],
+          "alternatives": [
+            "im Flur"
           ]
         },
         {
@@ -59984,6 +64527,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Flur",
             "der Flur"
+          ],
+          "alternatives": [
+            "im Flur"
           ]
         },
         {
@@ -59991,6 +64537,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Küche",
             "die Küche"
+          ],
+          "alternatives": [
+            "in der Küche"
           ]
         },
         {
@@ -59998,6 +64547,9 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Küche",
             "die Küche"
+          ],
+          "alternatives": [
+            "in der Küche"
           ]
         },
         {
@@ -60007,6 +64559,16 @@ window.SPEKTRUM_BANKS={
             "das Bad",
             "Badezimmer",
             "das Badezimmer"
+          ],
+          "alternatives": [
+            "im Bad",
+            "im Badezimmer",
+            "Schlafzimmer",
+            "das Schlafzimmer",
+            "im Schlafzimmer",
+            "Flur",
+            "der Flur",
+            "im Flur"
           ]
         },
         {
@@ -60016,6 +64578,10 @@ window.SPEKTRUM_BANKS={
             "das Bad",
             "Badezimmer",
             "das Badezimmer"
+          ],
+          "alternatives": [
+            "im Bad",
+            "im Badezimmer"
           ]
         },
         {
@@ -60025,6 +64591,10 @@ window.SPEKTRUM_BANKS={
             "das Bad",
             "Badezimmer",
             "das Badezimmer"
+          ],
+          "alternatives": [
+            "im Bad",
+            "im Badezimmer"
           ]
         },
         {
@@ -60034,6 +64604,13 @@ window.SPEKTRUM_BANKS={
             "das Bad",
             "Badezimmer",
             "das Badezimmer"
+          ],
+          "alternatives": [
+            "im Bad",
+            "im Badezimmer",
+            "Küche",
+            "die Küche",
+            "in der Küche"
           ]
         }
       ]
@@ -60045,63 +64622,91 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Das Fahrrad liegt unter dem Bett."
           ],
-          "prompt": "Wo befindet sich das Fahrrad? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo befindet sich das Fahrrad? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "Unter dem Bett liegt das Fahrrad."
+          ]
         },
         {
           "label": "Satz 2",
           "answers": [
             "Der Stuhl steht vor dem Schreibtisch."
           ],
-          "prompt": "Wo befindet sich der Stuhl? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo befindet sich der Stuhl? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "Vor dem Schreibtisch steht der Stuhl."
+          ]
         },
         {
           "label": "Satz 3",
           "answers": [
             "Das Buch liegt auf dem Sofa."
           ],
-          "prompt": "Wo befindet sich das Buch? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo befindet sich das Buch? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "Auf dem Sofa liegt das Buch."
+          ]
         },
         {
           "label": "Satz 4",
           "answers": [
             "Die Pizza liegt auf dem Bett."
           ],
-          "prompt": "Wo befindet sich die Pizza? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo befindet sich die Pizza? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "Auf dem Bett liegt die Pizza."
+          ]
         },
         {
           "label": "Satz 5",
           "answers": [
             "Die Tasse steht neben der Tastatur."
           ],
-          "prompt": "Wo befindet sich die Tasse? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo befindet sich die Tasse? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "Neben der Tastatur steht die Tasse."
+          ]
         },
         {
           "label": "Satz 6",
           "answers": [
             "Die Blumen sind in der Vase."
           ],
-          "prompt": "Wo sind die Blumen? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo sind die Blumen? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "In der Vase sind die Blumen.",
+            "Die Blumen stehen in der Vase."
+          ]
         },
         {
           "label": "Satz 7",
           "answers": [
             "Der Kugelschreiber liegt vor der Vase."
           ],
-          "prompt": "Wo befindet sich der Kugelschreiber? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo befindet sich der Kugelschreiber? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "Vor der Vase liegt der Kugelschreiber."
+          ]
         },
         {
           "label": "Satz 8",
           "answers": [
             "Der Computer steht auf dem Schreibtisch."
           ],
-          "prompt": "Wo befindet sich der Computer? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo befindet sich der Computer? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "Auf dem Schreibtisch steht der Computer."
+          ]
         },
         {
           "label": "Satz 9",
           "answers": [
             "Das Bild hängt an der Wand."
           ],
-          "prompt": "Wo befindet sich das Bild? Beschreiben Sie die Lage im Bild in einem Satz."
+          "prompt": "Wo befindet sich das Bild? Beschreiben Sie die Lage im Bild in einem Satz.",
+          "alternatives": [
+            "An der Wand hängt das Bild."
+          ]
         }
       ]
     },
@@ -60112,112 +64717,160 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "EINWEIHUNGSPARTY"
           ],
-          "prompt": "Lieber Peter, kommst du zu meiner ___?"
+          "prompt": "Lieber Peter, kommst du zu meiner ___?",
+          "alternatives": [
+            "Lieber Peter, kommst du zu meiner EINWEIHUNGSPARTY?"
+          ]
         },
         {
           "label": "Rätsel 2",
           "answers": [
             "WOHNUNG"
           ],
-          "prompt": "Maria sucht eine neue ___."
+          "prompt": "Maria sucht eine neue ___.",
+          "alternatives": [
+            "Maria sucht eine neue WOHNUNG."
+          ]
         },
         {
           "label": "Rätsel 3",
           "answers": [
             "HOCHHAUS"
           ],
-          "prompt": "In der Großstadt wohnen viele Menschen in einem ___."
+          "prompt": "In der Großstadt wohnen viele Menschen in einem ___.",
+          "alternatives": [
+            "In der Großstadt wohnen viele Menschen in einem HOCHHAUS."
+          ]
         },
         {
           "label": "Rätsel 4",
           "answers": [
             "BALKON"
           ],
-          "prompt": "Ich sitze manchmal draußen auf meinem ___."
+          "prompt": "Ich sitze manchmal draußen auf meinem ___.",
+          "alternatives": [
+            "Ich sitze manchmal draußen auf meinem BALKON."
+          ]
         },
         {
           "label": "Rätsel 5",
           "answers": [
             "GARAGE"
           ],
-          "prompt": "Mein Auto steht in meiner ___."
+          "prompt": "Mein Auto steht in meiner ___.",
+          "alternatives": [
+            "Mein Auto steht in meiner GARAGE."
+          ]
         },
         {
           "label": "Rätsel 6",
           "answers": [
             "KÜCHE"
           ],
-          "prompt": "Ich koche gern in meiner neuen ___."
+          "prompt": "Ich koche gern in meiner neuen ___.",
+          "alternatives": [
+            "Ich koche gern in meiner neuen KÜCHE."
+          ]
         },
         {
           "label": "Rätsel 7",
           "answers": [
             "MIETE"
           ],
-          "prompt": "Otto zahlt 950 Euro ___."
+          "prompt": "Otto zahlt 950 Euro ___.",
+          "alternatives": [
+            "Otto zahlt 950 Euro MIETE."
+          ]
         },
         {
           "label": "Rätsel 8",
           "answers": [
             "NACHTEILE"
           ],
-          "prompt": "Wohnen am Stadtrand hat ___."
+          "prompt": "Wohnen am Stadtrand hat ___.",
+          "alternatives": [
+            "Wohnen am Stadtrand hat NACHTEILE."
+          ]
         },
         {
           "label": "Rätsel 9",
           "answers": [
             "WOHNZIMMER"
           ],
-          "prompt": "Eva hat ein sehr großes ___."
+          "prompt": "Eva hat ein sehr großes ___.",
+          "alternatives": [
+            "Eva hat ein sehr großes WOHNZIMMER."
+          ]
         },
         {
           "label": "Rätsel 10",
           "answers": [
             "GARTEN"
           ],
-          "prompt": "Beate mag die Blumen in ihrem ___."
+          "prompt": "Beate mag die Blumen in ihrem ___.",
+          "alternatives": [
+            "Beate mag die Blumen in ihrem GARTEN."
+          ]
         },
         {
           "label": "Rätsel 11",
           "answers": [
             "FAHRSTUHL"
           ],
-          "prompt": "Gibt es in eurem Haus einen ___?"
+          "prompt": "Gibt es in eurem Haus einen ___?",
+          "alternatives": [
+            "Gibt es in eurem Haus einen FAHRSTUHL?"
+          ]
         },
         {
           "label": "Rätsel 12",
           "answers": [
             "NACHBARN"
           ],
-          "prompt": "Ich habe neue ___."
+          "prompt": "Ich habe neue ___.",
+          "alternatives": [
+            "Ich habe neue NACHBARN."
+          ]
         },
         {
           "label": "Rätsel 13",
           "answers": [
             "RUHE"
           ],
-          "prompt": "In unserer Gegend gibt es keinen Lärm. Hier ist absolute ___."
+          "prompt": "In unserer Gegend gibt es keinen Lärm. Hier ist absolute ___.",
+          "alternatives": [
+            "Hier ist absolute RUHE."
+          ]
         },
         {
           "label": "Rätsel 14",
           "answers": [
             "LAND"
           ],
-          "prompt": "Ich wohne auf dem ___."
+          "prompt": "Ich wohne auf dem ___.",
+          "alternatives": [
+            "Ich wohne auf dem LAND."
+          ]
         },
         {
           "label": "Rätsel 15",
           "answers": [
             "FENSTER"
           ],
-          "prompt": "Die Wohnung ist hell. Sie hat viele ___."
+          "prompt": "Die Wohnung ist hell. Sie hat viele ___.",
+          "alternatives": [
+            "Sie hat viele FENSTER."
+          ]
         },
         {
           "label": "Rätsel 16",
           "answers": [
             "ETAGE"
           ],
-          "prompt": "Meine Schwester wohnt in der 17. ___ und hat einen tollen Ausblick."
+          "prompt": "Meine Schwester wohnt in der 17. ___ und hat einen tollen Ausblick.",
+          "alternatives": [
+            "Meine Schwester wohnt in der 17. ETAGE und hat einen tollen Ausblick."
+          ]
         },
         {
           "label": "Lösungswort",
@@ -60254,7 +64907,8 @@ window.SPEKTRUM_BANKS={
             "13 Euro",
             "13 €",
             "13"
-          ]
+          ],
+          "answerFormat": "price"
         },
         {
           "label": "a · Fernsehturm VIP-Ticket",
@@ -60263,7 +64917,8 @@ window.SPEKTRUM_BANKS={
             "19.50 Euro",
             "19,50 €",
             "19,50"
-          ]
+          ],
+          "answerFormat": "price"
         },
         {
           "label": "a · Fernsehturm Kinder 4–16",
@@ -60272,7 +64927,8 @@ window.SPEKTRUM_BANKS={
             "8.50 Euro",
             "8,50 €",
             "8,50"
-          ]
+          ],
+          "answerFormat": "price"
         },
         {
           "label": "a · Fernsehturm Kinder bis 4",
@@ -60282,7 +64938,8 @@ window.SPEKTRUM_BANKS={
             "kein Eintritt",
             "0 Euro"
           ],
-          "prompt": "Wie viel Eintritt zahlen Kinder bis vier Jahre im Fernsehturm?"
+          "prompt": "Wie viel Eintritt zahlen Kinder bis vier Jahre im Fernsehturm?",
+          "answerFormat": "price"
         },
         {
           "label": "a · Technikmuseum Dienstag–Freitag",
@@ -60308,7 +64965,8 @@ window.SPEKTRUM_BANKS={
             "8 Euro",
             "8 €",
             "8"
-          ]
+          ],
+          "answerFormat": "price"
         },
         {
           "label": "a · Technikmuseum ermäßigt",
@@ -60316,7 +64974,8 @@ window.SPEKTRUM_BANKS={
             "4 Euro",
             "4 €",
             "4"
-          ]
+          ],
+          "answerFormat": "price"
         },
         {
           "label": "a · Technikmuseum Kinder frei ab",
@@ -60324,7 +64983,8 @@ window.SPEKTRUM_BANKS={
             "15.00 Uhr",
             "15 Uhr",
             "15:00"
-          ]
+          ],
+          "answerFormat": "time"
         },
         {
           "label": "b · höchste Bauwerk (368 Meter)",
@@ -60460,56 +65120,80 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie wollte nicht kommen."
           ],
-          "prompt": "Juliane hat ihre Lieblingsserie gesehen. Wollte, konnte oder durfte die Person nicht kommen?"
+          "prompt": "Juliane hat ihre Lieblingsserie gesehen. Wollte, konnte oder durfte die Person nicht kommen?",
+          "alternatives": [
+            "Juliane wollte nicht kommen."
+          ]
         },
         {
           "label": "a · Satz 2",
           "answers": [
             "Er konnte nicht kommen."
           ],
-          "prompt": "Ernst war beruflich in London. Wollte, konnte oder durfte die Person nicht kommen?"
+          "prompt": "Ernst war beruflich in London. Wollte, konnte oder durfte die Person nicht kommen?",
+          "alternatives": [
+            "Ernst konnte nicht kommen."
+          ]
         },
         {
           "label": "a · Satz 3",
           "answers": [
             "Er wollte nicht kommen."
           ],
-          "prompt": "Franz ist mit Freunden ins Fußballstadion gegangen. Wollte, konnte oder durfte die Person nicht kommen?"
+          "prompt": "Franz ist mit Freunden ins Fußballstadion gegangen. Wollte, konnte oder durfte die Person nicht kommen?",
+          "alternatives": [
+            "Franz wollte nicht kommen."
+          ]
         },
         {
           "label": "a · Satz 4",
           "answers": [
             "Er durfte nicht kommen."
           ],
-          "prompt": "Der Arzt von Max hat gesagt, er soll im Bett bleiben. Wollte, konnte oder durfte die Person nicht kommen?"
+          "prompt": "Der Arzt von Max hat gesagt, er soll im Bett bleiben. Wollte, konnte oder durfte die Person nicht kommen?",
+          "alternatives": [
+            "Max durfte nicht kommen."
+          ]
         },
         {
           "label": "a · Satz 5",
           "answers": [
             "Er konnte nicht kommen."
           ],
-          "prompt": "Herr Klein hatte eine Besprechung. Wollte, konnte oder durfte die Person nicht kommen?"
+          "prompt": "Herr Klein hatte eine Besprechung. Wollte, konnte oder durfte die Person nicht kommen?",
+          "alternatives": [
+            "Herr Klein konnte nicht kommen."
+          ]
         },
         {
           "label": "a · Satz 6",
           "answers": [
             "Er wollte nicht kommen."
           ],
-          "prompt": "Mathias war auf einer anderen Party. Wollte, konnte oder durfte die Person nicht kommen?"
+          "prompt": "Mathias war auf einer anderen Party. Wollte, konnte oder durfte die Person nicht kommen?",
+          "alternatives": [
+            "Mathias wollte nicht kommen."
+          ]
         },
         {
           "label": "a · Satz 7",
           "answers": [
             "Sie konnte nicht kommen."
           ],
-          "prompt": "Christine hat zwei Stunden im Stau gestanden. Wollte, konnte oder durfte die Person nicht kommen?"
+          "prompt": "Christine hat zwei Stunden im Stau gestanden. Wollte, konnte oder durfte die Person nicht kommen?",
+          "alternatives": [
+            "Christine konnte nicht kommen."
+          ]
         },
         {
           "label": "a · Satz 8",
           "answers": [
             "Sie konnte nicht kommen."
           ],
-          "prompt": "Elvira hatte Fieber. Wollte, konnte oder durfte die Person nicht kommen?"
+          "prompt": "Elvira hatte Fieber. Wollte, konnte oder durfte die Person nicht kommen?",
+          "alternatives": [
+            "Elvira konnte nicht kommen."
+          ]
         }
       ]
     },
@@ -60555,77 +65239,110 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "war"
           ],
-          "prompt": "Erzähl mal: Wie ___ deine Party?"
+          "prompt": "Erzähl mal: Wie ___ deine Party?",
+          "alternatives": [
+            "Wie war deine Party?"
+          ]
         },
         {
           "label": "b · Verb 2",
           "answers": [
             "konnten"
           ],
-          "prompt": "Einige Freunde ___ leider nicht kommen."
+          "prompt": "Einige Freunde ___ leider nicht kommen.",
+          "alternatives": [
+            "Einige Freunde konnten leider nicht kommen."
+          ]
         },
         {
           "label": "b · Verb 3",
           "answers": [
             "waren"
           ],
-          "prompt": "Insgesamt ___ wir über 40 Leute."
+          "prompt": "Insgesamt ___ wir über 40 Leute.",
+          "alternatives": [
+            "Insgesamt waren wir über 40 Leute."
+          ]
         },
         {
           "label": "b · Verb 4",
           "answers": [
             "komponiert"
           ],
-          "prompt": "Christoph hat für meinen Geburtstag ein Lied ___."
+          "prompt": "Christoph hat für meinen Geburtstag ein Lied ___.",
+          "alternatives": [
+            "Christoph hat für meinen Geburtstag ein Lied komponiert."
+          ]
         },
         {
           "label": "b · Verb 5",
           "answers": [
             "gespielt"
           ],
-          "prompt": "Er hat Gitarre ___."
+          "prompt": "Er hat Gitarre ___.",
+          "alternatives": [
+            "Er hat Gitarre gespielt."
+          ]
         },
         {
           "label": "b · Verb 6",
           "answers": [
             "gesungen"
           ],
-          "prompt": "Er hat das Lied ___."
+          "prompt": "Er hat das Lied ___.",
+          "alternatives": [
+            "Er hat das Lied gesungen."
+          ]
         },
         {
           "label": "b · Verb 7",
           "answers": [
             "getanzt"
           ],
-          "prompt": "Was haben die Gäste zur Musik gemacht? Wir haben ___."
+          "prompt": "Was haben die Gäste zur Musik gemacht? Wir haben ___.",
+          "alternatives": [
+            "Wir haben getanzt."
+          ]
         },
         {
           "label": "b · Verb 8",
           "answers": [
             "gegessen"
           ],
-          "prompt": "Was haben die Gäste beim Essen gemacht? Wir haben ___."
+          "prompt": "Was haben die Gäste beim Essen gemacht? Wir haben ___.",
+          "alternatives": [
+            "Wir haben gegessen."
+          ]
         },
         {
           "label": "b · Verb 9",
           "answers": [
             "gelacht"
           ],
-          "prompt": "Wir haben viel ___."
+          "prompt": "Wir haben viel ___.",
+          "alternatives": [
+            "Wir haben viel gelacht."
+          ]
         },
         {
           "label": "b · Verb 10",
           "answers": [
             "gegangen"
           ],
-          "prompt": "Ich bin um 5.00 Uhr ins Bett ___."
+          "prompt": "Ich bin um 5.00 Uhr ins Bett ___.",
+          "alternatives": [
+            "Ich bin um 5.00 Uhr ins Bett gegangen."
+          ]
         },
         {
           "label": "b · Verb 11",
           "answers": [
             "hatte"
           ],
-          "prompt": "Klaus ___ ein Überraschungsgeschenk für mich."
+          "prompt": "Klaus ___ ein Überraschungsgeschenk für mich.",
+          "alternatives": [
+            "Klaus hatte ein Überraschungsgeschenk für mich."
+          ]
         }
       ]
     },
@@ -60636,7 +65353,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "EINLADUNG"
           ],
-          "prompt": "Vielen Dank für die ___. Ich komme gerne."
+          "prompt": "Vielen Dank für die ___. Ich komme gerne.",
+          "alternatives": [
+            "Vielen Dank für die EINLADUNG."
+          ]
         },
         {
           "label": "Rätsel 2",
@@ -60650,21 +65370,30 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "TECHNIKMUSEUM"
           ],
-          "prompt": "Im Deutschen ___ können Besucher Flugzeuge und Dampfloks sehen."
+          "prompt": "Im Deutschen ___ können Besucher Flugzeuge und Dampfloks sehen.",
+          "alternatives": [
+            "Im Deutschen TECHNIKMUSEUM können Besucher Flugzeuge und Dampfloks sehen."
+          ]
         },
         {
           "label": "Rätsel 4",
           "answers": [
             "AUSSICHTSPLATTFORM"
           ],
-          "prompt": "Im Berliner Fernsehturm gibt es in 203 Meter Höhe eine ___."
+          "prompt": "Im Berliner Fernsehturm gibt es in 203 Meter Höhe eine ___.",
+          "alternatives": [
+            "Im Berliner Fernsehturm gibt es in 203 Meter Höhe eine AUSSICHTSPLATTFORM."
+          ]
         },
         {
           "label": "Rätsel 5",
           "answers": [
             "GEBURTSTAG"
           ],
-          "prompt": "Klaus feiert heute seinen 35. ___."
+          "prompt": "Klaus feiert heute seinen 35. ___.",
+          "alternatives": [
+            "Klaus feiert heute seinen 35. GEBURTSTAG."
+          ]
         },
         {
           "label": "Rätsel 6",
@@ -60678,21 +65407,30 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "MARKENZEICHEN"
           ],
-          "prompt": "Das Theaterstück Jedermann ist das ___ der Salzburger Festspiele."
+          "prompt": "Das Theaterstück Jedermann ist das ___ der Salzburger Festspiele.",
+          "alternatives": [
+            "Das Theaterstück Jedermann ist das MARKENZEICHEN der Salzburger Festspiele."
+          ]
         },
         {
           "label": "Rätsel 8",
           "answers": [
             "GESPRÄCHE"
           ],
-          "prompt": "Die ___ mit dem Gast aus China sind im Bundeskanzleramt."
+          "prompt": "Die ___ mit dem Gast aus China sind im Bundeskanzleramt.",
+          "alternatives": [
+            "Die GESPRÄCHE mit dem Gast aus China sind im Bundeskanzleramt."
+          ]
         },
         {
           "label": "Rätsel 9",
           "answers": [
             "TOURISTEN"
           ],
-          "prompt": "In den ersten sechs Monaten haben schon 5,8 Millionen ___ Berlin besucht."
+          "prompt": "In den ersten sechs Monaten haben schon 5,8 Millionen ___ Berlin besucht.",
+          "alternatives": [
+            "In den ersten sechs Monaten haben schon 5,8 Millionen TOURISTEN Berlin besucht."
+          ]
         },
         {
           "label": "Rätsel 10",
@@ -60706,7 +65444,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "ÖFFNUNGSZEITEN"
           ],
-          "prompt": "Ich hätte gern Informationen über die ___ des Fernsehturms."
+          "prompt": "Ich hätte gern Informationen über die ___ des Fernsehturms.",
+          "alternatives": [
+            "Ich hätte gern Informationen über die ÖFFNUNGSZEITEN des Fernsehturms."
+          ]
         },
         {
           "label": "Lösungswort",
@@ -60752,7 +65493,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Abends sieht sie fern."
           ],
-          "prompt": "Bilden Sie einen Satz: abends · sie · fernsehen"
+          "prompt": "Bilden Sie einen Satz: abends · sie · fernsehen",
+          "alternatives": [
+            "Sie sieht abends fern."
+          ]
         },
         {
           "label": "Satz 6",
@@ -60791,7 +65535,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Er hat oft mit Kollegen gesprochen."
           ],
-          "prompt": "Was hat Dr. Klein früher gemacht? oft mit Kollegen sprechen."
+          "prompt": "Was hat Dr. Klein früher gemacht? oft mit Kollegen sprechen.",
+          "alternatives": [
+            "Oft hat er mit Kollegen gesprochen."
+          ]
         },
         {
           "label": "Perfekt 5",
@@ -60805,7 +65552,10 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Er ist im Sommer gern nach Spanien gefahren."
           ],
-          "prompt": "Was hat Dr. Klein früher gemacht? im Sommer gern nach Spanien fahren."
+          "prompt": "Was hat Dr. Klein früher gemacht? im Sommer gern nach Spanien fahren.",
+          "alternatives": [
+            "Im Sommer ist er gern nach Spanien gefahren."
+          ]
         }
       ]
     },
@@ -61083,7 +65833,11 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Bern"
           ],
-          "prompt": "In welcher Stadt wohnt Evelyn Schmidt?"
+          "prompt": "In welcher Stadt wohnt Evelyn Schmidt?",
+          "alternatives": [
+            "In Bern.",
+            "Sie wohnt in Bern."
+          ]
         },
         {
           "label": "Schreiben Teil 1 · Kategorie",
@@ -61092,7 +65846,11 @@ window.SPEKTRUM_BANKS={
             "3",
             "category 3"
           ],
-          "prompt": "Welche Preiskategorie soll sie für die Karten wählen?"
+          "prompt": "Welche Preiskategorie soll sie für die Karten wählen?",
+          "alternatives": [
+            "Preiskategorie 3",
+            "Die dritte Kategorie"
+          ]
         },
         {
           "label": "Schreiben Teil 1 · Personen",
@@ -61100,7 +65858,11 @@ window.SPEKTRUM_BANKS={
             "drei",
             "3"
           ],
-          "prompt": "Für wie viele Personen bestellt sie Karten?"
+          "prompt": "Für wie viele Personen bestellt sie Karten?",
+          "alternatives": [
+            "Drei Personen",
+            "Für drei Personen"
+          ]
         },
         {
           "label": "Schreiben Teil 1 · Kinder",
@@ -61109,7 +65871,11 @@ window.SPEKTRUM_BANKS={
             "ein",
             "1"
           ],
-          "prompt": "Wie viele Kinder unter 14 Jahren sind dabei?"
+          "prompt": "Wie viele Kinder unter 14 Jahren sind dabei?",
+          "alternatives": [
+            "Ein Kind",
+            "Ein Kind unter 14 Jahren"
+          ]
         },
         {
           "label": "Schreiben Teil 1 · Zahlungsweise",
@@ -61117,7 +65883,12 @@ window.SPEKTRUM_BANKS={
             "Kreditkarte",
             "mit Kreditkarte"
           ],
-          "prompt": "Wie möchte Frau Schmidt bezahlen?"
+          "prompt": "Wie möchte Frau Schmidt bezahlen?",
+          "alternatives": [
+            "Mit der Kreditkarte",
+            "Per Kreditkarte",
+            "Sie möchte mit Kreditkarte bezahlen."
+          ]
         }
       ]
     }

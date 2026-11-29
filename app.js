@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.12.1';
+const APP_VERSION='v2.11.4';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -26,9 +26,61 @@ const CORRECTION_KEYS=window.SPEKTRUM_BANKS.CORRECTION_KEYS;
 const MODEL_ANSWERS=window.SPEKTRUM_BANKS.MODEL_ANSWERS;
 function correctionSpec(a){return CORRECTION_KEYS[a?.id]||null}
 function modelAnswer(a){return MODEL_ANSWERS[a?.id]||''}
-function correctionNorm(value){return String(value??'').toLocaleLowerCase('de-DE').normalize('NFC').replace(/[„“”"'’]/g,'').replace(/[.,!?;:()\[\]{}]/g,' ').replace(/ß/g,'ss').replace(/\s+/g,' ').trim()}
-function correctionMatches(value,accepted){const got=correctionNorm(value);return !!got&&(accepted||[]).some(answer=>got===correctionNorm(answer))}
-function correctionFieldMatches(value,field){if(field?.unordered?.length){const expected=field.unordered.map(correctionNorm).filter(Boolean).sort(),got=String(value??'').split(/[,;|/]+|\s+/).map(correctionNorm).filter(Boolean).sort();return got.length===expected.length&&got.every((x,i)=>x===expected[i])}return correctionMatches(value,field?.answers||[])}
+function correctionNorm(value){
+  const text=String(value??'').toLocaleLowerCase('de-DE').normalize('NFC')
+    .replace(/\b(0?\d|1\d|2[0-3])[:.]([0-5]\d)\s*uhr\b/g,(_,hour,minute)=>Number(hour)+':'+minute+' uhr')
+    .replace(/[„“”"'’]/g,'').replace(/[.,!?;:()\[\]{}]/g,' ').replace(/ß/g,'ss').replace(/\s+/g,' ').trim();
+  return text.replace(/(^| )gerne(?= |$)/g,'$1gern');
+}
+function correctionMatchText(value){
+  const spelling=String(value??'').replace(/[\u2010\u2011]/g,'-')
+    .replace(/(\d)\s*(?:%|Prozent\b)/gi,'$1 Prozent')
+    .replace(/(\d)\s*(?:€|EUR\b|Euro\b)/gi,'$1 Euro')
+    .replace(/(^|[^\w.:])([01]?\d|2[0-4])(?:[.:]00)?\s*Uhr\b/gi,(_,prefix,hour)=>prefix+Number(hour)+' Uhr');
+  return correctionNorm(spelling);
+}
+function correctionMatches(value,accepted){
+  const got=correctionMatchText(value);
+  return !!got&&accepted.some(answer=>got===correctionMatchText(answer));
+}
+function correctionNotation(value,format){
+  const text=String(value??'').trim().toLowerCase();
+  if(format==='phone'){
+    if(!/^\+?\d[\d ()/-]*$/.test(text)&&!/^\(\d+\)[\d /-]+$/.test(text))return '';
+    return text.replace(/[ ()/-]/g,'').replace(/^\+/,'00');
+  }
+  if(format==='price'){
+    const price=text.match(/^(\d+)(?:[,.](\d{1,2}))?\s*(?:euro|eur|€)$/);
+    return price?price[1]+'.'+(price[2]||'').padEnd(2,'0'):'';
+  }
+  if(format==='date'){
+    const date=text.match(/^(\d{1,2})([./-])(\d{1,2})\2(\d{4})$/);
+    return date?[Number(date[1]),Number(date[3]),date[4]].join('.'):'';
+  }
+  if(format==='time'){
+    const time=text.match(/^(?:um\s+)?([01]?\d|2[0-4])(?:[.:]([0-5]\d))?\s*(?:uhr)?$/);
+    return time?Number(time[1])+':'+(time[2]||'00'):'';
+  }
+  return '';
+}
+function correctionFieldMatches(value,field){
+  if(!field)return false;
+  if(!field.unordered?.length){
+    if(correctionMatches(value,[...(field.answers||[]),...(field.alternatives||[])]))return true;
+    if(field.matchLetters){
+      const letters=String(value).toLowerCase().replace(/\bund\b/g,',').split(/[\s,;/+&]+/).filter(Boolean);
+      return letters.length>0&&new Set(letters).size===letters.length&&letters.every(letter=>field.matchLetters.includes(letter));
+    }
+    if(!field.answerFormat)return false;
+    const notation=correctionNotation(value,field.answerFormat);
+    return !!notation&&field.answers.some(answer=>correctionNotation(answer,field.answerFormat)===notation);
+  }
+  const expected=field.unordered.map(correctionNorm).filter(Boolean).sort();
+  let listed=String(value??'');
+  if(expected.every(item=>/^[a-z]$/.test(item)))listed=listed.replace(/\bund\b/gi,',');
+  const got=listed.split(/[,;|/\s]+/).map(correctionNorm).filter(Boolean).sort();
+  return got.length===expected.length&&got.every((item,i)=>item===expected[i]);
+}
 function correctionDisplay(field){return field?.unordered?.length?field.unordered.join(', '):(field.answers||[]).join(' / ')}
 function injectStreakStyles(){if($('#spektrumStreakStyles'))return;const style=document.createElement('style');style.id='spektrumStreakStyles';style.textContent=`
 .streak{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}
@@ -51,6 +103,8 @@ function injectCorrectionStyles(){if($('#spektrumCorrectionStyles'))return;const
 .correction-feedback{grid-column:2;min-height:18px;font-size:13px;font-weight:650}
 .correction-feedback.good{color:#63d8a4}
 .correction-feedback.bad{color:#ff8585}
+.correction-variant{display:block;margin-top:6px;white-space:normal}
+.accepted-wordings{margin-top:6px;color:var(--text);font-weight:400}.accepted-wordings summary{cursor:pointer}.accepted-wordings ul{margin:.4em 0;padding-inline-start:1.4em}
 .correction-summary{margin-top:10px;padding:10px 12px;border-radius:11px;font-weight:700}
 .correction-summary.good{background:rgba(55,190,126,.1);color:#72deb0;border:1px solid rgba(55,190,126,.35)}
 .correction-summary.bad{background:rgba(226,86,86,.08);color:#ff9a9a;border:1px solid rgba(226,86,86,.3)}
@@ -76,10 +130,16 @@ function renderCorrectionFieldInput(field,i,val,spec){
     return '<button type="button" class="wb-corr-pill '+(selected?'selected':'')+'" aria-pressed="'+selected+'" data-value="'+esc(o)+'">'+esc(o==='R'?'R · richtig':o==='F'?'F · falsch':o)+'</button>';
   }).join('')+'</div></div>';
 }
+function renderCorrectionPrompt(field,index){
+  const prompt=field.prompt||field.label||String(index+1);
+  const label=field.label||'';
+  const reference=field.prompt && label!==prompt && /\d/.test(label) ? label.replace(/^(?:Frage|Item) (\d+)$/i,'Nr. $1') : '';
+  return esc(prompt)+(reference?' <small class="correction-reference">'+esc(reference)+'</small>':'');
+}
 function renderCorrectionWorkbench(a,ans,spec){
   const vals=ans.lines||[],model=modelAnswer(a);
   return '<div class="correction-note">✓ Check one answer at a time. Each result is saved.</div><div class="answer-grid correction-grid" id="lineAnswers">'+spec.fields.map((field,i)=>
-    '<div class="correction-row" data-correction-row="'+i+'"><div class="correction-prompt" id="correction-prompt-'+i+'">'+esc(field.prompt||field.label||String(i+1))+'</div><div class="correction-entry">'+renderCorrectionFieldInput(field,i,vals[i],spec)+'<button type="button" class="primary correction-check" data-check-field="'+i+'" aria-describedby="correction-prompt-'+i+'">Check answer</button></div><div class="correction-feedback" id="correction-feedback-'+i+'" data-correction-feedback="'+i+'" role="status" aria-live="polite"></div></div>'
+    '<div class="correction-row" data-correction-row="'+i+'"><div class="correction-prompt" id="correction-prompt-'+i+'">'+renderCorrectionPrompt(field,i)+'</div><div class="correction-entry">'+renderCorrectionFieldInput(field,i,vals[i],spec)+'<button type="button" class="primary correction-check" data-check-field="'+i+'" aria-describedby="correction-prompt-'+i+'">Check answer</button></div><div class="correction-feedback" id="correction-feedback-'+i+'" data-correction-feedback="'+i+'" role="status" aria-live="polite"></div></div>'
   ).join('')+'</div><div class="correction-summary hidden" id="checkSummary" role="status" aria-live="polite"></div><div class="button-row" style="margin-top:10px"><button class="ghost" id="saveCorrection">Save for later</button></div>'+(model?'<details class="model-check"><summary>Self-check / model guidance</summary><p>'+esc(model)+'</p></details>':'');
 }
 function correctionProgress(spec,record={},values=record.lines||[]){
@@ -93,13 +153,13 @@ function correctionProgress(spec,record={},values=record.lines||[]){
   });
   return {results,checkedValues,checkedAtByField,score:results.filter(r=>r===true).length,total:spec.fields.length,checkedCount:results.filter(r=>r!==null).length};
 }
-function prepareCorrectionRecord(spec,record,values,index=null,now=Date.now()){
+function prepareCorrectionRecord(spec,record,values,index=null,now=Date.now(),approvedVariant=false){
   const lines=spec.fields.map((_,i)=>String(values[i]??'')),progress=correctionProgress(spec,record,lines);
   const oldTimes=record.lineUpdatedAt||record.lines?.map(()=>Date.parse(record.savedAt||record.check?.checkedAt)||0)||[];
   const tick=Math.max(now,...oldTimes.map(t=>Number(t)||0))+1,iso=new Date(tick).toISOString();
   const next={...record,lines,savedAt:iso,lineUpdatedAt:lines.map((value,i)=>value!==String(record.lines?.[i]??'')?tick:(oldTimes[i]||0))};
   if(index!==null&&Number.isInteger(index)&&index>=0&&index<spec.fields.length&&lines[index].trim()){
-    progress.results[index]=correctionFieldMatches(lines[index],spec.fields[index]);
+    progress.results[index]=approvedVariant||correctionFieldMatches(lines[index],spec.fields[index]);
     progress.checkedValues[index]=lines[index];progress.checkedAtByField[index]=iso;next.lineUpdatedAt[index]=tick;
   }
   progress.score=progress.results.filter(r=>r===true).length;
@@ -116,13 +176,59 @@ function prepareCorrectionRecord(spec,record,values,index=null,now=Date.now()){
   else delete next.lastChecks;
   return next;
 }
-function applyCorrectionFeedback(a,spec,values){
+function answerVariantKey(a,spec,index,value){
+  const field=spec.fields[index],normalized=correctionNorm(value);
+  if(!field?.answers?.length||field.unordered||fieldChoiceOptions(field,spec))return null;
+  if(field.answers.every(answer=>/^[a-z]$/i.test(answer.trim()))||!/[\p{L}\p{N}]/u.test(normalized))return null;
+  return JSON.stringify([a.id,index,normalized]);
+}
+function setAnswerVariant(a,spec,values,index,accept){
+  const key=answerVariantKey(a,spec,index,values[index]),record=state.answers[a.id];
+  if(!key||record?.lines?.[index]!==values[index])return false;
+  const previousResult=record?.check?.results?.[index];
+  if(typeof previousResult!=='boolean'||previousResult===accept)return false;
+  if(accept&&!correctionFieldMatches(values[index],spec.fields[index]))state.answerVariants[key]=true;
+  else delete state.answerVariants[key];
+  storeCorrectionAnswers(a,spec,values,index);
+  return true;
+}
+function showFieldFeedback(feedback,a,spec,index,value,result,onVariant,inReview=false){
+  const oldDetails=feedback.querySelector('.accepted-wordings');
+  const wasOpen=oldDetails?.open,summaryFocused=oldDetails?.contains(document.activeElement);
+  const variantFocused=feedback.contains(document.activeElement)&&!summaryFocused;
+  feedback.textContent='';
+  if(result===null)return;
+  const key=answerVariantKey(a,spec,index,value),personal=result&&key&&state.answerVariants[key]===true;
+  feedback.textContent=result?(personal?'✓ Correct · your saved variant':'✓ Correct'):'Book answer: '+correctionDisplay(spec.fields[index]);
+  if(result&&inReview)feedback.textContent+=' · Removed from your mistakes.';
+  const alternatives=spec.fields[index].alternatives;
+  if(result===false&&alternatives?.length){
+    const details=document.createElement('details'),title=document.createElement('summary'),list=document.createElement('ul');
+    details.className='accepted-wordings';title.textContent='Other accepted answers ('+alternatives.length+')';
+    for(const wording of alternatives){
+      const item=document.createElement('li');item.textContent=wording;list.appendChild(item);
+    }
+    details.open=!!wasOpen;details.append(title,list);feedback.appendChild(details);
+    if(summaryFocused)title.focus({preventScroll:true});
+  }
+  if(!key||!onVariant||(result&&!personal))return;
+  const button=document.createElement('button');
+  button.type='button';button.className='ghost correction-variant';
+  button.textContent=personal?'Forget this variant':'Accept my answer for this question';
+  button.onclick=()=>onVariant(!personal);
+  feedback.appendChild(button);
+  if(variantFocused)button.focus({preventScroll:true});
+}
+function applyCorrectionFeedback(a,spec,values,onVariant){
   const host=$('#activityHost')||$('#examHost'),progress=correctionProgress(spec,state.answers[a.id]||{},values);
   if(!host)return progress;
   spec.fields.forEach((field,i)=>{
     const result=progress.results[i],row=$('[data-correction-row="'+i+'"]',host),feedback=$('[data-correction-feedback="'+i+'"]',host),button=$('[data-check-field="'+i+'"]',host);
     if(row){row.classList.toggle('is-correct',result===true);row.classList.toggle('is-wrong',result===false)}
-    if(feedback){feedback.className='correction-feedback'+(result===null?'':result?' good':' bad');feedback.textContent=result===null?'':result?'✓ Correct':'Answer: '+correctionDisplay(field)}
+    if(feedback){
+      feedback.className='correction-feedback'+(result===null?'':result?' good':' bad');
+      showFieldFeedback(feedback,a,spec,i,values[i],result,onVariant?accept=>onVariant(i,accept):null);
+    }
     if(button){button.textContent=result===null?'Check answer':'Check again';button.disabled=!String(values[i]??'').trim()}
   });
   const summary=$('#checkSummary',host),perfect=progress.total>0&&progress.score===progress.total;
@@ -137,7 +243,9 @@ function applyCorrectionFeedback(a,spec,values){
   return progress;
 }
 function storeCorrectionAnswers(a,spec,values,index=null){
-  const previous=state.answers[a.id]||{},next=prepareCorrectionRecord(spec,previous,values,index);
+  const previous=state.answers[a.id]||{};
+  const key=index===null?null:answerVariantKey(a,spec,index,values[index]);
+  const next=prepareCorrectionRecord(spec,previous,values,index,Date.now(),key!==null&&state.answerVariants[key]===true);
   const changed=JSON.stringify(previous.lines||[])!==JSON.stringify(next.lines);
   state.answers[a.id]=next;
   if(index!==null)state.completed[a.id]=next.check?.score===spec.fields.length&&spec.fields.length>0;
@@ -148,15 +256,12 @@ function storeCorrectionAnswers(a,spec,values,index=null){
 
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const addDays=(date,n)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const profileDeviceKey='spektrum-a1-profile-device-v1';
-let activeProfile=null, profileMessage='', profileBusy=false, switchingView=false;
-const pendingClips=new Set();
 const storageKey='spektrum-a1-study-v1';
 const syncConfigKey='spektrum-a1-cloud-sync-v1';
 const syncMetaKey='spektrum-a1-cloud-meta-v1';
 const snapshotsKey='spektrum-a1-snapshots-v1';
 const CONTRIBUTION_SECTIONS=['Practice','Reading','Listening','Vocabulary','Word Test','Grammar','Writing','Speaking'];
-const baseState=()=>({schema:3,revisions:{},completed:{},answers:{},events:{},vocab:{},vocabExposure:{review:[],study:[],test:[],book:[]},vocabDiscovery:{included:[],excluded:[],manual:[]},learningDB:{words:{}},settings:{theme:'light',arabicHelp:false,clickToReview:false,sidebarCollapsed:false,studyLayout:'split',studyRatio:'55-45',studySwap:false,sourceZoom:100,activityListCollapsed:true},last:{page:'home',chapter:1,section:'Main course',activity:null}});
+const baseState=()=>({schema:3,revisions:{},completed:{},answers:{},answerVariants:{},events:{},vocab:{},vocabExposure:{review:[],study:[],test:[],book:[]},vocabDiscovery:{included:[],excluded:[],manual:[]},learningDB:{words:{}},settings:{theme:'light',arabicHelp:false,clickToReview:false,sidebarCollapsed:false,studyLayout:'split',studyRatio:'55-45',studySwap:false,sourceZoom:100,activityListCollapsed:true},last:{page:'home',chapter:1,section:'Main course',activity:null}});
 function stateRichness(s){
   if(!s||typeof s!=='object')return {completed:0,answers:0,vocab:0,events:0,score:0};
   const comp=Object.values(s.completed||{}).filter(Boolean).length;
@@ -172,9 +277,8 @@ function mergeStudyStates(localRaw,remoteRaw,prefer='auto'){
   if(prefer==='remote')merged.settings={...local.settings,...remote.settings};
   return normalizeLoadedState(merged);
 }
-function loadSnapshots(){if(activeProfile)return [];try{const arr=JSON.parse(localStorage.getItem(snapshotsKey)||'[]');return Array.isArray(arr)?arr:[]}catch{return[]}}
+function loadSnapshots(){try{const arr=JSON.parse(localStorage.getItem(snapshotsKey)||'[]');return Array.isArray(arr)?arr:[]}catch{return[]}}
 function saveSnapshot(reason='Auto-backup',customState=null){
-  if(activeProfile)return false;
   try{
     const target=customState||state,r=stateRichness(target);
     if(r.score<=0)return false;
@@ -390,7 +494,10 @@ function deleteManualBookWord(v){
 function unique(a){return [...new Set((a||[]).filter(Boolean))]}
 function normalizeContributionKind(kind){const k=String(kind||'').trim();if(CONTRIBUTION_SECTIONS.includes(k))return k;if(k==='Review')return'Vocabulary';if(k==='wordtest'||k==='WordTest')return'Word Test';if(k==='Pronunciation'||k==='Conversation')return'Speaking';if(['Exercise','Exam','Learn','Main course','Vertiefung','Abschlusstest','General'].includes(k))return'Practice';return null}
 function normalizeEvents(raw){const out={};Object.entries(raw||{}).forEach(([day,e])=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;const src=e&&typeof e==='object'?e:{};const sections=unique([...(src.sections||[]),...(src.kinds||[])].map(normalizeContributionKind));const items=unique(src.items||[]);if(sections.length||items.length)out[day]={sections,items};});return out}
-function normalizeLoadedState(s){const b=baseState(),merged={...b,...((s&&typeof s==='object')?s:{}),settings:{...b.settings,...((s&&s.settings)||{})},last:{...b.last,...((s&&s.last)||{})}};merged.events=normalizeEvents(s&&s.events);merged.vocabExposure={...b.vocabExposure,...((s&&s.vocabExposure)||{})};Object.keys(merged.vocabExposure).forEach(k=>merged.vocabExposure[k]=unique(merged.vocabExposure[k]));merged.vocabDiscovery={included:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.included),excluded:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.excluded),manual:Array.isArray(s&&s.vocabDiscovery&&s.vocabDiscovery.manual)?s.vocabDiscovery.manual.filter(v=>v&&v.id&&v.term):[]};merged.vocabDiscovery.included=merged.vocabDiscovery.included.filter(id=>!merged.vocabDiscovery.excluded.includes(id));merged.learningDB={words:{...((s&&s.learningDB&&s.learningDB.words)||{})}};merged.revisions=s?.revisions&&typeof s.revisions==='object'?s.revisions:{};merged.schema=3;return backfillDiscoveredState(merged)}
+function normalizeLoadedState(s){const b=baseState(),merged={...b,...((s&&typeof s==='object')?s:{}),settings:{...b.settings,...((s&&s.settings)||{})},last:{...b.last,...((s&&s.last)||{})}};
+  const variants=s?.answerVariants;
+  merged.answerVariants=variants&&typeof variants==='object'&&!Array.isArray(variants)?Object.fromEntries(Object.entries(variants).filter(([,value])=>value===true)):{};
+  merged.events=normalizeEvents(s&&s.events);merged.vocabExposure={...b.vocabExposure,...((s&&s.vocabExposure)||{})};Object.keys(merged.vocabExposure).forEach(k=>merged.vocabExposure[k]=unique(merged.vocabExposure[k]));merged.vocabDiscovery={included:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.included),excluded:unique(s&&s.vocabDiscovery&&s.vocabDiscovery.excluded),manual:Array.isArray(s&&s.vocabDiscovery&&s.vocabDiscovery.manual)?s.vocabDiscovery.manual.filter(v=>v&&v.id&&v.term):[]};merged.vocabDiscovery.included=merged.vocabDiscovery.included.filter(id=>!merged.vocabDiscovery.excluded.includes(id));merged.learningDB={words:{...((s&&s.learningDB&&s.learningDB.words)||{})}};merged.revisions=s?.revisions&&typeof s.revisions==='object'?s.revisions:{};merged.schema=3;return backfillDiscoveredState(merged)}
 function loadState(){
   let raw=null;
   try{
@@ -421,7 +528,6 @@ function showStorageStatus(){
   notice.querySelector('.storage-message').textContent=storageError;
 }
 function persistState(){
-  if(activeProfile){captureProfile();return true}
   if(unreadableStoredState!==null){showStorageStatus();return false}
   try{
     localStorage.setItem(storageKey,JSON.stringify(state));
@@ -465,7 +571,7 @@ function saveSyncMeta(){try{localStorage.setItem(syncMetaKey,JSON.stringify(sync
 function cleanSyncUrl(url){return String(url||'').trim().replace(/\?.*$/,'').replace(/\/$/,'')}
 function gasReady(){return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(syncConfig.url||'')&&String(syncConfig.key||'').length>=16}
 function githubReady(){return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(String(syncConfig.ghRepo||'').trim())&&String(syncConfig.ghToken||'').trim().length>=10}
-function cloudReady(){if(activeProfile)return false;return syncConfig.provider==='github'?githubReady():(gasReady()||githubReady())}
+function cloudReady(){return syncConfig.provider==='github'?githubReady():(gasReady()||githubReady())}
 function generateSyncKey(){const bytes=new Uint8Array(18);if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}
 function syncTime(ts){if(!ts)return'Never';try{return new Date(ts).toLocaleString()}catch{return'Unknown'}}
 function setCloudStatus(message,type=''){const el=$('#cloudSyncStatus');if(!el)return;el.textContent=message;el.dataset.state=type}
@@ -484,7 +590,7 @@ function save(){
   const change=Sync.stamp(state,progressBaseline);
   progressBaseline=change.baseline;
   const saved=persistState();
-  if(change.changed&&!activeProfile&&!cloudBootstrapping){
+  if(change.changed&&!cloudBootstrapping){
     syncMeta.localUpdatedAt=change.updatedAt;syncMeta.lastError='';saveSyncMeta();scheduleCloudPush();
   }
   updateStreakUI();return saved;
@@ -567,7 +673,6 @@ async function cloudPull({apply=true,silent=false,merge=true}={}){
   return cloudSyncNow({silent,prefer:merge?null:'remote',upload:false});
 }
 async function cloudPush({silent=false,force=false}={}){
-  if(activeProfile)return false;
   if(syncBusy){syncPending=true;return false}
   const richness=stateRichness(state);
   if(richness.score===0&&!force){if(!silent)setCloudStatus('Blocked empty upload to protect your remote progress.','ok');return false}
@@ -620,7 +725,7 @@ async function cloudSyncNow({silent=false,prefer=null,upload=true}={}){
 function applyThemeWithoutSave(t){state.settings.theme=t;document.documentElement.dataset.theme=t}
 async function tryLoadRepoProgressSeed(){
   const epoch=syncEpoch;
-  if(activeProfile||!defaultUseStaticSeed())return false;
+  if(!defaultUseStaticSeed())return false;
   try{
     if(window.SPEKTRUM_USER_PROGRESS&&typeof window.SPEKTRUM_USER_PROGRESS==='object'){
       const seedState=window.SPEKTRUM_USER_PROGRESS.state||window.SPEKTRUM_USER_PROGRESS;
@@ -649,9 +754,9 @@ async function tryLoadRepoProgressSeed(){
   }catch{}
   return false;
 }
-async function cloudStartupSync(){cloudBootstrapping=false;if(!cloudReady())return;await tryLoadRepoProgressSeed();if(!cloudReady())return;await cloudSyncNow({silent:true});lastCloudCheck=Date.now()}
+async function cloudStartupSync(){cloudBootstrapping=false;await tryLoadRepoProgressSeed();if(!cloudReady())return;await cloudSyncNow({silent:true});lastCloudCheck=Date.now()}
 function maybeCheckCloud(){if(!cloudReady()||document.hidden||Date.now()-lastCloudCheck<30000)return;lastCloudCheck=Date.now();cloudSyncNow({silent:true})}
-function handleCloudOnline(){if(activeProfile){syncProfile(activeProfile).catch(()=>{});return}if(!cloudReady())return;clearTimeout(syncSaveTimer);lastCloudCheck=Date.now();cloudSyncNow({silent:true})}
+function handleCloudOnline(){if(!cloudReady())return;clearTimeout(syncSaveTimer);lastCloudCheck=Date.now();cloudSyncNow({silent:true})}
 function event(kind,id){const section=normalizeContributionKind(kind);if(!section)return;const d=today();const e=state.events[d]||{sections:[],items:[]};e.sections=unique([...(e.sections||[]),section]);if(id)e.items=unique([...(e.items||[]),id]);state.events[d]=e;save()}
 function contributionSections(d){const e=state.events[d];return e?unique((e.sections||[]).map(normalizeContributionKind)):[]}
 function contributionLevel(d){return Math.min(8,contributionSections(d).length)}
@@ -669,7 +774,7 @@ function setTitle(title,eyebrow='Personal study app'){$('#pageTitle').textConten
 function closeMenu(){$('#sidebar').classList.remove('open');$('#backdrop').classList.remove('active')}
 function navActive(page){$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
 function removeLegacyWordReviewUI(){/* Word Review & Shadowing Lab restored in v2.5 */}
-function showPage(page,arg){current.page=page;if(page!=='settings')state.last.page=page;saveViewOnly();navActive(page);closeMenu();window.scrollTo(0,0);({home:renderHome,chapters:renderChapters,vocabulary:renderVocabulary,review:renderReview,mistakes:renderMistakeReview,wordtest:renderWordTest,audio:renderAudio,exam:renderExam,structures:renderStructures,search:renderSearch,progress:renderProgress,settings:renderSettings}[page]||renderHome)(arg)}
+function showPage(page,arg){current.page=page;state.last.page=page;saveViewOnly();navActive(page);closeMenu();window.scrollTo(0,0);({home:renderHome,chapters:renderChapters,vocabulary:renderVocabulary,review:renderReview,mistakes:renderMistakeReview,wordtest:renderWordTest,audio:renderAudio,exam:renderExam,structures:renderStructures,search:renderSearch,progress:renderProgress,settings:renderSettings}[page]||renderHome)(arg)}
 
 function renderHeatmap(){const cells=[],end=new Date();end.setHours(12,0,0,0);const start=new Date(end);start.setDate(end.getDate()-363);let active=0,total=0;for(let i=0;i<364;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const sections=contributionSections(k),l=sections.length;if(l){active++;total+=l}cells.push(`<span class="heat-cell l${l}${k===today()?' today':''}" title="${k}: ${l}/8 sections${l?' · '+sections.join(', '):''}"></span>`)}const t=contributionSections(today()),avg=active?(total/active).toFixed(1):'0';return `<div class="contribution-summary">${active} contribution day${active===1?'':'s'} · average ${avg}/8 · today ${t.length}/8</div><div class="heat-wrap"><div class="heatmap">${cells.join('')}</div></div><div class="contribution-sections">${CONTRIBUTION_SECTIONS.map(x=>`<span class="${t.includes(x)?'active':''}">${t.includes(x)?'✓ ':''}${x}</span>`).join('')}</div>`}
 function nextIncomplete(){return D.activities.find(a=>a.chapter&&a.section==='Main course'&&!completed(a.id))||D.activities.find(a=>a.chapter&&!completed(a.id))}
@@ -745,15 +850,14 @@ function renderMistakeQuestion(session, position) {
   const {activity, index} = session[position];
   const spec = correctionSpec(activity), field = spec.fields[index];
   const location = activity.chapter ? 'Kapitel ' + activity.chapter : 'Start Deutsch 1';
-  const prompt = field.prompt || field.label || 'Question ' + (index + 1);
   const panel = $('#pageHost');
   panel.innerHTML = 
     '<article class="panel mistake-session"><div class="mistake-session-head"><span>Question ' + (position + 1) + ' of ' + session.length + '</span><button class="ghost" id="endMistakes">End review</button></div>' +
     '<div class="muted">' + esc(location) + ' · p. ' + esc(activity.page) + '</div><h2>' + esc(activity.label) + ' · ' + esc(activity.title) + '</h2>' +
     '<div class="mistake-question-layout"><div class="mistake-source">' + audioHtml(activity) + renderStudySource(activity) + '</div>' +
-    '<form id="mistakeAnswerForm"><h3 id="correction-prompt-' + index + '">' + esc(prompt) + '</h3>' + renderCorrectionFieldInput(field, index, '', spec) +
+    '<form id="mistakeAnswerForm"><h3 id="correction-prompt-' + index + '">' + renderCorrectionPrompt(field,index) + '</h3>' + renderCorrectionFieldInput(field, index, '', spec) +
     '<div class="button-row"><button class="primary" id="checkMistake" disabled>Check answer</button><button type="button" class="ghost" id="nextMistake">Skip</button></div>' +
-    '<p class="mistake-feedback" id="correction-feedback-' + index + '" role="status"></p></form></div></article>';
+    '<div class="mistake-feedback" id="correction-feedback-' + index + '" role="status"></div></form></div></article>';
   drawSourceCanvases();
   wireStudyWorkspaceControls(panel, () => renderMistakeQuestion(session, position));
   $$('.full-page', panel).forEach(button => button.onclick = () => showViewer(Number(button.dataset.fullPage)));
@@ -764,6 +868,18 @@ function renderMistakeQuestion(session, position) {
   $('#endMistakes').onclick = renderMistakeReview;
   next.onclick = () => renderMistakeQuestion(session, position + 1);
   input.addEventListener('input', () => { check.disabled = !input.value.trim(); feedback.textContent = ''; });
+  function showResult(){
+    const correct=state.answers[activity.id].check.results[index];
+    showFieldFeedback(feedback,activity,spec,index,input.value,correct,accept=>{
+      const values=[...state.answers[activity.id].lines];
+      values[index]=input.value;
+      if(setAnswerVariant(activity,spec,values,index,accept))showResult();
+    },true);
+    feedback.classList.toggle('correct',correct);
+    check.disabled=input.disabled=correct;
+    $$('.wb-corr-pill',form).forEach(button=>{button.disabled=correct});
+    next.textContent=position+1===session.length?'Finish review':'Next question';
+  }
   form.onsubmit = event => {
     event.preventDefault();
     if (check.disabled || !input.value.trim()) return;
@@ -773,14 +889,7 @@ function renderMistakeQuestion(session, position) {
     const values = [...(record.lines || [])];
     values[index] = input.value;
     storeCorrectionAnswers(activity, spec, values, index);
-    const correct = state.answers[activity.id].check.results[index];
-    feedback.textContent = correct ? '✓ Correct. Removed from your mistakes.' : 'Try again. This question is still in your review list.';
-    feedback.classList.toggle('correct', correct);
-    if (correct) {
-      check.disabled = true; input.disabled = true;
-      $$('.wb-corr-pill', form).forEach(button => { button.disabled = true; });
-    }
-    next.textContent = position + 1 === session.length ? 'Finish review' : 'Next question';
+    showResult();
   };
 }
 
@@ -822,7 +931,9 @@ function wireWorkbench(a,onSaved=()=>{}){
   const host=$('#activityHost')||$('#examHost'),spec=correctionSpec(a);
   if(spec){
     const collect=()=>$$('.wb-line',host).map(input=>input.value);
-    const repaint=()=>applyCorrectionFeedback(a,spec,collect());
+    const repaint=()=>applyCorrectionFeedback(a,spec,collect(),(index,accept)=>{
+      if(setAnswerVariant(a,spec,collect(),index,accept)){repaint();onSaved()}
+    });
     const checkField=index=>{
       const values=collect();if(!String(values[index]??'').trim())return;
       storeCorrectionAnswers(a,spec,values,index);repaint();onSaved();
@@ -841,80 +952,11 @@ function wireWorkbench(a,onSaved=()=>{}){
     repaint();wireRecorder(a);return;
   }
   const saveBtn=$('.save-work',host);if($('#addLine',host))$('#addLine',host).onclick=()=>{const wrap=$('#lineAnswers',host),i=$$('.wb-line',wrap).length;wrap.insertAdjacentHTML('beforeend',`<div class="answer-row"><span>${i+1}</span><input class="answer-input wb-line" placeholder="Answer ${i+1}"></div>`)};$$('.wb-choice',host).forEach(b=>b.onclick=()=>{const row=b.closest('[data-q]');$$('.wb-choice',row).forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});if(saveBtn)saveBtn.onclick=()=>{const rec=state.answers[a.id]||{};if($('#freeAnswer',host))rec.text=$('#freeAnswer',host).value;const lines=$$('.wb-line',host);if(lines.length)rec.lines=lines.map(x=>x.value);const choices=$$('[data-q]',host);if(choices.length)rec.choices=choices.map(r=>$('.selected',r)?.dataset.value||'');rec.savedAt=new Date().toISOString();state.answers[a.id]=rec;event(primaryContributionForActivity(a),a.id);markStudyVocabulary(a);saveBtn.textContent='Saved ✓';setTimeout(()=>saveBtn.textContent=a.kind==='writing'||a.kind==='speaking'?'Save work':'Save answers',900);save()};wireRecorder(a)}
-let mediaRecorder=null;
-function connectRecorder(id, kind, eventId, start, stop, play) {
-  if (!start) return;
-  const profile = activeProfile;
-  const display = blob => {
-    if (!blob || !play.isConnected || activeProfile !== profile) return;
-    play.src = URL.createObjectURL(blob);
-    play.classList.remove('hidden');
-  };
-  loadRecording(id, display);
-  start.onclick = async () => {
-    let stream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({audio:true});
-      if (!start.isConnected || activeProfile !== profile) { stream.getTracks().forEach(t => t.stop()); return; }
-      const recorder = new MediaRecorder(stream), chunks = [];
-      mediaRecorder = recorder;
-      recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-      // Account changes wait for the final microphone chunk and its save.
-      let finished;
-      const recording = new Promise(resolve => { finished = resolve; });
-      recorder.onstop = async () => {
-        try {
-          if (activeProfile === profile) {
-            const blob = new Blob(chunks,{type:recorder.mimeType || 'audio/webm'});
-            await saveRecording(id,blob);
-            display(blob);
-            event(kind,eventId);
-          }
-        } catch (e) { profileNotice('Could not save the recording. ' + e.message); }
-        finally {
-          stream.getTracks().forEach(t => t.stop());
-          pendingClips.delete(recording);
-          finished();
-        }
-      };
-      recorder.start();
-      pendingClips.add(recording);
-      start.classList.add('hidden');
-      stop.classList.remove('hidden');
-    } catch {
-      stream?.getTracks().forEach(t => t.stop());
-      alert('Microphone recording is unavailable in this browser/context.');
-    }
-  };
-  stop.onclick = () => {
-    if (mediaRecorder?.state === 'recording') mediaRecorder.stop();
-    stop.classList.add('hidden');
-    start.classList.remove('hidden');
-  };
-}
-function wireRecorder(a) {
-  connectRecorder(a.id,'Speaking',a.id,$('#recordBtn'),$('#stopRecord'),$('#recordPlayback'));
-}
+let mediaRecorder=null,recordChunks=[];
+function wireRecorder(a){const start=$('#recordBtn'),stop=$('#stopRecord'),play=$('#recordPlayback');if(!start)return;loadRecording(a.id,blob=>{if(blob){play.src=URL.createObjectURL(blob);play.classList.remove('hidden')}});start.onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>e.data.size&&recordChunks.push(e.data);mediaRecorder.onstop=()=>{const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});saveRecording(a.id,blob);play.src=URL.createObjectURL(blob);play.classList.remove('hidden');stream.getTracks().forEach(t=>t.stop());event('Speaking',a.id)};mediaRecorder.start();start.classList.add('hidden');stop.classList.remove('hidden')}catch(e){alert('Microphone recording is unavailable in this browser/context. You can still complete the speaking exercise without recording.')}};stop.onclick=()=>{if(mediaRecorder?.state==='recording')mediaRecorder.stop();stop.classList.add('hidden');start.classList.remove('hidden')}}
 function recDB(cb){try{if(!('indexedDB'in window))return cb(null);const req=indexedDB.open('spektrum-a1-recordings',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('audio'))req.result.createObjectStore('audio')};req.onsuccess=()=>cb(req.result);req.onerror=()=>cb(null)}catch(e){cb(null)}}
-async function saveRecording(id,blob) {
-  if (activeProfile) {
-    const p = activeProfile;
-    const bytes = StudyProfiles.bytes64(new Uint8Array(await blob.arrayBuffer()));
-    p.recordings[id] = {mime:blob.type, at:Date.now(), bytes};
-    if (activeProfile === p) captureProfile();
-    return;
-  }
-  return new Promise((resolve,reject) => recDB(db => {
-    if (!db) { reject(Error('Device storage unavailable.')); return; }
-    const tx = db.transaction('audio','readwrite');
-    tx.objectStore('audio').put(blob,id);
-    tx.oncomplete = () => { db.close(); resolve(); };
-    tx.onabort = tx.onerror = () => reject(tx.error || Error('Could not save recording.'));
-  }));
-}
-function loadRecording(id,cb){
-  if(activeProfile){const clip=activeProfile.recordings[id];cb(clip?new Blob([StudyProfiles.un64(clip.bytes)],{type:clip.mime}):null);return}
-  recDB(db=>{if(!db)return cb(null);const tx=db.transaction('audio','readonly'),r=tx.objectStore('audio').get(id);r.onsuccess=()=>cb(r.result||null);r.onerror=()=>cb(null)})}
+function saveRecording(id,blob){recDB(db=>{if(!db)return;const tx=db.transaction('audio','readwrite');tx.objectStore('audio').put(blob,id)})}
+function loadRecording(id,cb){recDB(db=>{if(!db)return cb(null);const tx=db.transaction('audio','readonly'),r=tx.objectStore('audio').get(id);r.onsuccess=()=>cb(r.result||null);r.onerror=()=>cb(null)})}
 function drawSourceCanvases(){$$('.source-canvas').forEach(c=>{const p=+c.dataset.page,y0=+c.dataset.y0,y1=+c.dataset.y1,img=new Image();img.onload=()=>{const H=807.84,sy=Math.max(0,y0/H*img.naturalHeight),sh=Math.max(20,(y1-y0)/H*img.naturalHeight);c.width=img.naturalWidth;c.height=Math.round(sh);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,sy,img.naturalWidth,sh,0,0,c.width,c.height)};img.src=pageImage(p);c.onclick=()=>showViewer(p)})}
 function showViewer(p){const page=D.pages.find(x=>x.page===p)||{page:p,text:''};$('#viewerBody').innerHTML='<div class="viewer-study">'+renderStudySource({...page,id:'page-'+p},true)+'</div>';$('#viewer').classList.add('open');document.body.style.overflow='hidden'}
 function closeViewer(){$('#viewer').classList.remove('open');$('#viewerBody').innerHTML='';document.body.style.overflow=''}
@@ -998,7 +1040,7 @@ function clearReviewAutoFlip(){if(reviewAutoFlipTimer){clearTimeout(reviewAutoFl
 function scheduleReviewAutoFlip(){/* Stage 1: intentionally disabled. Review cards flip only on user action. */}
 function renderReview(){clearReviewAutoFlip();setTitle('Word Review & Shadowing','Spaced repetition flashcards & pronunciation lab');const ch=activeReviewChapter(),wantedSet=activeReviewSet(ch),info=(!reviewQueue.length||reviewChapter!==ch||reviewQueueInfo?.set!==wantedSet||reviewQueueInfo?.mode!==reviewPoolMode||reviewQueueInfo?.chMode!==reviewSelectedChapter)?buildReviewQueue():(reviewQueueInfo||{ch,set:1,due:0,newCount:0});if(!reviewQueue.length){$('#pageHost').innerHTML='<section class="panel review-card"><h2>No words in this selection.</h2><p class="muted">Save a word from Study text, or return to all review words.</p><button type="button" class="secondary" id="reviewAllWords">All review words</button></section>';$('#reviewAllWords').onclick=()=>{reviewPoolMode='words';reviewSelectedChapter='auto';reviewQueue=[];renderReview()};return}const item=reviewQueue[cardIndex%reviewQueue.length],v={...item,context:state.vocab[item.id]?.studyContext||item.context},r=vocabRec(v),meaning=reviewMeaning(v),arabic=reviewArabic(v);markVocabularySeen(v,'review');markVocabularySeen(relatedWordsForCard(v),'review-word');$('#pageHost').innerHTML=`<article class="panel flashcard-panel" style="margin-top:0"><div class="panel-head"><div><h2>Word Review & Shadowing</h2><p class="muted">Flip the card, listen, practise pronunciation in the Shadowing Lab, then rate recall.</p></div><span id="cardCounter">${cardIndex+1} / ${reviewQueue.length}</span></div><div class="word-toolbar" style="margin-bottom:10px"><select class="select-input" id="reviewPoolSelect"><option value="words" ${reviewPoolMode==='words'?'selected':''}>Words (${wordReviewPool().length})</option><option value="saved" ${reviewPoolMode==='saved'?'selected':''}>Saved from texts (${savedStudyWords().length})</option><option value="phrases" ${reviewPoolMode==='phrases'?'selected':''}>Phrases & sentences (${V.length})</option></select><select class="select-input" id="reviewChapterSelect"><option value="auto" ${reviewSelectedChapter==='auto'?'selected':''}>${reviewPoolMode==='saved'?'All chapters':`Aligned chapter (Kapitel ${ch})`}</option>${D.chapters.map(c=>`<option value="${c.id}" ${String(reviewSelectedChapter)===String(c.id)?'selected':''}>Kapitel ${c.id} · ${esc(c.title)}</option>`).join('')}</select><button class="secondary" id="goToWordTestBtn" type="button">Go to Vocabulary Testing →</button></div><div class="review-summary"><span>${info.due} due</span>${reviewPoolMode==='saved'?`<span>${reviewQueue.length} saved words</span>`:`<span>${info.newCount} new in active set</span><span>Kapitel ${info.ch} · set ${info.set}</span>`}<span>Next review: ${esc(r.due)}</span></div><div class="flashcard" id="flashcard" tabindex="0"><div class="card-face front"><span class="card-label">GERMAN</span><h2>${esc(v.term)} <button class="link-button" id="speakCard" aria-label="Listen">🔊</button></h2><p>${esc(v.hint||`Kapitel ${v.chapter}`)}</p><small>Click or press Space to flip</small></div><div class="card-face back"><span class="card-label">MEANING (ENGLISH)</span><h2>${esc(meaning)}</h2>${state.settings.arabicHelp&&arabic?`<p class="card-arabic" dir="rtl">${esc(arabic)}</p>`:''}<p>${esc(v.context||v.hint||'')}</p><small>Memory tip: ${esc(v.tip||'Say it aloud once before rating.')} · Status: ${esc(r.status)} · Next review: ${esc(r.due)}</small></div></div><div class="rating-row"><button class="danger-soft" data-rating="again">Again (1d)</button><button class="warning-soft" data-rating="hard">Hard</button><button class="success-soft" data-rating="good">Good</button></div><div class="shadowing-lab"><div class="shadowing-head"><div><b>Vocabulary audio & shadowing</b><small>Practise the German item aloud and compare your recording.</small></div><span class="sequence-status">Ready</span></div><div class="shadowing-target" id="reviewShadowTarget">${esc(v.term)}</div><div class="shadowing-actions"><select id="reviewShadowMode"><option value="word">Practise item</option>${v.context?'<option value="example">Practise example</option>':''}</select><button class="primary" id="reviewPlay">🔊 Play</button><button class="secondary" id="reviewSlow">🐢 Slow</button><button class="record-button" id="reviewRecord">🎙️ Record</button><button class="secondary hidden" id="reviewStop">■ Stop</button><audio id="reviewPlayback" controls class="hidden"></audio></div></div></article>`;$('#reviewPoolSelect').onchange=e=>{reviewPoolMode=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#reviewChapterSelect').onchange=e=>{reviewSelectedChapter=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#goToWordTestBtn').onclick=()=>showPage('wordtest');$('#flashcard').onclick=e=>{if(e.target.closest('button'))return;clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')};$('#flashcard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')}};$('#speakCard').onclick=e=>{e.stopPropagation();speakGerman(v.term)};const target=()=>$('#reviewShadowMode').value==='example'?(v.context||v.term):v.term;const syncTarget=()=>$('#reviewShadowTarget').textContent=target();$('#reviewShadowMode').onchange=syncTarget;$('#reviewPlay').onclick=()=>speakGerman(target(),.9);$('#reviewSlow').onclick=()=>speakGerman(target(),.68);wireReviewRecorder(v,target);$$('[data-rating]').forEach(b=>b.onclick=()=>rateCard(v,b.dataset.rating))}
 function rateCard(v,rating){clearReviewAutoFlip();scheduleWord(v,rating);event('Vocabulary',v.id);cardIndex=(cardIndex+1)%Math.max(1,reviewQueue.length);renderReview()}
-function wireReviewRecorder(v){connectRecorder('review-'+v.id,'Vocabulary',v.id,$('#reviewRecord'),$('#reviewStop'),$('#reviewPlayback'))}
+function wireReviewRecorder(v,target){const start=$('#reviewRecord'),stop=$('#reviewStop'),play=$('#reviewPlayback');if(!start)return;loadRecording(`review-${v.id}`,blob=>{if(blob){play.src=URL.createObjectURL(blob);play.classList.remove('hidden')}});start.onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>e.data.size&&recordChunks.push(e.data);mediaRecorder.onstop=()=>{const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});saveRecording(`review-${v.id}`,blob);play.src=URL.createObjectURL(blob);play.classList.remove('hidden');stream.getTracks().forEach(t=>t.stop());event('Vocabulary',v.id)};mediaRecorder.start();start.classList.add('hidden');stop.classList.remove('hidden')}catch(e){alert('Microphone recording is unavailable in this browser/context.')}};stop.onclick=()=>{if(mediaRecorder?.state==='recording')mediaRecorder.stop();stop.classList.add('hidden');start.classList.remove('hidden')}}
 
 function nounArticle(v){const m=String(v.term).trim().match(/^(der|die|das)\s+/i);return m?m[1].toLowerCase():''}
 function bareWord(v){return String(v.term).trim().replace(/^(der|die|das)\s+/i,'').replace(/[.!?]+$/,'').trim()}
@@ -1238,263 +1280,11 @@ function bulkRecoverChapterProgress(chId,secScope,fillAnswers=true){
   save();
   return count;
 }
-  function mergeProfileData(local, remote) {
-    const newest = local.updatedAt >= remote.updatedAt ? local : remote;
-    const merged = mergeStudyStates(local.state, remote.state);
-    merged.settings = {...newest.state.settings};
-    merged.last = {...newest.state.last};
-    const recordings = {...remote.recordings};
-    for (const [id, clip] of Object.entries(local.recordings)) {
-      if (!recordings[id] || clip.at >= recordings[id].at) recordings[id] = clip;
-    }
-    return {state:merged, recordings, updatedAt:newest.updatedAt};
-  }
-  function profileNotice(message) {
-    profileMessage = message;
-    const status = $('#profileStatus'), indicator = $('#profileIndicator');
-    if (status) status.textContent = message;
-    if (indicator) {
-      indicator.hidden = !activeProfile;
-      indicator.textContent = activeProfile ? activeProfile.name + ' · ' + message : '';
-    }
-  }
-  function captureProfile() {
-    if (switchingView) return;
-    const p = activeProfile;
-    const serial = JSON.stringify({state, recordings:p.recordings});
-    if (p.serial === serial) return;
-    p.serial = serial;
-    p.updatedAt = Date.now();
-    p.rev++;
-    profileNotice('Saving…');
-    checkpoint(p).catch(e => { if (p === activeProfile) profileNotice('Device save failed. ' + e.message); });
-    clearTimeout(p.timer);
-    p.timer = setTimeout(() => syncProfile(p).catch(() => {}), 1800);
-  }
-  function checkpoint(p) {
-    if (!p.localTask) {
-      p.localTask = (async () => {
-        while (p.localRev < p.rev) {
-          const rev = p.rev;
-          const envelope = await StudyProfiles.seal(p.secret, {...JSON.parse(p.serial), updatedAt:p.updatedAt});
-          const row = {scope:p.scope, key:p.tabKey, envelope};
-          await StudyProfiles.journal.save(row);
-          p.localRev = rev;
-          p.row = row;
-        }
-      })().finally(() => { p.localTask = null; });
-    }
-    return p.localTask;
-  }
-  async function syncProfile(p) {
-    if (p.netTask) return p.netTask;
-    if (!p.config.token) {
-      await checkpoint(p);
-      if (p === activeProfile && !p.config.token) profileNotice('Changes stay on this device until you add a GitHub token.');
-      return;
-    }
-    p.netTask = (async () => {
-      let conflicts = 0;
-      while (p.syncedRev < p.rev) {
-        await checkpoint(p);
-        const rev = p.localRev, row = p.row;
-        try {
-          p.sha = await StudyProfiles.put(p.config, p.id, row.envelope, p.sha);
-        } catch (e) {
-          if (![409,422].includes(e.status) || ++conflicts > 2) throw e;
-          const remote = await StudyProfiles.read(p.config, p.id);
-          if (!remote || remote.sha === p.sha) throw e;
-          const data = await StudyProfiles.unseal(p.secret, remote.envelope);
-          if (p !== activeProfile) return;
-          const merged = mergeProfileData({...JSON.parse(p.serial), updatedAt:p.updatedAt}, data);
-          p.sha = remote.sha;
-          p.recordings = merged.recordings;
-          state = normalizeLoadedState(merged.state);
-          progressBaseline = Sync.capture(state);
-          captureProfile();
-          continue;
-        }
-        p.syncedRev = rev;
-        await StudyProfiles.journal.clear(row);
-        for (const old of p.drafts) await StudyProfiles.journal.clear(old.row);
-        p.drafts = [];
-      }
-      if (p === activeProfile) profileNotice('Saved to GitHub');
-    })().catch(e => {
-      if (p === activeProfile) profileNotice((p.localRev === p.rev ? 'Saved on this device. ' : 'Save pending. ') + e.message);
-      throw e;
-    }).finally(() => { p.netTask = null; });
-    return p.netTask;
-  }
-  function readGuestRecordings() {
-    return new Promise((resolve, reject) => recDB(db => {
-      if (!db) { reject(Error('Could not read recordings from this device.')); return; }
-      const tx = db.transaction('audio','readonly'), store = tx.objectStore('audio');
-      const ids = store.getAllKeys(), clips = store.getAll();
-      tx.onerror = tx.onabort = () => reject(tx.error || Error('Could not copy recordings.'));
-      tx.oncomplete = async () => {
-        db.close();
-        try {
-          const entries = await Promise.all(clips.result.map(async (blob, i) => [ids.result[i], {
-            mime:blob.type, at:0, bytes:StudyProfiles.bytes64(new Uint8Array(await blob.arrayBuffer()))
-          }]));
-          resolve(Object.fromEntries(entries));
-        } catch (e) { reject(e); }
-      };
-    }));
-  }
-  function restoreProfileView(data, guestSettings = false) {
-    switchingView = true;
-    try {
-      clearReviewAutoFlip(); clearWordAdvanceTimer();
-      wordTestSession = null; reviewQueue = []; cardIndex = 0; reviewQueueInfo = null; reviewChapter = null;
-      reviewPoolMode = 'words'; reviewSelectedChapter = 'auto'; studyWordSelection = null;
-      state = normalizeLoadedState(data);
-      progressBaseline = Sync.capture(state);
-      applyThemeWithoutSave(state.settings.theme); applySidebar(); updateStreakUI(); updateStartDeutschNavIcon(); showStorageStatus();
-      current = {...state.last};
-      if (guestSettings) showPage('settings');
-      else if (current.page === 'chapter' && D.chapters.some(c => c.id === current.chapter)) openChapter(current.chapter, current.section, current.activity);
-      else showPage(current.page === 'chapter' || current.page === 'settings' ? 'home' : current.page || 'home');
-    } finally { switchingView = false; }
-  }
-  function profileDevice() {
-    try { const saved = JSON.parse(localStorage.getItem(profileDeviceKey)); if (saved) return saved; } catch {}
-    const repo = detectGithubRepoFromLocation() || syncConfig.ghRepo;
-    if (syncConfig.ghToken && repo.toLowerCase() === syncConfig.ghRepo.toLowerCase()) {
-      return {repo, branch:syncConfig.ghBranch, token:syncConfig.ghToken};
-    }
-    return {repo, branch:'', token:''};
-  }
-  function profilePanel() {
-    const p = activeProfile, cfg = p?.config || profileDevice();
-    return `<section class="panel profile-panel" aria-labelledby="profileHeading">
-      <h2 id="profileHeading">Study profile</h2>
-      <p class="muted">${p ? 'Signed in as <b>' + esc(p.name) + '</b>' : 'You are studying as a guest on this device. Open a profile to resume your saved work.'}</p>
-      ${p ? '<div class="button-row"><button class="primary" id="profileSync" type="button">Save now</button><button class="secondary" id="profileLock" type="button">Sign out</button></div>' : ''}
-      <form id="profileForm">
-        <details id="profileConnection" ${!cfg.repo ? 'open' : ''}><summary>GitHub storage${cfg.repo ? ' · ' + esc(cfg.repo) : ''}</summary>
-          <p class="muted">A public profile opens with your username and password. Add a GitHub token to upload changes or access a private repository. For uploads, grant Contents read and write access to this repository.</p>
-          <label>GitHub token<input class="answer-input" id="profileToken" type="password" autocomplete="off"></label>
-          ${p ? '<button class="secondary" id="profileConnect" type="button">Connect and sync</button>' : ''}
-          <details id="profileLocation" ${!cfg.repo ? 'open' : ''} ${p ? 'hidden' : ''}><summary>Change repository or branch</summary>
-            <label>Repository<input class="answer-input" id="profileRepo" placeholder="owner/repository" value="${esc(cfg.repo || '')}" spellcheck="false"></label>
-            <label>Branch<input class="answer-input" id="profileBranch" placeholder="Repository default" value="${esc(cfg.branch || '')}" spellcheck="false"></label>
-          </details>
-        </details>
-        ${p ? '<details id="profileCopy"><summary>Create an independent profile</summary>' : ''}
-        <div class="profile-fields">
-          <label>Username<input class="answer-input" id="profileUsername" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-          <label>Password<input class="answer-input" id="profilePassword" type="password" autocomplete="${p ? 'new-password' : 'current-password'}" required></label>
-        </div>
-        ${p ? '' : '<button class="primary" type="submit" id="profileOpen">Open profile</button><details id="profileCopy"><summary>Create a profile</summary>'}
-          <p class="muted">Choose an unused username and a password of at least 10 characters. Keep the password to unlock this profile on another device.</p>
-          <label>Starting progress<select class="select-input" id="profileSource"><option value="copy">Copy my current progress and recordings</option><option value="empty">Start from zero</option></select></label>
-          <button class="${p ? 'primary' : 'secondary'}" id="profileCreate" type="submit">Create profile</button>
-        </details>
-      </form>
-      <p class="muted profile-status" id="profileStatus" role="status">${esc(profileMessage)}</p>
-    </section>`;
-  }
-  function wireProfiles() {
-    const source = activeProfile;
-    $('#profileToken').value = (source?.config || profileDevice()).token || '';
-    if (!source) $('#profileCopy').ontoggle = e => {
-      $('#profilePassword').autocomplete = e.currentTarget.open ? 'new-password' : 'current-password';
-    };
-    const run = async action => {
-      if (profileBusy) return;
-      profileBusy = true;
-      const shell = $('#appShell');
-      shell.inert = true;
-      try {
-        if (mediaRecorder?.state === 'recording') mediaRecorder.stop();
-        await Promise.all(pendingClips);
-        await action();
-      } catch (e) { profileNotice(e.message || 'Could not access the profile.'); }
-      finally { shell.inert = false; profileBusy = false; }
-    };
-    $('#profileForm').onsubmit = e => {
-      e.preventDefault();
-      const creating = !!source || e.submitter?.id === 'profileCreate';
-      const username = $('#profileUsername').value, password = $('#profilePassword').value;
-      const copy = $('#profileSource').value === 'copy';
-      run(async () => {
-        if (!source && !$('#profileRepo').value.trim()) {
-          $('#profileConnection').open = $('#profileLocation').open = true;
-          throw Error('Enter the repository once. The site address does not identify a GitHub repository.');
-        }
-        const config = source?.config || StudyProfiles.connection($('#profileRepo').value, $('#profileBranch').value, $('#profileToken').value);
-        if (creating && !config.token) {
-          $('#profileConnection').open = true;
-          throw Error(source ? 'Add a GitHub token and select Connect and sync before creating a copy.' : 'Add a GitHub token to create a profile in this repository.');
-        }
-        profileNotice(creating ? 'Creating profile…' : 'Unlocking profile…');
-        if (creating && password.length < 10) throw Error('Choose a password of at least 10 characters.');
-        if (source) await syncProfile(source);
-        const initial = creating ? {
-          state:copy ? JSON.parse(JSON.stringify(state)) : baseState(),
-          recordings:copy ? (source ? source.recordings : await readGuestRecordings()) : {}, updatedAt:Date.now()
-        } : undefined;
-        let p;
-        try { p = await StudyProfiles.access(config, username, password, initial); }
-        catch (e) {
-          if (!config.token && (e.status === 403 || e.message.includes('GitHub token'))) $('#profileConnection').open = true;
-          throw e;
-        }
-        const recovered = p.drafts.reduce((data,draft) => mergeProfileData(data,draft.data), p.data);
-        const needsUpload = p.drafts.length > 0;
-        if (source) clearTimeout(source.timer);
-        clearTimeout(syncSaveTimer); syncEpoch++; syncPending = false;
-        try { localStorage.setItem(profileDeviceKey, JSON.stringify(p.config)); } catch {}
-        $('#profilePassword').value = '';
-        activeProfile = p;
-        p.recordings = recovered.recordings;
-        p.tabKey = p.scope + '/' + crypto.randomUUID();
-        p.syncedRev = p.localRev = p.rev = 0;
-        p.serial = needsUpload ? '' : JSON.stringify({state:recovered.state, recordings:p.recordings});
-        delete p.data;
-        storageError = unreadableStoredState = null;
-        restoreProfileView(recovered.state);
-        profileNotice(p.config.token ? 'Saved to GitHub' : 'Profile opened. Add a GitHub token to upload changes.');
-        if (needsUpload) captureProfile();
-      });
-    };
-    if (!source) return;
-    const connectAndSync = () => run(async () => {
-      const token = $('#profileToken').value.trim();
-      if (!token) {
-        $('#profileConnection').open = true;
-        throw Error('Add a GitHub token with Contents read and write access to upload your changes.');
-      }
-      if (token !== source.config.token) {
-        const config = {...source.config, token};
-        if (!await StudyProfiles.read(config, source.id)) throw Error('This token cannot access the profile.');
-        source.config = config;
-        try { localStorage.setItem(profileDeviceKey, JSON.stringify(config)); } catch {}
-      }
-      await syncProfile(source);
-    });
-    $('#profileConnect').onclick = $('#profileSync').onclick = connectAndSync;
-    $('#profileLock').onclick = () => run(async () => {
-      clearTimeout(source.timer);
-      await checkpoint(source);
-      let pending = false;
-      try { await syncProfile(source); pending = source.syncedRev < source.rev; } catch { pending = true; }
-      clearTimeout(source.timer);
-      activeProfile = null;
-      storageError = unreadableStoredState = null;
-      restoreProfileView(loadState(), true);
-      profileNotice(pending ? 'Signed out. Open this profile again to sync changes saved on this device.' : 'Signed out.');
-    });
-  }
 function renderSettings(){
   setTitle('Settings','Sync, Recovery & Preferences');
   const connected=cloudReady(),prov=syncConfig.provider||'github',snaps=loadSnapshots(),rich=stateRichness(state);
   $('#pageHost').innerHTML=`
-  ${profilePanel()}
-  <details class="panel" ${activeProfile?'hidden inert':''} ${connected?'open':''}>
-    <summary>Legacy single-file sync</summary>
+  <section class="panel" style="margin-top:0">
     <div class="panel-head"><div><h2>Multi-Device Sync (GitHub & Cloud)</h2><p class="muted"><b>Anti-Wipe Protection Active:</b> Opening the app on a second empty device will never overwrite your saved progress. Progress from both devices is automatically merged.</p></div><span class="badge">${connected?'Connected':'Not connected'}</span></div>
     <label class="field-label" for="syncProvider">Sync Method</label>
     <select class="wide-select" id="syncProvider">
@@ -1502,7 +1292,7 @@ function renderSettings(){
       <option value="gas" ${prov==='gas'?'selected':''}>Google Drive (via Google Apps Script Web App)</option>
     </select>
     <div id="githubSyncBox" class="${prov==='github'?'':'hidden'}" style="margin-top:12px">
-      <div class="notice" style="margin-bottom:12px">Enter the repository, file path and a token with Contents read and write access to sync this device’s guest progress to one shared JSON file.</div>
+      <div class="notice" style="margin-bottom:12px"><b>How GitHub Sync works:</b> Static websites on GitHub Pages cannot save browser data to your repository automatically unless connected to the GitHub API or saved as <code>data/user-progress.json</code>. Enter your repository name and a GitHub Personal Access Token (with <code>Contents: Read & write</code> permission on your repo), or click <b>Download data/user-progress.json</b> below and place it inside your repo's <code>data/</code> folder so every device loads your progress automatically!</div>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
         <div><label class="field-label" for="ghRepo">GitHub Repository (owner/repo)</label><input class="answer-input" style="width:100%" id="ghRepo" placeholder="e.g. username/spektrum-a1" value="${esc(syncConfig.ghRepo||detectGithubRepoFromLocation()||'')}"></div>
         <div><label class="field-label" for="ghBranch">Branch</label><input class="answer-input" style="width:100%" id="ghBranch" placeholder="main" value="${esc(syncConfig.ghBranch||'main')}"></div>
@@ -1524,7 +1314,7 @@ function renderSettings(){
       <button class="ghost" id="disconnectCloud" ${connected?'':'disabled'}>Disconnect</button>
     </div>
     <div class="notice" id="cloudSyncStatus" style="margin-top:12px" data-state="${syncMeta.lastError?'error':connected?'ok':''}">${syncMeta.lastError?`Last error: ${esc(syncMeta.lastError)}`:connected?`Smart Sync is active · last check ${syncTime(syncMeta.lastPullAt)} · last upload ${syncTime(syncMeta.lastPushAt)}`:'Choose GitHub Repository Sync or Google Apps Script above, then click Save & Smart Sync.'}</div>
-  </details>
+  </section>
 
   <section class="panel">
     <div class="panel-head"><div><h2>Quick Progress Recovery & Chapter Restore</h2><p class="muted">Lost progress after switching devices? Instantly restore completed status, verified model answers, and seen vocabulary for any chapters you already finished.</p></div><span class="badge">${rich.completed} exercises done</span></div>
@@ -1544,8 +1334,8 @@ function renderSettings(){
     <p class="muted" id="recoverFeedback" style="margin:4px 0 0"></p>
   </section>
 
-  <section class="panel" ${activeProfile?'hidden inert':''}>
-    <div class="panel-head"><div><h2>Backup & GitHub Repo File (<code>user-progress.json</code>)</h2><p class="muted">Export guest progress as JSON for manual import. Devices configured for legacy sync can also merge a copy placed in the site’s <code>data/</code> folder.</p></div></div>
+  <section class="panel">
+    <div class="panel-head"><div><h2>Backup & GitHub Repo File (<code>user-progress.json</code>)</h2><p class="muted">You can download <code>user-progress.json</code> and commit it inside your GitHub repository’s <code>data/</code> folder (<code>a1/data/user-progress.json</code>). Every device that opens your GitHub Pages link will automatically load and merge it on startup!</p></div></div>
     <div class="button-row">
       <button class="primary" id="exportRepoSeedBtn" type="button">⬇ Download user-progress.json (for GitHub data/ folder)</button>
       <button class="secondary" id="exportBtn" type="button">Export backup JSON</button>
@@ -1558,7 +1348,6 @@ function renderSettings(){
   <section class="panel"><h2>Study display</h2><div class="settings-row study-word-setting"><div><label for="clickToReviewSetting"><b>Click words to add to review</b></label><p class="muted">Open Study text below the book image to click a word, add its meaning and save it for review. Images stay visible.</p></div><select id="clickToReviewSetting"><option value="off">Off</option><option value="on">On</option></select></div><div class="settings-row"><div><b>Exercise study layout</b><p class="muted">Keep the book visual and answer inputs visible at the same time without scrolling up and down.</p></div><select id="studyLayoutSetting"><option value="split">Side-by-side Split (Recommended)</option><option value="pinned">Pinned Top</option><option value="stacked">Classic Stacked</option></select></div><div class="settings-row"><div><b>Appearance</b></div><select id="themeSetting"><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="settings-row"><div><b>Desktop sidebar</b><p class="muted">The hamburger button is always visible on laptop/desktop and toggles the sidebar.</p></div><select id="sidebarSetting"><option value="open">Open</option><option value="collapsed">Collapsed</option></select></div><div class="settings-row"><div><b>Arabic help</b><p class="muted">English interface is primary; optional Arabic instructions appear only when enabled.</p></div><select id="arabicSetting"><option value="on">On</option><option value="off">Off</option></select></div></section>
   <section class="panel"><div class="settings-row"><div><b>App version</b><p class="muted">Spektrum A1+</p></div><span class="badge">${esc(APP_VERSION)}</span></div></section>`;
 
-  wireProfiles();
   $('#clickToReviewSetting').value=state.settings.clickToReview?'on':'off';
   $('#clickToReviewSetting').onchange=event=>{state.settings.clickToReview=event.target.value==='on';save()};
   $('#arabicSetting').value=state.settings.arabicHelp?'on':'off';
@@ -1617,7 +1406,7 @@ function renderSettings(){
     a.href=URL.createObjectURL(blob);a.download='user-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
   };
   $('#exportBtn').onclick=downloadProgressBackup;
-  $('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const importProfile=activeProfile,r=new FileReader();r.onload=()=>{try{if(activeProfile!==importProfile)return;const parsed=JSON.parse(r.result),incoming=parsed?.state&&typeof parsed.state==='object'?parsed.state:parsed;saveSnapshot('Before JSON import');state=mergeStudyStates(state,incoming,'remote');unreadableStoredState=null;setUseStaticSeed(true);save();applyThemeWithoutSave(state.settings.theme);applySidebar();alert(`Progress imported and merged (${stateRichness(state).completed} completed exercises).`);renderSettings()}catch{alert('This backup could not be imported.')}};r.readAsText(f)};
+  $('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result),incoming=parsed?.state&&typeof parsed.state==='object'?parsed.state:parsed;saveSnapshot('Before JSON import');state=mergeStudyStates(state,incoming,'remote');unreadableStoredState=null;setUseStaticSeed(true);save();applyThemeWithoutSave(state.settings.theme);applySidebar();alert(`Progress imported and merged (${stateRichness(state).completed} completed exercises).`);renderSettings()}catch{alert('This backup could not be imported.')}};r.readAsText(f)};
   $('#resetBtn').onclick=()=>{
     if(!confirm('Reset study progress on this device and disconnect cloud sync? A local snapshot will be saved first. Your remote backup will remain unchanged.'))return;
     saveSnapshot('Before manual reset');syncEpoch++;syncPending=false;clearTimeout(syncSaveTimer);
@@ -1726,6 +1515,5 @@ removeLegacyWordReviewUI();applyLevelBranding();$$('.nav-item').forEach(b=>b.onc
 applyThemeWithoutSave(state.settings.theme||'light');applySidebar();injectStreakStyles();injectStartDeutschStyles();updateStreakUI();updateStartDeutschNavIcon();initGermanKeyboard();initStudyWordPicker();injectCorrectionStyles();injectWordTestStyles();
 if(state.last?.page==='chapter')openChapter(state.last.chapter||1,state.last.section||'Main course',state.last.activity||null);else showPage(state.last?.page||'home');
 showStorageStatus();
-window.addEventListener('beforeunload',e=>{if(activeProfile&&(activeProfile.rev>activeProfile.localRev||pendingClips.size)){e.preventDefault();e.returnValue=''}});
 cloudStartupSync();
 })();
