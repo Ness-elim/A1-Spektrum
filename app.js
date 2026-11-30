@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.5';
+const APP_VERSION='v2.11.7';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -874,7 +874,7 @@ function setTitle(title,eyebrow='Personal study app'){$('#pageTitle').textConten
 function closeMenu(){$('#sidebar').classList.remove('open');$('#backdrop').classList.remove('active')}
 function navActive(page){$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
 function removeLegacyWordReviewUI(){/* Word Review & Shadowing Lab restored in v2.5 */}
-function showPage(page,arg){current.page=page;state.last.page=page;saveViewOnly();navActive(page);closeMenu();window.scrollTo(0,0);({home:renderHome,chapters:renderChapters,vocabulary:renderVocabulary,review:renderReview,mistakes:renderMistakeReview,wordtest:renderWordTest,audio:renderAudio,exam:renderExam,structures:renderStructures,search:renderSearch,progress:renderProgress,settings:renderSettings}[page]||renderHome)(arg)}
+function showPage(page,arg){clearWordAdvanceTimer();wordTestSession=null;current.page=page;state.last.page=page;saveViewOnly();navActive(page);closeMenu();window.scrollTo(0,0);({home:renderHome,chapters:renderChapters,vocabulary:renderVocabulary,review:renderReview,mistakes:renderMistakeReview,wordtest:renderWordTest,audio:renderAudio,exam:renderExam,structures:renderStructures,search:renderSearch,progress:renderProgress,settings:renderSettings}[page]||renderHome)(arg)}
 
 function renderHeatmap(){const cells=[],end=new Date();end.setHours(12,0,0,0);const start=new Date(end);start.setDate(end.getDate()-363);let active=0,total=0;for(let i=0;i<364;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const sections=contributionSections(k),l=sections.length;if(l){active++;total+=l}cells.push(`<span class="heat-cell l${l}${k===today()?' today':''}" title="${k}: ${l}/8 sections${l?' · '+sections.join(', '):''}"></span>`)}const t=contributionSections(today()),avg=active?(total/active).toFixed(1):'0';return `<div class="contribution-summary">${active} contribution day${active===1?'':'s'} · average ${avg}/8 · today ${t.length}/8</div><div class="heat-wrap"><div class="heatmap">${cells.join('')}</div></div><div class="contribution-sections">${CONTRIBUTION_SECTIONS.map(x=>`<span class="${t.includes(x)?'active':''}">${t.includes(x)?'✓ ':''}${x}</span>`).join('')}</div>`}
 function nextIncomplete(){return D.activities.find(a=>a.chapter&&a.section==='Main course'&&!completed(a.id))||D.activities.find(a=>a.chapter&&!completed(a.id))}
@@ -997,8 +997,9 @@ function chapterCard(ch){const p=chapterProgress(ch.id);return `<article class="
 function renderChapters(){setTitle('Chapters','12 chapters · complete book flow');$('#pageHost').innerHTML=`<section class="panel" style="margin-top:0"><div class="panel-head"><div><h2>Course map</h2><p class="muted">Open any chapter. Main course, Vertiefung, overview pages and the chapter test are kept separate.</p></div></div><div class="grid chapter-grid">${D.chapters.map(ch=>chapterCard(ch)).join('')}</div></section>`;$$('[data-ch]').forEach(e=>e.onclick=()=>openChapter(+e.dataset.ch))}
 function openChapter(ch,section='Main course',aid=null){current={page:'chapter',chapter:ch,section,activity:aid};state.last={page:'chapter',chapter:ch,section,activity:aid};saveViewOnly();navActive('chapters');renderChapter()}
 function openActivity(id){const a=D.activities.find(x=>x.id===id);if(!a)return;openChapter(a.chapter,a.section,id)}
-function renderChapter(){const ch=D.chapters.find(x=>x.id===current.chapter);setTitle(`Kapitel ${ch.id}: ${ch.title}`,`Book pages ${ch.bookPages}`);let sec=current.section||'Main course';const secNames=['Main course','Vertiefung','Übersichten','Abschlusstest','Book pages'];let acts=sec==='Book pages'?[]:chapterActivities(ch.id).filter(a=>a.section===sec);if(sec==='Main course')acts=[...chapterActivities(ch.id).filter(a=>a.section==='Overview'),...acts];let a=current.activity?acts.find(x=>x.id===current.activity):null;if(!a&&acts.length)a=acts.find(x=>!completed(x.id))||acts[0];if(a)current.activity=a.id;state.last={...current};saveViewOnly();
-$('#pageHost').innerHTML=`<div class="chapter-top"><div><span class="badge">KAPITEL ${ch.id}</span><h2 style="margin:8px 0 4px">${esc(ch.title)}</h2><span class="muted">${esc(ch.summary)}</span></div><div><strong>${chapterProgress(ch.id).pct}%</strong> complete</div></div><div class="chapter-tabs">${secNames.map(s=>`<button class="${s===sec?'primary':'ghost'}" data-sec="${s}">${s}</button>`).join('')}</div><div id="chapterBody"></div>`;
+function renderChapter(){clearWordAdvanceTimer();wordTestSession=null;const ch=D.chapters.find(x=>x.id===current.chapter);setTitle(`Kapitel ${ch.id}: ${ch.title}`,`Book pages ${ch.bookPages}`);let sec=current.section||'Main course';const secNames=['Main course','Vertiefung','Übersichten','Abschlusstest','Book pages'];let acts=sec==='Book pages'?[]:chapterActivities(ch.id).filter(a=>a.section===sec);if(sec==='Main course')acts=[...chapterActivities(ch.id).filter(a=>a.section==='Overview'),...acts];let a=current.activity?acts.find(x=>x.id===current.activity):null;if(!a&&acts.length)a=acts.find(x=>!completed(x.id))||acts[0];if(a)current.activity=a.id;state.last={...current};saveViewOnly();
+$('#pageHost').innerHTML=`<div class="chapter-top"><div><span class="badge">KAPITEL ${ch.id}</span><h2 style="margin:8px 0 4px">${esc(ch.title)}</h2><span class="muted">${esc(ch.summary)}</span></div><div><strong>${chapterProgress(ch.id).pct}%</strong> complete</div><button type="button" class="secondary" id="chapterQuizOpen">Quiz this chapter</button></div><section class="panel hidden" id="chapterQuizPanel" aria-label="Chapter vocabulary quiz"></section><div class="chapter-tabs">${secNames.map(s=>`<button class="${s===sec?'primary':'ghost'}" data-sec="${s}">${s}</button>`).join('')}</div><div id="chapterBody"></div>`;
+$('#chapterQuizOpen').onclick=()=>openChapterQuiz(ch.id);
 $$('[data-sec]').forEach(b=>b.onclick=()=>{current.section=b.dataset.sec;current.activity=null;renderChapter()});if(sec==='Book pages'){renderBookPages(ch.id);return}$('#chapterBody').innerHTML=`<div class="chapter-layout ${isActivityListCollapsed()?'list-collapsed':''}"><aside class="activity-list">${acts.map(x=>`<button class="activity-link ${x.id===a?.id?'active':''} ${completed(x.id)?'done':''}" data-aid="${x.id}"><span><b>${esc(x.label)}</b> ${esc(x.title)}<small>p. ${x.page} · ${x.tags.slice(0,2).join(' / ')}</small><small class="mistake-count" data-mistakes-for="${esc(x.id)}">${mistakeCountLabel(x)}</small></span></button>`).join('')}</aside><div id="activityHost"></div></div>`;$$('[data-aid]').forEach(b=>b.onclick=()=>{current.activity=b.dataset.aid;renderChapter()});if(a)renderActivity(a,acts)}
 function renderBookPages(ch){const pages=chapterPages(ch);$('#chapterBody').innerHTML=`<section class="panel"><div class="panel-head"><div><h2>Complete source pages</h2><p class="muted">This tab guarantees that every diagram, table, reading passage and exercise remains available exactly as supplied, even when the text extraction is imperfect.</p></div></div><div class="page-browser">${pages.map(p=>`<div class="page-thumb" data-page-img="${p.page}"><img loading="lazy" src="${pageImage(p.page)}"><div><b>Page ${p.page}</b><small class="muted"> · ${esc(p.section)}</small></div></div>`).join('')}</div></section>`;$$('[data-page-img]').forEach(e=>e.onclick=()=>showViewer(+e.dataset.pageImg))}
 function arabicHelp(kind){const m={fill:'املأ الفراغات كما في التمرين الأصلي. استخدم الصورة الأصلية أعلاه لمعرفة موضع كل فراغ.',truefalse:'اختر صحيح أو خطأ لكل بند كما في الكتاب.',abc:'اختر A أو B أو C لكل سؤال.',choice:'اختر الإجابات بحسب التمرين ثم سجّلها هنا.',match:'طابق العناصر كما في الكتاب وسجّل أزواج الإجابات.',writing:'اكتب إجابتك كاملة هنا. ستبقى محفوظة على هذا الجهاز.',speaking:'نفّذ تمرين المحادثة كما هو في الكتاب. يمكنك تسجيل صوتك أو كتابة ملاحظاتك.',listening:'استمع إلى التسجيل ثم نفّذ المطلوب في التمرين الأصلي.',reading:'اقرأ النص كاملًا ثم أجب عن الأسئلة كما في الكتاب.',reference:'هذه صفحة مرجعية للمراجعة؛ لا تحتاج إلى إجابة إلزامية.',practice:'نفّذ المطلوب كما يظهر في التمرين الأصلي ثم احفظ إجابتك.'};return state.settings.arabicHelp?`<div class="arabic-help">${m[kind]||m.practice}</div>`:''}
@@ -1304,21 +1305,75 @@ function renderWordTest(){
   };
   $('#wordTestMode').onchange=update;$('#wordTestSource').onchange=update;$('#wordTestContent').onchange=update;$('#startWordTest').onclick=startWordTest;update();
 }
-function shuffledWordPool(arr){return [...arr].sort(()=>Math.random()-.5)}
+function shuffledWordPool(arr){
+  const shuffled=[...arr];
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  return shuffled;
+}
+function openChapterQuiz(chapter){
+  const panel=$('#chapterQuizPanel'),opener=$('#chapterQuizOpen'),tabs=$('.chapter-tabs'),body=$('#chapterBody');
+  for(const el of [opener,tabs,body])el.classList.add('hidden');
+  panel.classList.remove('hidden');
+  const pool=wordTestPool().filter(word=>word.chapter===chapter&&reviewMeaning(word)!=='Meaning not added yet');
+  const sizes=[5,10].filter(n=>n<pool.length);
+  const all=pool.length?'<button type="button" class="secondary" data-quiz-size="'+pool.length+'">All words ('+pool.length+')</button>':'';
+  const custom=pool.length>1?'<form class="button-row" id="chapterQuizCustom"><label for="chapterQuizCount">Custom word count</label>'+
+    '<input class="answer-input" style="width:6em" id="chapterQuizCount" type="number" inputmode="numeric" min="1" max="'+pool.length+'" step="1" required placeholder="1–'+pool.length+'">'+
+    '<button type="submit" class="secondary">Start quiz</button></form>':'';
+  panel.innerHTML='<div class="panel-head"><h2>Kapitel '+chapter+' · Vocabulary quiz</h2><span id="wordTestProgress" role="status"></span></div>'+
+    '<div id="wordTestIntro"><p>'+(pool.length?'Choose your quiz length. Write the German word for each meaning.':'No eligible words in this chapter.')+'</p><div class="button-row">'+
+    sizes.map(n=>'<button class="primary" data-quiz-size="'+n+'">'+n+' words</button>').join('')+all+'</div>'+custom+'</div>'+
+    '<div id="wordTestQuestion" class="hidden"></div><div id="wordTestResult" class="hidden"></div><div class="button-row"><button id="backFromQuiz" class="ghost">Back to chapter</button></div>';
+  const back=$('#backFromQuiz');
+  back.onclick=()=>{
+    clearWordAdvanceTimer();wordTestSession=null;panel.replaceChildren();panel.classList.add('hidden');
+    for(const el of [opener,tabs,body])el.classList.remove('hidden');
+    opener.focus();
+  };
+  const buttons=$$('[data-quiz-size]',panel);
+  for(const button of buttons)button.onclick=()=>startChapterQuiz(chapter,pool,Number(button.dataset.quizSize));
+  const form=$('#chapterQuizCustom',panel);
+  if(form)form.onsubmit=event=>{
+    event.preventDefault();
+    if(form.reportValidity())startChapterQuiz(chapter,pool,$('#chapterQuizCount',form).valueAsNumber);
+  };
+  (buttons[0]||back).focus();
+}
+function startChapterQuiz(chapter,pool,size){
+  clearWordAdvanceTimer();
+  const queue=shuffledWordPool(pool).slice(0,size);
+  wordTestSession={chapter,requested:'full',contentType:'words',queue,missed:[],index:0,score:0,attempts:0,answered:false};
+  $('#wordTestIntro').classList.add('hidden');$('#wordTestResult').classList.add('hidden');
+  $('#wordTestQuestion').classList.remove('hidden');
+  renderWordTestQuestion();
+}
+function showChapterQuizResult(manual){
+  const {chapter,score,attempts,queue,missed}=wordTestSession;
+  $('#wordTestProgress').textContent=manual&&attempts<queue.length?'Ended':'Completed';
+  $('#wordTestResult').innerHTML='<div class="test-result"><h3>Quiz result</h3><strong>'+score+' / '+attempts+' correct</strong>'+
+    (attempts<queue.length?'<p>'+attempts+' of '+queue.length+' answered</p>':'')+
+    (missed.length?'<div class="button-row"><button class="primary" id="retryChapterMissed">Retry missed words ('+missed.length+')</button></div>':'')+'</div>';
+  const retry=$('#retryChapterMissed');
+  if(retry)retry.onclick=()=>startChapterQuiz(chapter,missed,missed.length);
+  (retry||$('#backFromQuiz')).focus();
+}
 function startWordTest(){const requested=$('#wordTestMode').value,source=$('#wordTestSource').value,contentType=$('#wordTestContent').value,pool=wordTestEligible(requested,source,contentType);if(!pool.length)return;wordTestSession={requested,source,contentType,pool:[...pool],queue:shuffledWordPool(pool),index:0,score:0,attempts:0,answered:false};$('#wordTestIntro').classList.add('hidden');$('#wordTestHelp')?.classList.add('hidden');$('#wordTestQuestion').classList.remove('hidden');renderWordTestQuestion()}
 function testModeFor(v){const req=wordTestSession.requested;if(req!=='mixed')return req;const modes=['full','missing'];if(wordTestSession.contentType==='phrases'&&contextPrompt(v))modes.push('context');return modes[wordTestSession.index%modes.length]}
 function renderWordTestQuestion(){
   if(!wordTestSession)return;if(wordTestSession.index>=wordTestSession.queue.length&&!appendWordTestCycle()){finishWordTest();return}
   const v=wordTestSession.queue[wordTestSession.index],mode=testModeFor(v),meaning=conciseTestMeaning(v),ctx=mode==='context'?contextGapData(v):null,prompt=mode==='full'?meaning:mode==='context'?(ctx?.prompt||primaryTestTerm(v)):`Article: ${bareWord(v)}`;
-  wordTestSession.mode=mode;wordTestSession.contextAnswer=ctx?.answer||'';wordTestSession.answered=false;$('#wordTestProgress').textContent=`Question ${wordTestSession.attempts+1} · continuous`;
+  wordTestSession.mode=mode;wordTestSession.contextAnswer=ctx?.answer||'';wordTestSession.answered=false;$('#wordTestProgress').textContent=wordTestSession.chapter?(wordTestSession.index+1)+' / '+wordTestSession.queue.length:`Question ${wordTestSession.attempts+1} · continuous`;
   injectMissingLetterStyles();
   const answerArea=mode==='missing'?`<div class="missing-word-wrap" id="missingWordInline">${missingInlineHTML(v)}</div><p class="muted missing-word-meaning">${esc(meaning)}</p>`:`<h2>${esc(prompt)}</h2>${mode==='context'?`<p class="muted" style="text-align:center;margin-top:-4px">${esc(meaning)}</p>`:''}<input class="answer-input test-input" id="wordTestInput" autocomplete="off" placeholder="Type your answer…">`;
   $('#wordTestQuestion').innerHTML=`<div class="test-question"><div class="word-test-session-actions"><button class="secondary" id="wordTestChangeMode">Change mode</button><button class="danger-soft" id="wordTestEnd">End test</button></div>${answerArea}<div class="button-row" style="justify-content:center;margin-top:14px"><button class="ghost" id="wordTestSkip">I don’t know</button><button class="primary" id="wordTestCheck">Check</button></div><div id="wordTestFeedback"></div></div>`;
-  markVocabularySeen(v,'test');$('#wordTestChangeMode').onclick=changeWordTestMode;$('#wordTestEnd').onclick=endWordTest;$('#wordTestCheck').onclick=()=>submitWordTest(false);$('#wordTestSkip').onclick=()=>submitWordTest(true);if(mode==='missing')initMissingLetterInputs();else{$('#wordTestInput')?.focus();if($('#wordTestInput'))$('#wordTestInput').onkeydown=e=>{if(e.key==='Enter')submitWordTest(false)}}
+  markVocabularySeen(v,'test');if(wordTestSession.chapter)$('#wordTestChangeMode').remove();else $('#wordTestChangeMode').onclick=changeWordTestMode;$('#wordTestEnd').onclick=endWordTest;$('#wordTestCheck').onclick=()=>submitWordTest(false);$('#wordTestSkip').onclick=()=>submitWordTest(true);if(mode==='missing')initMissingLetterInputs();else{$('#wordTestInput')?.focus();if($('#wordTestInput'))$('#wordTestInput').onkeydown=e=>{if(e.key==='Enter')submitWordTest(false)}}
 }
 function testAnswerCorrect(v,mode,answer){if(mode==='article')return strictSpellingNorm(answer)===strictSpellingNorm(nounArticle(v));if(mode==='context')return strictSpellingNorm(answer)===strictSpellingNorm(wordTestSession?.contextAnswer||'');if(mode==='missing')return strictSpellingNorm(answer)===strictSpellingNorm(spellingTarget(v));return fullRecallCorrect(v,answer)}
 function clearWordAdvanceTimer(){if(wordAdvanceTimer){clearTimeout(wordAdvanceTimer);wordAdvanceTimer=null}if(wordCountdownTimer){clearInterval(wordCountdownTimer);wordCountdownTimer=null}}
-function appendWordTestCycle(){if(!wordTestSession)return false;const livePool=wordTestSession.source==='unlearned'?wordTestEligible(wordTestSession.requested,'unlearned',wordTestSession.contentType):wordTestSession.pool;if(!livePool?.length)return false;wordTestSession.pool=[...livePool];let cycle=shuffledWordPool(livePool),previous=wordTestSession.queue[wordTestSession.queue.length-1];if(cycle.length>1&&previous&&cycle[0].id===previous.id){const swap=cycle.findIndex(v=>v.id!==previous.id);if(swap>0)[cycle[0],cycle[swap]]=[cycle[swap],cycle[0]]}wordTestSession.queue.push(...cycle);return true}
+function appendWordTestCycle(){if(!wordTestSession||wordTestSession.chapter)return false;const livePool=wordTestSession.source==='unlearned'?wordTestEligible(wordTestSession.requested,'unlearned',wordTestSession.contentType):wordTestSession.pool;if(!livePool?.length)return false;wordTestSession.pool=[...livePool];let cycle=shuffledWordPool(livePool),previous=wordTestSession.queue[wordTestSession.queue.length-1];if(cycle.length>1&&previous&&cycle[0].id===previous.id){const swap=cycle.findIndex(v=>v.id!==previous.id);if(swap>0)[cycle[0],cycle[swap]]=[cycle[swap],cycle[0]]}wordTestSession.queue.push(...cycle);return true}
 function advanceWordTest(){if(!wordTestSession)return;clearWordAdvanceTimer();wordTestSession.index++;if(wordTestSession.index>=wordTestSession.queue.length&&!appendWordTestCycle()){finishWordTest();return}renderWordTestQuestion()}
 function scheduleWordAdvance(delayMs){clearWordAdvanceTimer();const countdown=$('#wordAnswerCountdown'),started=Date.now();const update=()=>{const remaining=Math.max(0,Math.ceil((delayMs-(Date.now()-started))/1000));if(countdown)countdown.textContent=`Next item automatically in ${remaining}s`};update();wordCountdownTimer=setInterval(update,250);wordAdvanceTimer=setTimeout(advanceWordTest,delayMs)}
 function returnToWordTestSetup(mode,source,contentType){clearWordAdvanceTimer();const keepMode=mode||wordTestSession?.requested||'full',keepSource=source||wordTestSession?.source||'seen',keepContent=contentType||wordTestSession?.contentType||'words';renderWordTest();if($('#wordTestMode'))$('#wordTestMode').value=keepMode;if($('#wordTestSource'))$('#wordTestSource').value=keepSource;if($('#wordTestContent'))$('#wordTestContent').value=keepContent;$('#wordTestMode')?.dispatchEvent(new Event('change'));setTimeout(()=>$('#wordTestMode')?.focus(),0)}
@@ -1326,7 +1381,7 @@ function changeWordTestMode(){clearWordAdvanceTimer();if(!wordTestSession){retur
 function endWordTest(){clearWordAdvanceTimer();if(!wordTestSession){returnToWordTestSetup();return}finishWordTest(true)}
 function submitWordTest(skip){
   if(!wordTestSession||wordTestSession.answered)return;const v=wordTestSession.queue[wordTestSession.index],mode=wordTestSession.mode,answer=skip?'':wordTestTypedAnswer(v,mode);if(!skip&&!wordTestAnswerReady(mode)){if(mode==='missing')$$('.missing-letter-input').find(input=>!String(input.value||'').trim())?.focus();return}
-  const correct=!skip&&testAnswerCorrect(v,mode,answer);wordTestSession.answered=true;wordTestSession.attempts++;if(correct)wordTestSession.score++;recordWordEvidence(v,mode,correct);event('Word Test',v.id);
+  const correct=!skip&&testAnswerCorrect(v,mode,answer);wordTestSession.answered=true;wordTestSession.attempts++;if(correct)wordTestSession.score++;else wordTestSession.missed?.push(v);recordWordEvidence(v,mode,correct);event('Word Test',v.id);
   const expected=mode==='article'?nounArticle(v):mode==='missing'?spellingTarget(v):mode==='context'?(wordTestSession.contextAnswer||spellingTarget(v)):fullRecallDisplay(v),exact=mode==='full'&&correct?fullRecallSpellingExact(v,answer):true,fb=$('#wordTestFeedback');
   fb.className=`feedback ${correct?'good':'bad'}`;
   fb.innerHTML=correct?`<div class="answer-study-card"><b>Correct ✓</b><span>${esc(answer)}</span>${!exact?`<small>Preferred spelling: <b>${esc(expected)}</b></small>`:''}</div>`:skip?`<div class="answer-study-card"><b>Study this ${wordTestSession.contentType==='words'?'word':'item'}</b><span>Answer:</span><b>${esc(expected)}</b></div>`:`<div class="answer-study-card"><b>Not quite ✕</b><span>Answer:</span><b>${esc(expected)}</b></div>`;
@@ -1335,7 +1390,7 @@ function submitWordTest(skip){
   $('#hearWordAnswer').onclick=()=>speakGerman(expected);$('#nextWordNow').onclick=advanceWordTest;const normalInput=$('#wordTestInput');if(normalInput)normalInput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();advanceWordTest()}};$$('.missing-letter-input').forEach(input=>input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();advanceWordTest()}});
   scheduleWordAdvance(skip?9000:correct?1800:5000);
 }
-function finishWordTest(manual=false){if(!wordTestSession)return;clearWordAdvanceTimer();$('#wordTestQuestion').classList.add('hidden');$('#wordTestResult').classList.remove('hidden');const attempts=wordTestSession.attempts,summary=!attempts?'No answers submitted in this session.':wordTestSession.score>=Math.ceil(attempts*.8)?'Strong session.':'Missed items stay available for review.';$('#wordTestResult').innerHTML=`<div class="test-result"><strong>${wordTestSession.score} / ${attempts}</strong><p>${summary}</p><div class="button-row" style="justify-content:center"><button class="secondary" id="changeTestMode">Change test mode</button><button class="primary" id="testAgain">Repeat this setup</button></div></div>`;$('#wordTestProgress').textContent=manual?'Ended':'Completed';const {requested:mode,source,contentType}=wordTestSession;$('#changeTestMode').onclick=()=>returnToWordTestSetup(mode,source,contentType);$('#testAgain').onclick=()=>{returnToWordTestSetup(mode,source,contentType);$('#startWordTest').click()}}
+function finishWordTest(manual=false){if(!wordTestSession)return;clearWordAdvanceTimer();$('#wordTestQuestion').classList.add('hidden');$('#wordTestResult').classList.remove('hidden');if(wordTestSession.chapter)return showChapterQuizResult(manual);const attempts=wordTestSession.attempts,summary=!attempts?'No answers submitted in this session.':wordTestSession.score>=Math.ceil(attempts*.8)?'Strong session.':'Missed items stay available for review.';$('#wordTestResult').innerHTML=`<div class="test-result"><strong>${wordTestSession.score} / ${attempts}</strong><p>${summary}</p><div class="button-row" style="justify-content:center"><button class="secondary" id="changeTestMode">Change test mode</button><button class="primary" id="testAgain">Repeat this setup</button></div></div>`;$('#wordTestProgress').textContent=manual?'Ended':'Completed';const {requested:mode,source,contentType}=wordTestSession;$('#changeTestMode').onclick=()=>returnToWordTestSetup(mode,source,contentType);$('#testAgain').onclick=()=>{returnToWordTestSetup(mode,source,contentType);$('#startWordTest').click()}}
 function renderAudio(){setTitle('Audio Library','All 126 supplied MP3 files');$('#pageHost').innerHTML=`<section class="panel" style="margin-top:0"><div class="panel-head"><div><h2>Audio by chapter</h2><p class="muted">Every supplied audio file is available here, including files whose original filename did not identify a specific exercise.</p></div></div><div class="chapter-tabs">${D.chapters.map(c=>`<button class="${current.audioCh===c.id?'primary':'ghost'} audio-ch" data-ch="${c.id}">K${c.id}</button>`).join('')}</div><div id="audioList"></div></section>`;if(!current.audioCh)current.audioCh=1;const draw=()=>{const arr=D.audioByChapter[String(current.audioCh)]||[];$('#audioList').innerHTML=`<div class="grid audio-grid" style="margin-top:15px">${arr.map(r=>`<div class="audio-card"><div><b>Track ${r.track??'—'}</b> ${r.label?`· ${esc(r.label)}`:''}</div><small class="muted">${esc(r.original)}</small><audio controls preload="none" src="${esc(r.file)}"></audio></div>`).join('')}</div>`;$$('#audioList audio').forEach(a=>a.onplay=()=>event('Listening','audio-'+current.audioCh,1))};$$('.audio-ch').forEach(b=>b.onclick=()=>{current.audioCh=+b.dataset.ch;renderAudio()});draw()}
 function startDeutschExamPages(){return D.appendix.filter(a=>a.section==='Start Deutsch 1')}
 function startDeutschPageLabel(a){if(!a)return'';if(a.page===255||a.page===256)return'Hören';if(a.page===257)return'Hören + Lesen';if(a.page===258||a.page===259)return'Lesen';if(a.page===260)return'Schreiben';if(a.page===261)return'Sprechen · Teile 1–2';if(a.page===262)return'Sprechen · Teil 3';return'Start Deutsch 1'}
