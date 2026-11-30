@@ -67,11 +67,7 @@ function correctionFieldMatches(value,field){
   if(!field)return false;
   if(!field.unordered?.length){
     if(correctionMatches(value,[...(field.answers||[]),...(field.alternatives||[])]))return true;
-    if(field.timeFrames){
-      const time=field.timeKind==='duration'?dialogueDuration:dialogueClock;
-      const entered=String(value).replace(time,'ZEIT');
-      if(entered!==String(value)&&correctionMatches(entered,field.timeFrames))return true;
-    }
+    if(field.timeFrames)return matchesPersonalTime(value,field);
     if(field.matchLetters){
       const letters=String(value).toLowerCase().replace(/\bund\b/g,',').split(/[\s,;/+&]+/).filter(Boolean);
       return letters.length>0&&new Set(letters).size===letters.length&&letters.every(letter=>field.matchLetters.includes(letter));
@@ -86,10 +82,37 @@ function correctionFieldMatches(value,field){
   const got=listed.split(/[,;|/\s]+/).map(correctionNorm).filter(Boolean).sort();
   return got.length===expected.length&&got.every((item,i)=>item===expected[i]);
 }
-function correctionDisplay(field){return field?.unordered?.length?field.unordered.join(', '):(field.answers||[]).join(' / ')}
-const hourWord='(?:eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn|zwanzig|einundzwanzig|zweiundzwanzig|dreiundzwanzig)';
-const dialogueClock=new RegExp('\\b(?:um\\s+(?:(?:halb |viertel (?:vor|nach) )?'+hourWord+'(?: Uhr)?|(?:[01]?\\d|2[0-3])(?:[:.][0-5]\\d)?(?:\\s*Uhr)?)|am (?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Wochenende|Morgen|Vormittag|Mittag|Nachmittag|Abend)|(?:gestern|heute)(?: (?:Morgen|Mittag|Nachmittag|Abend))?|morgens|mittags|nachmittags|abends)\\b','i');
-const dialogueDuration=/\b(?:eine (?:halbe |ganze )?Stunde|eine (?:Viertelstunde|Minute)|(?:[1-9]\d*|zwei|drei|vier|fünf|zehn|fünfzehn|zwanzig|dreißig|fünfundvierzig|anderthalb) (?:Stunden|Minuten))(?: lang)?\b/i;
+function correctionDisplay(field){
+  if(field.timeFrames)return field.timeFrames[0].replace('ZEIT',field.timeKind==='duration'?'[eigene Dauer]':'[eigene Zeitangabe]')+'.';
+  return field.unordered?.length?field.unordered.join(', '):(field.answers||[]).join(' / ');
+}
+// Components are anchored to the personal slot. Times supplied by the book use their ordinary answer keys.
+const smallNumbers='null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(' ');
+const minuteWords=[...smallNumbers];
+for(const tens of ['zwanzig','dreissig','vierzig','fünfzig']){
+  minuteWords.push(tens,...['ein',...smallNumbers.slice(2,10)].map(one=>one+'und'+tens));
+}
+const minute='(?:[0-5]?\\d|'+minuteWords.join('|')+')';
+const hour='(?:[01]?\\d|2[0-3]|ein|'+minuteWords.slice(0,24).join('|')+')';
+const face='(?:24[:.]00(?:\\s*uhr)?|24\\s*uhr|'+hour+'[:.][0-5]\\d(?:\\s*uhr)?|'+hour+'(?:\\s*uhr(?: '+minute+')?)?|mitternacht|mittag)';
+const spoken='(?:(?:viertel|'+minute+'(?: minuten?)?) (?:vor|nach) (?:halb )?'+hour+'|(?:halb|viertel|dreiviertel) '+hour+')';
+const clockAt='(?:(?:um|gegen|etwa um|ungefähr um|kurz vor|kurz nach) (?:'+face+'|'+spoken+'))';
+const day='(?:gestern|vorgestern|heute|morgen|am (?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende))';
+const partOfDay='(?:morgens|vormittags|mittags|nachmittags|abends|nachts|früh|am (?:morgen|vormittag|mittag|nachmittag|abend)|in der nacht)';
+const dayPhrase='(?:'+day+'(?: (?:morgen|früh|vormittag|mittag|nachmittag|abend|nacht))?|'+partOfDay+')';
+const relativeTime='(?:(?:vor|nach) (?:der arbeit|der schule|der uni|dem kurs|dem unterricht|dem essen|dem frühstück|dem mittagessen|dem abendessen)|in der (?:pause|mittagspause))';
+const dialogueClock=new RegExp('^(?:(?:'+dayPhrase+' )?'+clockAt+'(?: '+partOfDay+')?|'+dayPhrase+'|'+relativeTime+')$');
+const durationNumber='(?:[1-9]\\d*(?:[.,]\\d+)?|'+minuteWords.slice(2).join('|')+'|anderthalb|eineinhalb|zweieinhalb)';
+const dialogueDuration=new RegExp('^(?:eine (?:halbe |ganze )?stunde|eine (?:viertelstunde|minute|sekunde)|'+durationNumber+' (?:stunden|minuten|sekunden)|1 (?:stunde|minute|sekunde))(?: lang)?$');
+function matchesPersonalTime(value,field){
+  const clean=s=>s.toLocaleLowerCase('de-DE').normalize('NFC').replace(/ß/g,'ss').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+  const sentence=clean(String(value)),format=field.timeKind==='duration'?dialogueDuration:dialogueClock;
+  return field.timeFrames.some(frame=>{
+    const [before,after]=clean(frame).split('zeit');
+    if(!sentence.startsWith(before)||!sentence.endsWith(after))return false;
+    return format.test(sentence.slice(before.length,sentence.length-after.length));
+  });
+}
 function injectStreakStyles(){if($('#spektrumStreakStyles'))return;const style=document.createElement('style');style.id='spektrumStreakStyles';style.textContent=`
 .streak{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}
 .streak .streak-flame{display:inline-block;transition:filter .18s ease,opacity .18s ease,transform .18s ease}
@@ -205,8 +228,8 @@ function prepareCorrectionRecord(spec,record,values,index=null,now=Date.now(),ap
 }
 function answerVariantKey(a,spec,index,value){
   const field=spec.fields[index],normalized=correctionNorm(value);
-  if(!field?.answers?.length||field.unordered||fieldChoiceOptions(field,spec))return null;
-  if(field.answers.every(answer=>/^[a-z]$/i.test(answer.trim()))||!/[\p{L}\p{N}]/u.test(normalized))return null;
+  if((!field?.answers?.length&&!field?.timeFrames)||field.unordered||fieldChoiceOptions(field,spec))return null;
+  if((field.answers.length>0&&field.answers.every(answer=>/^[a-z]$/i.test(answer.trim())))||!/[\p{L}\p{N}]/u.test(normalized))return null;
   return JSON.stringify([a.id,index,normalized]);
 }
 function setAnswerVariant(a,spec,values,index,accept){
@@ -227,7 +250,7 @@ function showFieldFeedback(feedback,a,spec,index,value,result,onVariant,inReview
   if(result===null)return;
   if(spec.fields[index].selfReview){feedback.textContent='✓ Self-reviewed';return}
   const key=answerVariantKey(a,spec,index,value),personal=result&&key&&state.answerVariants[key]===true;
-  feedback.textContent=result?(personal?'✓ Correct · your saved variant':'✓ Correct'):(spec.fields[index].timeFrames?'Example answer: ':'Book answer: ')+correctionDisplay(spec.fields[index]);
+  feedback.textContent=result?(personal?'✓ Correct · your saved variant':'✓ Correct'):(spec.fields[index].timeFrames?'Sentence pattern: ':'Book answer: ')+correctionDisplay(spec.fields[index]);
   if(result&&inReview)feedback.textContent+=' · Removed from your mistakes.';
   const alternatives=spec.fields[index].alternatives;
   if(result===false&&alternatives?.length){
@@ -1357,10 +1380,10 @@ function bulkRecoverChapterProgress(chId,secScope,fillAnswers=true){
   acts.forEach(a=>{
     state.completed[a.id]=true;count++;
     const spec=correctionSpec(a);
-    if(fillAnswers&&spec?.fields.some(f=>!f.selfReview)){
+    if(fillAnswers&&spec?.fields.some(f=>!f.selfReview&&!f.timeFrames)){
       const old=state.answers[a.id]||{},now=new Date().toISOString();
-      const lines=spec.fields.map((f,i)=>f.selfReview?(old.lines?.[i]||''):f.unordered?.length?f.unordered.join(', '):(f.answers?.[0]||''));
-      const results=spec.fields.map((f,i)=>f.selfReview?(old.check?.results?.[i]??null):true);
+      const lines=spec.fields.map((f,i)=>(f.selfReview||f.timeFrames)?(old.lines?.[i]||''):f.unordered?.length?f.unordered.join(', '):(f.answers?.[0]||''));
+      const results=spec.fields.map((f,i)=>(f.selfReview||f.timeFrames)?(old.check?.results?.[i]??null):true);
       state.answers[a.id]={...old,lines,savedAt:now,check:{score:results.filter(r=>r===true).length,total:lines.length,results,checkedAt:now}};
     }
     markStudyVocabulary(a);

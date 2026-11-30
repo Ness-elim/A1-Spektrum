@@ -44150,7 +44150,7 @@ window.SPEKTRUM_BANKS={
             "9.00"
           ],
           "label": "1",
-          "prompt": "Um wie viel Uhr beginnt die Besprechung mit dem Direktor?",
+          "prompt": "Hören Sie das Telefongespräch. Um wie viel Uhr beginnt die Besprechung mit dem Direktor?",
           "answerFormat": "time"
         },
         {
@@ -44158,7 +44158,7 @@ window.SPEKTRUM_BANKS={
             "11.00"
           ],
           "label": "2",
-          "prompt": "Wann ist die Telefonkonferenz?",
+          "prompt": "Hören Sie das Telefongespräch. Wann ist die Telefonkonferenz?",
           "answerFormat": "time"
         },
         {
@@ -44166,7 +44166,7 @@ window.SPEKTRUM_BANKS={
             "Mittagspause"
           ],
           "label": "3",
-          "prompt": "Was macht Frau Lustig um 12.30 Uhr?"
+          "prompt": "Hören Sie das Telefongespräch. Was macht Frau Lustig um 12.30 Uhr?"
         },
         {
           "answers": [
@@ -44315,7 +44315,7 @@ window.SPEKTRUM_BANKS={
             "12.10 Uhr"
           ],
           "label": "1",
-          "prompt": "Die Mittagspause beginnt um ___ Uhr.",
+          "prompt": "Hören Sie die Uhrzeit: Die Mittagspause beginnt um ___ Uhr.",
           "answerFormat": "time",
           "alternatives": [
             "Die Mittagspause beginnt um 12.10 Uhr.",
@@ -44329,7 +44329,7 @@ window.SPEKTRUM_BANKS={
             "15.40 Uhr"
           ],
           "label": "2",
-          "prompt": "Die Präsentation beginnt um ___ Uhr.",
+          "prompt": "Hören Sie die Uhrzeit: Die Präsentation beginnt um ___ Uhr.",
           "answerFormat": "time",
           "alternatives": [
             "Die Präsentation beginnt um 15.40 Uhr.",
@@ -44343,7 +44343,7 @@ window.SPEKTRUM_BANKS={
             "17.45 Uhr"
           ],
           "label": "3",
-          "prompt": "Das Tennisspiel beginnt um ___ Uhr.",
+          "prompt": "Hören Sie die Uhrzeit: Das Tennisspiel beginnt um ___ Uhr.",
           "answerFormat": "time",
           "alternatives": [
             "Das Tennisspiel beginnt um 17.45 Uhr.",
@@ -44357,7 +44357,7 @@ window.SPEKTRUM_BANKS={
             "18.30 Uhr"
           ],
           "label": "4",
-          "prompt": "Der Unterricht beginnt um ___ Uhr.",
+          "prompt": "Hören Sie die Uhrzeit: Der Unterricht beginnt um ___ Uhr.",
           "answerFormat": "time",
           "alternatives": [
             "Der Unterricht beginnt um 18.30 Uhr.",
@@ -44373,7 +44373,7 @@ window.SPEKTRUM_BANKS={
             "20.05 Uhr"
           ],
           "label": "5",
-          "prompt": "Die Konferenz beginnt um ___ Uhr.",
+          "prompt": "Hören Sie die Uhrzeit: Die Konferenz beginnt um ___ Uhr.",
           "answerFormat": "time",
           "alternatives": [
             "Die Konferenz beginnt um 8.05 Uhr.",
@@ -44389,7 +44389,7 @@ window.SPEKTRUM_BANKS={
             "21.20 Uhr"
           ],
           "label": "6",
-          "prompt": "Die Prüfung beginnt um ___ Uhr.",
+          "prompt": "Hören Sie die Uhrzeit: Die Prüfung beginnt um ___ Uhr.",
           "answerFormat": "time",
           "alternatives": [
             "Die Prüfung beginnt um 9.20 Uhr.",
@@ -59925,107 +59925,106 @@ window.SPEKTRUM_BANKS={
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: frühstücken.",
-          "answers": [
-            "Ich frühstücke um acht Uhr."
-          ],
+          "answers": [],
           "timeFrames": [
-            "Ich frühstücke ZEIT"
+            "Ich frühstücke ZEIT",
+            "ZEIT frühstücke ich"
           ],
           "timeKind": "clock",
           "turn": "B · Antwort"
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Dauer: morgens Radio hören.",
-          "answers": [
-            "Ich höre morgens eine halbe Stunde Radio."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich höre morgens ZEIT Radio",
-            "Ich höre ZEIT Radio"
+            "Ich höre ZEIT Radio",
+            "ZEIT höre ich morgens Radio",
+            "ZEIT höre ich Radio"
           ],
           "timeKind": "duration",
           "turn": "B · Antwort"
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: ins Büro / zur Universität fahren.",
-          "answers": [
-            "Ich fahre um acht Uhr ins Büro."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich fahre ZEIT ins Büro",
             "Ich fahre ZEIT zur Universität",
-            "Ich fahre ZEIT zur Uni"
+            "Ich fahre ZEIT zur Uni",
+            "ZEIT fahre ich ins Büro",
+            "ZEIT fahre ich zur Universität",
+            "ZEIT fahre ich zur Uni"
           ],
           "timeKind": "clock",
           "turn": "B · Antwort"
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: Arbeitsbeginn / Unterrichtsbeginn.",
-          "answers": [
-            "Meine Arbeit fängt um acht Uhr an."
-          ],
+          "answers": [],
           "timeFrames": [
             "Meine Arbeit fängt ZEIT an",
             "Die Arbeit fängt ZEIT an",
             "Der Unterricht fängt ZEIT an",
-            "Mein Unterricht fängt ZEIT an"
+            "Mein Unterricht fängt ZEIT an",
+            "ZEIT fängt meine Arbeit an",
+            "ZEIT fängt die Arbeit an",
+            "ZEIT fängt der Unterricht an",
+            "ZEIT fängt mein Unterricht an"
           ],
           "timeKind": "clock",
           "turn": "B · Antwort"
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Dauer: Mittagspause machen.",
-          "answers": [
-            "Ich mache eine halbe Stunde Mittagspause."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich mache ZEIT Mittagspause",
-            "Meine Mittagspause dauert ZEIT"
+            "Meine Mittagspause dauert ZEIT",
+            "ZEIT mache ich Mittagspause",
+            "ZEIT dauert meine Mittagspause"
           ],
           "timeKind": "duration",
           "turn": "B · Antwort"
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: einkaufen.",
-          "answers": [
-            "Ich kaufe um acht Uhr ein."
-          ],
+          "answers": [],
           "timeFrames": [
-            "Ich kaufe ZEIT ein"
+            "Ich kaufe ZEIT ein",
+            "ZEIT kaufe ich ein"
           ],
           "timeKind": "clock",
           "turn": "B · Antwort"
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Dauer: fernsehen.",
-          "answers": [
-            "Ich sehe eine halbe Stunde fern."
-          ],
+          "answers": [],
           "timeFrames": [
-            "Ich sehe ZEIT fern"
+            "Ich sehe ZEIT fern",
+            "ZEIT sehe ich fern"
           ],
           "timeKind": "duration",
           "turn": "B · Antwort"
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Dauer: Sport treiben.",
-          "answers": [
-            "Ich treibe eine halbe Stunde Sport."
-          ],
+          "answers": [],
           "timeFrames": [
-            "Ich treibe ZEIT Sport"
+            "Ich treibe ZEIT Sport",
+            "ZEIT treibe ich Sport"
           ],
           "timeKind": "duration",
           "turn": "B · Antwort"
         },
         {
           "prompt": "Antworten Sie im Präsens mit einer eigenen Zeitangabe: abends ins Bett gehen.",
-          "answers": [
-            "Ich gehe um acht Uhr ins Bett."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich gehe ZEIT ins Bett",
-            "Ich gehe abends ZEIT ins Bett"
+            "Ich gehe abends ZEIT ins Bett",
+            "ZEIT gehe ich ins Bett",
+            "ZEIT gehe ich abends ins Bett"
           ],
           "timeKind": "clock",
           "turn": "B · Antwort"
@@ -60314,35 +60313,35 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie besucht jeden Tag Vorlesungen und Seminare."
           ],
-          "prompt": "Gisela ist Studentin. Was macht sie oder er beruflich?"
+          "prompt": "Gisela ist Studentin. Bilden Sie einen Satz: sie · jeden Tag · Vorlesungen und Seminare · besuchen."
         },
         {
           "label": "Satz 2",
           "answers": [
             "Er bedient Gäste."
           ],
-          "prompt": "Karl arbeitet als Kellner. Was macht sie oder er beruflich?"
+          "prompt": "Karl arbeitet als Kellner. Bilden Sie einen Satz: er · Gäste · bedienen."
         },
         {
           "label": "Satz 3",
           "answers": [
             "Sie entwickelt Computerprogramme."
           ],
-          "prompt": "Paula ist Informatikerin. Was macht sie oder er beruflich?"
+          "prompt": "Paula ist Informatikerin. Bilden Sie einen Satz: sie · Computerprogramme · entwickeln."
         },
         {
           "label": "Satz 4",
           "answers": [
             "Er untersucht Patienten."
           ],
-          "prompt": "Dr. Klein ist Hausarzt. Was macht sie oder er beruflich?"
+          "prompt": "Dr. Klein ist Hausarzt. Bilden Sie einen Satz: er · Patienten · untersuchen."
         },
         {
           "label": "Satz 5",
           "answers": [
             "Sie unterrichtet Kinder."
           ],
-          "prompt": "Frau Keller ist Lehrerin. Was macht sie oder er beruflich?"
+          "prompt": "Frau Keller ist Lehrerin. Bilden Sie einen Satz: sie · Kinder · unterrichten."
         },
         {
           "label": "Satz 6",
@@ -60350,7 +60349,7 @@ window.SPEKTRUM_BANKS={
             "Er steht um 6.00 Uhr auf.",
             "Er steht um 6 Uhr auf."
           ],
-          "prompt": "Andreas ist Manager. Was macht sie oder er beruflich?",
+          "prompt": "Andreas ist Manager. Bilden Sie einen Satz: er · um 6.00 Uhr · aufstehen.",
           "alternatives": [
             "Um 6.00 Uhr steht er auf.",
             "Um 6 Uhr steht er auf."
@@ -60361,7 +60360,7 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie kauft Produkte für ihre Firma ein."
           ],
-          "prompt": "Frau Limbach ist Logistikmanagerin. Was macht sie oder er beruflich?"
+          "prompt": "Frau Limbach ist Logistikmanagerin. Bilden Sie einen Satz: sie · Produkte · für ihre Firma · einkaufen."
         },
         {
           "label": "Satz 8",
@@ -60369,7 +60368,7 @@ window.SPEKTRUM_BANKS={
             "Sie beginnt um 8.00 Uhr mit der Arbeit.",
             "Sie beginnt um 8 Uhr mit der Arbeit."
           ],
-          "prompt": "Lydia ist Sekretärin. Was macht sie oder er beruflich?",
+          "prompt": "Lydia ist Sekretärin. Bilden Sie einen Satz: sie · um 8.00 Uhr · mit der Arbeit · beginnen.",
           "alternatives": [
             "Um 8.00 Uhr beginnt sie mit der Arbeit.",
             "Um 8 Uhr beginnt sie mit der Arbeit."
@@ -60380,7 +60379,7 @@ window.SPEKTRUM_BANKS={
           "answers": [
             "Sie malt viele Bilder."
           ],
-          "prompt": "Frida ist Künstlerin. Was macht sie oder er beruflich?"
+          "prompt": "Frida ist Künstlerin. Bilden Sie einen Satz: sie · viele Bilder · malen."
         }
       ]
     },
@@ -62725,9 +62724,7 @@ window.SPEKTRUM_BANKS={
         },
         {
           "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: frühstücken.",
-          "answers": [
-            "Ich habe um acht Uhr gefrühstückt."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich habe ZEIT gefrühstückt",
             "ZEIT habe ich gefrühstückt"
@@ -62736,9 +62733,7 @@ window.SPEKTRUM_BANKS={
         },
         {
           "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: ins Büro / in die Uni fahren.",
-          "answers": [
-            "Ich bin um acht Uhr ins Büro gefahren."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich bin ZEIT ins Büro gefahren",
             "ZEIT bin ich ins Büro gefahren",
@@ -62757,9 +62752,7 @@ window.SPEKTRUM_BANKS={
         },
         {
           "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: Mittagspause machen.",
-          "answers": [
-            "Ich habe um acht Uhr Mittagspause gemacht."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich habe ZEIT Mittagspause gemacht",
             "ZEIT habe ich Mittagspause gemacht",
@@ -62775,9 +62768,7 @@ window.SPEKTRUM_BANKS={
         },
         {
           "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: im Supermarkt einkaufen.",
-          "answers": [
-            "Ich habe um acht Uhr im Supermarkt eingekauft."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich habe ZEIT im Supermarkt eingekauft",
             "ZEIT habe ich im Supermarkt eingekauft",
@@ -62787,9 +62778,7 @@ window.SPEKTRUM_BANKS={
         },
         {
           "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: deutsche Vokabeln lernen.",
-          "answers": [
-            "Ich habe um acht Uhr deutsche Vokabeln gelernt."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich habe ZEIT deutsche Vokabeln gelernt",
             "ZEIT habe ich deutsche Vokabeln gelernt",
@@ -62799,9 +62788,7 @@ window.SPEKTRUM_BANKS={
         },
         {
           "prompt": "Wann? Antworten Sie im Perfekt mit einer eigenen Zeitangabe: deine Freunde besuchen.",
-          "answers": [
-            "Ich habe um acht Uhr meine Freunde besucht."
-          ],
+          "answers": [],
           "timeFrames": [
             "Ich habe ZEIT meine Freunde besucht",
             "ZEIT habe ich meine Freunde besucht",
