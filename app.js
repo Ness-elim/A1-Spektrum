@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.7';
+const APP_VERSION='v2.11.9';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -470,8 +470,40 @@ function addStudyWordToReview({term,meaning,context='',page=null,chapter=1,sourc
   reviewQueue=[];reviewQueueInfo=null;cardIndex=0;
   const persisted=save();return {word,persisted,reused};
 }
-function renderStudyText(source){
-  const text=String(source.text||'').replace(/\r\n?/g,'\n');let output='',position=0;
+function isDamagedStudyLine(line){
+  // Broken pen strokes in the OCR, as distinct from printed ellipses and answer lines.
+  if(/[\\�]|\p{L}[±~](?:\p{L}|$)|\p{L}\.\.\p{L}|(?:[<>^{};&~=][^\p{L}\p{N}\s]){2,}|\p{L}[:^][\p{Lu}][.&]|\.\s*±\p{L}/u.test(line))return true;
+  const prose=line.replace(/(?:https?:\/\/|www\.)\S+|[\w.+-]+@[\w.-]+|\b(?:z\.B\.|d\.h\.|u\.a\.)/gi,'');
+  const strokes=prose.match(/(?:\p{L}[.~^<]\p{L}|\p{L}[±~^<>](?=\s|$))/gu)||[];
+  if(strokes.length>=2)return true;
+  return /(?:[~^\\|<>{}]{3,}|(?:[oO0][oO0 ]*){8,})/.test(line)||
+    (!/[\p{L}\p{N}]/u.test(line)&&/[~^{}|<>\[\]]/.test(line));
+}
+function studyTextSections(raw){
+  const sections=[];let ready=[];
+  const flush=()=>{const text=ready.join('\n').trim();if(text)sections.push(text);ready=[]};
+  const readable=line=>line.replace(/^[ \t]*~[ \t]*(?=\p{L})/u,'• ')
+    .replace(/[.„·](?:[ \t]*[.„·]){3,}|_{4,}/g,'___').trimEnd();
+  for(const original of String(raw||'').replace(/\r\n?/g,'\n').split('\n')){
+    if(isDamagedStudyLine(original)){
+      // A printed cue often precedes a handwritten answer on the same OCR line.
+      let cue='';
+      for(const match of original.matchAll(/(?:\b[AB]:|\)|[!?])[ \t]+/g)){
+        const end=match.index+match[0].length,prefix=original.slice(0,end);
+        if(isDamagedStudyLine(prefix))break;
+        if(/\p{L}{3}/u.test(prefix)&&isDamagedStudyLine(original.slice(end)))cue=prefix;
+      }
+      if(cue)ready.push(readable(cue));
+      flush();
+      if(sections.at(-1)!==null)sections.push(null);
+      continue;
+    }
+    ready.push(readable(original));
+  }
+  flush();return sections;
+}
+function renderStudyPassage(text,source){
+  let output='',position=0;
   if(state.settings.clickToReview){
     for(const token of studyWordTokens(text)){
       output+=esc(text.slice(position,token.start))+'<button type="button" class="study-word" data-study-word="'+esc(token.word)+'" data-word-start="'+token.start+'" data-word-end="'+token.end+'" aria-label="Add '+esc(token.word)+' to word review">'+esc(token.word)+'</button>';
@@ -479,7 +511,13 @@ function renderStudyText(source){
     }
     output+=esc(text.slice(position));
   }else output=esc(text);
-  return '<div class="clean-text study-text-content" lang="de" data-study-text data-study-source="'+esc(source.id||'')+'" data-study-page="'+esc(source.page||'')+'" data-study-chapter="'+esc(source.chapter||'')+'">'+output+'</div>';
+  return '<span data-study-text data-study-source="'+esc(source.id||'')+'" data-study-page="'+esc(source.page||'')+'" data-study-chapter="'+esc(source.chapter||'')+'">'+output+'</span>';
+}
+function renderStudyText(source){
+  const content=studyTextSections(source.text).map(text=>text===null
+    ?'<span class="muted" lang="en">[See original book image for this passage.]</span>'
+    :renderStudyPassage(text,source));
+  return '<div class="clean-text study-text-content" lang="de">'+content.join('\n')+'</div>';
 }
 function renderStudySource(source,fullPage=false){
   const visual=fullPage?'<img src="'+pageImage(source.page)+'" alt="Book page '+source.page+'">':sourceCanvas(source);
