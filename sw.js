@@ -1,6 +1,6 @@
 importScripts('./data/word-audio.js');
-const CACHE='spektrum-a1-shell-2-11-10';
-const SHELL=['./','./index.html','./styles.css','./app.js','./state-sync.js','./data/content.js','./data/study-banks.js','./data/word-audio.js','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png',...Array.from(recordedGermanWords,recordedWordPath)];
+const CACHE='spektrum-a1-shell-2-11-11';
+const SHELL=['./','./index.html','./styles.css','./app.js','./state-sync.js','./data/content.js','./data/study-banks.js','./data/word-audio.js','./vendor/mespeak/german-worker.js','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png',...Array.from(recordedGermanWords,recordedWordPath)];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('spektrum-a1-shell-')&&key!==CACHE).map(key=>caches.delete(key))))));
 self.addEventListener('fetch',event=>{

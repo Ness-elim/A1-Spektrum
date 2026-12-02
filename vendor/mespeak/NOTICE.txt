@@ -1,0 +1,11 @@
+This German pronunciation worker bundles meSpeak (npm package mespeak 2.0.2),
+by Norbert Landsteiner, based on speak.js and eSpeak. The upstream GPL notice
+is retained in the worker. The license is included in COPYING.txt.
+
+Package source: https://registry.npmjs.org/mespeak/-/mespeak-2.0.2.tgz
+meSpeak: https://www.masswerk.at/mespeak/
+speak.js and its eSpeak build sources: https://github.com/kripken/speak.js
+
+The application wraps src/ESpeak.js and src/index.js as CommonJS modules
+inside runGermanVoiceWorker, loads src/mespeak_config.json and voices/de.json,
+and transfers one generated WAV buffer per worker message.
