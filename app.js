@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.11';
+const APP_VERSION='v2.11.13';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -1183,8 +1183,35 @@ function buildReviewQueue(){
     cardIndex=Math.min(cardIndex,Math.max(0,reviewQueue.length-1));return reviewQueueInfo;
   }
   const pool=currentReviewPool(),ch=activeReviewChapter(),set=activeReviewSet(ch),seen=new Set(encounteredVocabularyIds()),chapterWords=pool.filter(v=>v.chapter===ch),activeWords=chapterWords.filter(v=>(+v.set||1)===set),previouslyStudied=pool.filter(v=>seen.has(v.id)),due=previouslyStudied.filter(isDue),newActive=activeWords.filter(v=>!seen.has(v.id)),target=Math.max(12,due.length+newActive.length),tiers=reviewSelectedChapter!=='auto'?[due.filter(v=>v.chapter===ch),newActive,chapterWords.filter(v=>!seen.has(v.id)),chapterWords]:[due.filter(v=>v.chapter===ch&&(+v.set||1)===set),newActive,due.filter(v=>!(v.chapter===ch&&(+v.set||1)===set)),previouslyStudied.filter(v=>v.chapter===ch&&(+v.set||1)===set&&!due.includes(v)),previouslyStudied.filter(v=>!(v.chapter===ch&&(+v.set||1)===set)&&!due.includes(v))],queue=[],used=new Set();tiers.forEach(tier=>[...tier].sort(()=>Math.random()-.5).forEach(v=>{if(queue.length<target&&!used.has(v.id)){queue.push(v);used.add(v.id)}}));if(!queue.length)chapterWords.forEach(v=>{if(!used.has(v.id)){queue.push(v);used.add(v.id)}});reviewQueue=queue;reviewChapter=ch;reviewQueueInfo={ch,set,due:due.length,newCount:newActive.length,mode:reviewPoolMode,chMode:reviewSelectedChapter};cardIndex=Math.min(cardIndex,Math.max(0,queue.length-1));return reviewQueueInfo}
-let activePronunciation=null,playingStudyTrack=null,germanAudioContext=null,fileWorkerURL=null;
-const germanWorkerPath='./vendor/mespeak/german-worker.js';
+let activePronunciation=null,playingStudyTrack=null;
+let recordedVoicePlayer=null;
+const readyVoicePacks=new Map(),loadingVoicePacks=new Map();
+window.registerSpeakerClips=(pack,clips)=>{
+  const pending=loadingVoicePacks.get(pack);
+  if(pending&&Array.isArray(clips))pending.clips=clips;
+};
+function loadVoicePack(pack){
+  if(readyVoicePacks.has(pack))return Promise.resolve(readyVoicePacks.get(pack));
+  if(loadingVoicePacks.has(pack))return loadingVoicePacks.get(pack).promise;
+  const request={};
+  loadingVoicePacks.set(pack,request);
+  request.promise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const finish=()=>{
+      clearTimeout(timer);script.onload=script.onerror=null;script.remove();
+      loadingVoicePacks.delete(pack);
+      if(!request.clips)return reject(new Error('Pronunciation download unavailable'));
+      readyVoicePacks.set(pack,request.clips);
+      if(readyVoicePacks.size>2)readyVoicePacks.delete(readyVoicePacks.keys().next().value);
+      resolve(request.clips);
+    };
+    const timer=setTimeout(finish,20000);
+    script.onload=script.onerror=finish;
+    script.src='./assets/speakers/de-'+pack+'.js';
+    document.head.append(script);
+  });
+  return request.promise;
+}
 
 function stopStudyAudio(){
   stopPronunciation();
@@ -1204,104 +1231,120 @@ function stopPronunciation(){
   const playback=activePronunciation;
   activePronunciation=null;
   if(!playback)return;
-  clearTimeout(playback.timer);
-  playback.worker?.terminate();
-  if(playback.source){
-    playback.source.onended=null;
-    playback.source.stop();
-    playback.source.disconnect();
-  }
+  clearTimeout(playback.loadingTimer);
+  playback.loadingNotice?.remove();
   if(playback.audio){
     playback.audio.onended=playback.audio.onerror=null;
     playback.audio.pause();
   }
+  playback.controller?.abort();
+  if(playback.objectURL)URL.revokeObjectURL(playback.objectURL);
 }
-async function germanWorkerURL(){
-  if(location.protocol!=='file:')return germanWorkerPath;
-  // Local HTML can load a sibling script, but cannot start a file:// worker directly.
-  if(!fileWorkerURL)fileWorkerURL=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src=germanWorkerPath;
-    script.onload=()=>{
-      script.remove();
-      try{
-        const code='('+window.runGermanVoiceWorker.toString()+')();';
-        resolve(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
-      }catch(error){fileWorkerURL=null;reject(error)}
-    };
-    script.onerror=()=>{script.remove();fileWorkerURL=null;reject(new Error('Pronunciation engine unavailable'))};
-    document.head.append(script);
-  });
-  return fileWorkerURL;
-}
-async function playGeneratedGerman(text,playback,failed){
-  // Resume in the click handler, while the browser still has a user gesture.
-  const Context=window.AudioContext||window.webkitAudioContext;
-  const context=germanAudioContext||(germanAudioContext=new Context());
-  playback.timer=setTimeout(failed,20000);
-  const [,url]=await Promise.all([context.resume(),germanWorkerURL()]);
-  if(activePronunciation!==playback)return;
-  clearTimeout(playback.timer);
-  const worker=playback.worker=new Worker(url);
-  // Keep each generated buffer small, including for user-saved passages.
-  const segments=text.match(/.{1,180}(?:\s+|$)|.{1,180}/gs);
-  let next=0;
-  const requestSegment=()=>{
-    playback.timer=setTimeout(failed,20000);
-    worker.postMessage(segments[next++]);
-  };
-  worker.onerror=event=>{event.preventDefault();failed()};
-  worker.onmessage=async event=>{
-    if(activePronunciation!==playback)return;
+﻿function personalPronunciation(key,file){
+  return new Promise((resolve,reject)=>recDB(db=>{
+    if(!db){if(file)reject(new Error('Storage unavailable'));else resolve(null);return}
     try{
-      const buffer=await context.decodeAudioData(event.data);
-      if(activePronunciation!==playback)return;
-      clearTimeout(playback.timer);
-      const source=context.createBufferSource();
-      source.buffer=buffer;source.playbackRate.value=playback.rate/.9;
-      source.connect(context.destination);
-      source.onended=()=>{
-        if(activePronunciation!==playback)return;
-        source.disconnect();playback.source=null;
-        if(next<segments.length)requestSegment();
-        else stopPronunciation();
-      };
-      source.start();
-      playback.source=source;
-    }catch{failed()}
-  };
-  requestSegment();
+      const tx=db.transaction('audio',file?'readwrite':'readonly'),store=tx.objectStore('audio');
+      const id='speaker:'+key,req=file?store.put(file,id):store.get(id);
+      tx.oncomplete=()=>{db.close();resolve(file||req.result||null)};
+      tx.onabort=()=>{db.close();reject(tx.error||new Error('Recording unavailable'))};
+    }catch(error){db.close();reject(error)}
+  }));
 }
-function speakGerman(text,button,rate=.9){
+async function commonsSpeakerRecording(text,signal){
+  const title='File:De-'+text.trim().replace(/[.!?]+$/,'')+'.ogg';
+  const query=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'imageinfo',titles:title,
+    iiprop:'url|mime|extmetadata',iiextmetadatafilter:'Artist|ImageDescription|Categories|LicenseShortName'});
+  const res=await fetch('https://commons.wikimedia.org/w/api.php?'+query,{signal,credentials:'omit'});
+  if(!res.ok)throw new Error('Lookup unavailable');
+  const result=await res.json();
+  const page=Object.values(result.query?.pages||{})[0],info=page?.imageinfo?.[0],meta=info?.extmetadata;
+  if(!meta||page.title!==title||!['audio/ogg','application/ogg'].includes(info.mime))return null;
+  // Restrict remote playback to the speakers verified in the bundled Commons collection.
+  const artist=(meta.Artist?.value||'').replace(/<[^>]*>/g,'').trim();
+  if(!/^(?:Jeuwre|MiER|joni|Kampy|Hedwig von Ebbel|Anhezu|StMH)$/i.test(artist))return null;
+  const description=[meta.ImageDescription?.value,meta.Categories?.value].join(' ');
+  if(/synthe[st]|text.to.speech|computer.generated|maschinell|espeak|AI.generated/i.test(description))return null;
+  if(!/native speaker|recorded by|spoken by|pronunciation by|eingesprochen|gesprochen von|muttersprach/i.test(description))return null;
+  const license=meta.LicenseShortName?.value||'';
+  if(!/^CC (?:BY(?:-SA)? [\d.]+|0)$|^CC0(?: 1\.0)?$/i.test(license))return null;
+  if(new URL(info.url).origin!=='https://upload.wikimedia.org')return null;
+  return {url:info.url,credit:artist+' · '+license,source:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(title)};
+}
+function speakGerman(text,button,rate=.9,importedFile=null,online=false){
   const key=text.trim().toLocaleLowerCase('de').normalize('NFC').replace(/[.!?]+$/,'');
   if(!key)return;
-  const oldNotice=document.getElementById('pronunciationNotice');
-  if(oldNotice)oldNotice.remove();
-  if(activePronunciation?.key===key&&activePronunciation.rate===rate)return;
+  document.getElementById('pronunciationNotice')?.remove();
+  if(activePronunciation?.key===key&&activePronunciation.rate===rate&&!importedFile)return;
   stopStudyAudio();
-  const playback={key,rate};
-  const failed=()=>{
+  const playback={key,rate};activePronunciation=playback;
+  function notify(message,allowImport=false){
     if(activePronunciation!==playback)return;
     stopPronunciation();
     if(!button?.isConnected)return;
+    document.getElementById('pronunciationNotice')?.remove();
     const notice=document.createElement('span');
     notice.id='pronunciationNotice';notice.className='muted';notice.setAttribute('role','status');
-    notice.textContent='Audio could not play. You can retry or continue studying.';
-    button.after(notice);
-  };
-  const ended=()=>{if(activePronunciation===playback)stopPronunciation()};
-  activePronunciation=playback;
-  try{
-    if(recordedGermanWords.has(key)){
-      const audio=new Audio(recordedWordPath(key));
-      playback.audio=audio;
-      audio.playbackRate=rate/.9;
-      audio.onended=ended;audio.onerror=failed;
-      audio.play().catch(failed);
-    }else{
-      playGeneratedGerman(text,playback,failed).catch(failed);
+    notice.textContent=message;button.after(notice);
+    if(!allowImport)return;
+    const find=document.createElement('button');find.type='button';find.className='secondary';
+    find.textContent='Find a speaker recording on Commons';
+    find.onclick=()=>speakGerman(text,button,rate,null,true);
+    notice.append(' ',find);
+    const label=document.createElement('label'),input=document.createElement('input');
+    label.textContent=' Add a speaker recording for this text: ';
+    input.type='file';input.accept='audio/*';label.append(input);notice.append(label);
+    notice.onclick=notice.onkeydown=e=>e.stopPropagation();
+    input.onchange=()=>{if(notice.isConnected&&input.files[0])speakGerman(text,button,rate,input.files[0])};
+    if(/^[\p{L}-]+$/u.test(text.trim().replace(/[.!?]+$/,''))){
+      const lookup=document.createElement('a');
+      lookup.textContent=' Find pronunciation on Wiktionary';lookup.target='_blank';lookup.rel='noopener noreferrer';
+      lookup.href='https://de.wiktionary.org/wiki/'+encodeURIComponent(text.trim().replace(/[.!?]+$/,''));
+      notice.append(lookup);
     }
-  }catch{failed()}
+  }
+  async function play(){
+    let src;
+    if(!importedFile&&germanClipIds.has(key)){
+      const id=germanClipIds.get(key);
+      playback.loadingTimer=setTimeout(()=>{
+        if(activePronunciation!==playback||!button?.isConnected)return;
+        const notice=document.createElement('span');notice.className='muted';notice.setAttribute('role','status');
+        notice.textContent='Loading recording…';button.after(notice);playback.loadingNotice=notice;
+      },450);
+      const clips=await loadVoicePack(Math.floor(id/64));
+      if(!clips[id%64])throw new Error('Missing recording');
+      src='data:audio/mpeg;base64,'+clips[id%64];
+    }else if(online){
+      playback.controller=new AbortController();
+      playback.loadingTimer=setTimeout(()=>playback.controller.abort(),8000);
+      let item;
+      try{item=await commonsSpeakerRecording(text,playback.controller.signal)}
+      catch{notify('Online recordings could not be checked.',true);return}
+      if(activePronunciation!==playback)return;
+      if(!item){notify('No matching speaker recording was found on Commons.',true);return}
+      const credit=document.createElement('a');credit.id='pronunciationNotice';credit.href=item.source;
+      credit.textContent=item.credit;credit.target='_blank';credit.rel='noopener noreferrer';button.after(credit);
+      src=item.url;
+    }else{
+      const file=importedFile||await personalPronunciation(key).catch(()=>null);
+      if(activePronunciation!==playback)return;
+      if(!file){notify('No speaker recording is saved for this text.',true);return}
+      src=playback.objectURL=URL.createObjectURL(file);
+    }
+    if(activePronunciation!==playback)return;
+    clearTimeout(playback.loadingTimer);playback.loadingNotice?.remove();
+    const audio=recordedVoicePlayer||(recordedVoicePlayer=new Audio());
+    playback.audio=audio;audio.src=src;audio.playbackRate=rate/.9;audio.preservesPitch=true;
+    audio.onended=()=>{if(activePronunciation===playback)stopPronunciation()};
+    audio.onerror=()=>notify('Could not play this recording. You can retry.',!germanClipIds.has(key));
+    await audio.play();
+    if(importedFile){
+      try{await personalPronunciation(key,importedFile)}
+      catch{if(button.isConnected&&activePronunciation===playback)notify('The recording played, but could not be saved on this device.',true)}
+    }
+  }
+  play().catch(()=>notify('Could not play this recording. You can retry.',!germanClipIds.has(key)));
 }
 function reviewMeaning(v){const r=vocabRec(v),en=r.en||v.en||'',ar=r.ar||v.ar||'';return en||ar||'Meaning not added yet'}
 function reviewArabic(v){const r=vocabRec(v);return r.ar||v.ar||''}
@@ -1676,7 +1719,7 @@ function renderSettings(){
   </section>
 
   <section class="panel"><h2>Study display</h2><div class="settings-row study-word-setting"><div><label for="clickToReviewSetting"><b>Click words to add to review</b></label><p class="muted">Open Study text below the book image to click a word, add its meaning and save it for review. Images stay visible.</p></div><select id="clickToReviewSetting"><option value="off">Off</option><option value="on">On</option></select></div><div class="settings-row"><div><b>Exercise study layout</b><p class="muted">Keep the book visual and answer inputs visible at the same time without scrolling up and down.</p></div><select id="studyLayoutSetting"><option value="split">Side-by-side Split (Recommended)</option><option value="pinned">Pinned Top</option><option value="stacked">Classic Stacked</option></select></div><div class="settings-row"><div><b>Appearance</b></div><select id="themeSetting"><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="settings-row"><div><b>Desktop sidebar</b><p class="muted">The hamburger button is always visible on laptop/desktop and toggles the sidebar.</p></div><select id="sidebarSetting"><option value="open">Open</option><option value="collapsed">Collapsed</option></select></div><div class="settings-row"><div><b>Arabic help</b><p class="muted">English interface is primary; optional Arabic instructions appear only when enabled.</p></div><select id="arabicSetting"><option value="on">On</option><option value="off">Off</option></select></div></section>
-  <section class="panel"><div class="settings-row"><div><b>App version</b><p class="muted">Spektrum A1+</p></div><span class="badge">${esc(APP_VERSION)}</span></div></section>`;
+  <section class="panel"><div class="settings-row"><div><b>App version</b><p class="muted">Spektrum A1+ · <a href="./assets/speakers/credits.txt" target="_blank" rel="noopener">Pronunciation recording credits</a></p></div><span class="badge">${esc(APP_VERSION)}</span></div></section>`;
 
   $('#clickToReviewSetting').value=state.settings.clickToReview?'on':'off';
   $('#clickToReviewSetting').onchange=event=>{state.settings.clickToReview=event.target.value==='on';save()};
