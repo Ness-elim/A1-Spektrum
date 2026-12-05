@@ -1,5 +1,5 @@
 importScripts('./data/speaker-index.js');
-const CACHE='spektrum-a1-shell-2-11-13';
+const CACHE='spektrum-a1-shell-2-11-14';
 // Keep every bundled speaker recording available offline.
 const coreVoicePacks=Array.from({length:Math.ceil(germanClipIds.size/64)},(_,i)=>'./assets/speakers/de-'+i+'.js');
 const SHELL=['./','./index.html','./styles.css','./app.js','./state-sync.js','./data/content.js','./data/study-banks.js','./data/speaker-index.js','./assets/speakers/credits.txt','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png',...coreVoicePacks];

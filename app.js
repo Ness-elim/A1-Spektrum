@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.13';
+const APP_VERSION='v2.11.14';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -1271,6 +1271,31 @@ async function commonsSpeakerRecording(text,signal){
   if(new URL(info.url).origin!=='https://upload.wikimedia.org')return null;
   return {url:info.url,credit:artist+' · '+license,source:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(title)};
 }
+// Personal Azure credentials and recent audio live only in the current page.
+let azureSpeech=null;
+const azureClips=new Map();
+async function azurePronunciation(text,signal){
+  const {region,voice,secret}=azureSpeech;
+  const cacheKey=voice+'\n'+text;
+  if(azureClips.has(cacheKey))return azureClips.get(cacheKey);
+  const escaped=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const response=await fetch('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1',{
+    method:'POST',signal,credentials:'omit',redirect:'error',cache:'no-store',
+    headers:{'Content-Type':'application/ssml+xml','Ocp-Apim-Subscription-Key':secret,
+      'X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},
+    body:'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="de-DE"><voice name="'+voice+'">'+escaped+'</voice></speak>'
+  });
+  if(response.status===401||response.status===403)throw new Error('Azure rejected the key or region. Check Online German voice in Settings.');
+  if(response.status===429)throw new Error('Azure reached its request or quota limit. Try again later.');
+  if(!response.ok)throw new Error('Azure could not generate audio. Check your region or try again.');
+  const clip=await response.blob();
+  if(!clip.size)throw new Error('Azure returned no audio.');
+  if(!signal.aborted){
+    azureClips.set(cacheKey,clip);
+    if(azureClips.size>24)azureClips.delete(azureClips.keys().next().value);
+  }
+  return clip;
+}
 function speakGerman(text,button,rate=.9,importedFile=null,online=false){
   const key=text.trim().toLocaleLowerCase('de').normalize('NFC').replace(/[.!?]+$/,'');
   if(!key)return;
@@ -1287,6 +1312,10 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
     notice.id='pronunciationNotice';notice.className='muted';notice.setAttribute('role','status');
     notice.textContent=message;button.after(notice);
     if(!allowImport)return;
+    const translate=document.createElement('a');
+    translate.textContent='Open in Google Translate ↗';translate.target='_blank';translate.rel='noopener noreferrer';
+    translate.href='https://translate.google.com/?'+new URLSearchParams({sl:'de',tl:'en',text,op:'translate'});
+    notice.append(' ',translate,' ');
     const find=document.createElement('button');find.type='button';find.className='secondary';
     find.textContent='Find a speaker recording on Commons';
     find.onclick=()=>speakGerman(text,button,rate,null,true);
@@ -1305,7 +1334,7 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
   }
   async function play(){
     let src;
-    if(!importedFile&&germanClipIds.has(key)){
+    if(online!=='azure'&&!importedFile&&germanClipIds.has(key)){
       const id=germanClipIds.get(key);
       playback.loadingTimer=setTimeout(()=>{
         if(activePronunciation!==playback||!button?.isConnected)return;
@@ -1315,7 +1344,7 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
       const clips=await loadVoicePack(Math.floor(id/64));
       if(!clips[id%64])throw new Error('Missing recording');
       src='data:audio/mpeg;base64,'+clips[id%64];
-    }else if(online){
+    }else if(online===true){
       playback.controller=new AbortController();
       playback.loadingTimer=setTimeout(()=>playback.controller.abort(),8000);
       let item;
@@ -1327,9 +1356,23 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
       credit.textContent=item.credit;credit.target='_blank';credit.rel='noopener noreferrer';button.after(credit);
       src=item.url;
     }else{
-      const file=importedFile||await personalPronunciation(key).catch(()=>null);
+      let file=importedFile||(online==='azure'?null:await personalPronunciation(key).catch(()=>null));
       if(activePronunciation!==playback)return;
-      if(!file){notify('No speaker recording is saved for this text.',true);return}
+      if(!file&&azureSpeech){
+        playback.controller=new AbortController();
+        playback.loadingTimer=setTimeout(()=>playback.controller.abort(),20000);
+        const status=document.createElement('span');status.className='muted';status.setAttribute('role','status');
+        status.textContent='Loading online German voice…';button.after(status);playback.loadingNotice=status;
+        try{file=await azurePronunciation(text,playback.controller.signal)}
+        catch(error){
+          if(activePronunciation!==playback)return;
+          if(online==='azure'&&$('#azureStatus'))$('#azureStatus').textContent='Voice test failed.';
+          notify(error instanceof TypeError||error.name==='AbortError'?'Azure Speech could not be reached. Check your connection and region.':error.message,online!=='azure');
+          return
+        }
+        if(activePronunciation!==playback)return;
+      }
+      if(!file){notify('No speaker recording is saved. For online speech, enable Online German voice in Settings or open Google Translate.',true);return}
       src=playback.objectURL=URL.createObjectURL(file);
     }
     if(activePronunciation!==playback)return;
@@ -1339,6 +1382,7 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
     audio.onended=()=>{if(activePronunciation===playback)stopPronunciation()};
     audio.onerror=()=>notify('Could not play this recording. You can retry.',!germanClipIds.has(key));
     await audio.play();
+    if(online==='azure'&&activePronunciation===playback&&$('#azureStatus'))$('#azureStatus').textContent='Online voice ready for this page.';
     if(importedFile){
       try{await personalPronunciation(key,importedFile)}
       catch{if(button.isConnected&&activePronunciation===playback)notify('The recording played, but could not be saved on this device.',true)}
@@ -1719,7 +1763,36 @@ function renderSettings(){
   </section>
 
   <section class="panel"><h2>Study display</h2><div class="settings-row study-word-setting"><div><label for="clickToReviewSetting"><b>Click words to add to review</b></label><p class="muted">Open Study text below the book image to click a word, add its meaning and save it for review. Images stay visible.</p></div><select id="clickToReviewSetting"><option value="off">Off</option><option value="on">On</option></select></div><div class="settings-row"><div><b>Exercise study layout</b><p class="muted">Keep the book visual and answer inputs visible at the same time without scrolling up and down.</p></div><select id="studyLayoutSetting"><option value="split">Side-by-side Split (Recommended)</option><option value="pinned">Pinned Top</option><option value="stacked">Classic Stacked</option></select></div><div class="settings-row"><div><b>Appearance</b></div><select id="themeSetting"><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="settings-row"><div><b>Desktop sidebar</b><p class="muted">The hamburger button is always visible on laptop/desktop and toggles the sidebar.</p></div><select id="sidebarSetting"><option value="open">Open</option><option value="collapsed">Collapsed</option></select></div><div class="settings-row"><div><b>Arabic help</b><p class="muted">English interface is primary; optional Arabic instructions appear only when enabled.</p></div><select id="arabicSetting"><option value="on">On</option><option value="off">Off</option></select></div></section>
+  <section class="panel"><h2>Online German voice</h2>
+    <p class="muted">When a recording is missing, Listen can send the selected German text to Microsoft Azure Speech. Usage is charged to your Azure resource according to its plan. Your key stays in this page until you disconnect or reload.</p>
+    <form id="azureSpeechForm">
+      <label class="field-label" for="azureRegion">Speech resource region</label>
+      <input class="answer-input" id="azureRegion" required pattern="[a-z][a-z0-9]{1,31}" placeholder="e.g. westeurope" value="${azureSpeech?.region||''}">
+      <label class="field-label" for="azureKey">Personal Azure Speech key</label>
+      <input class="answer-input" type="password" id="azureKey" autocomplete="off" ${azureSpeech?'':'required'}>
+      <label class="field-label" for="azureVoice">German neural voice</label>
+      <select id="azureVoice"><option value="de-DE-KatjaNeural">Katja</option><option value="de-DE-ConradNeural">Conrad</option></select>
+      <div class="button-row"><button class="primary" type="submit">Enable and test voice</button><button class="secondary" id="azureDisconnect" type="button" ${azureSpeech?'':'disabled'}>Disconnect</button></div>
+      <p class="muted" role="status" id="azureStatus">${azureSpeech?'Enabled for this page.':'Off'}</p>
+    </form></section>
   <section class="panel"><div class="settings-row"><div><b>App version</b><p class="muted">Spektrum A1+ · <a href="./assets/speakers/credits.txt" target="_blank" rel="noopener">Pronunciation recording credits</a></p></div><span class="badge">${esc(APP_VERSION)}</span></div></section>`;
+
+  $('#azureVoice').value=azureSpeech?.voice||'de-DE-KatjaNeural';
+  $('#azureSpeechForm').onsubmit=e=>{
+    e.preventDefault();
+    const region=$('#azureRegion').value.trim(),voice=$('#azureVoice').value;
+    const secret=$('#azureKey').value.trim()||azureSpeech?.secret;
+    if(!secret||!/^[a-z][a-z0-9]{1,31}$/.test(region)||!['de-DE-KatjaNeural','de-DE-ConradNeural'].includes(voice))return;
+    stopStudyAudio();azureClips.clear();azureSpeech={region,voice,secret};
+    $('#azureKey').value='';$('#azureKey').required=false;$('#azureDisconnect').disabled=false;
+    $('#azureStatus').textContent='Enabled for this page.';
+    speakGerman('Guten Tag! Wie geht es Ihnen?',e.currentTarget.querySelector('[type=submit]'),.9,null,'azure');
+  };
+  $('#azureDisconnect').onclick=()=>{
+    stopStudyAudio();azureClips.clear();azureSpeech=null;
+    $('#pronunciationNotice')?.remove();$('#azureKey').value='';$('#azureKey').required=true;
+    $('#azureDisconnect').disabled=true;$('#azureStatus').textContent='Off';
+  };
 
   $('#clickToReviewSetting').value=state.settings.clickToReview?'on':'off';
   $('#clickToReviewSetting').onchange=event=>{state.settings.clickToReview=event.target.value==='on';save()};
