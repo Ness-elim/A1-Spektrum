@@ -1,12 +1,14 @@
-importScripts('./data/speaker-index.js');
-const CACHE='spektrum-a1-shell-2-11-15';
-// Keep every bundled speaker recording available offline.
-const coreVoicePacks=Array.from({length:Math.ceil(germanClipIds.size/64)},(_,i)=>'./assets/speakers/de-'+i+'.js');
-const SHELL=['./','./index.html','./styles.css','./app.js','./state-sync.js','./data/content.js','./data/study-banks.js','./data/speaker-index.js','./assets/speakers/credits.txt','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png',...coreVoicePacks];
+importScripts('./data/unified-voice-index.js','./assets/unified-engine/manifest.js');
+const CACHE='spektrum-a1-shell-2-11-16';
+// Keep every book clip and the same voice for new text available after installation.
+const voicePacks=Array.from({length:Math.ceil(germanClipIds.size/64)},(_,i)=>'./assets/unified-voice/de-'+i+'.js');
+const SHELL=['./','./index.html','./styles.css','./app.js','./state-sync.js','./data/content.js','./data/study-banks.js','./data/unified-voice-index.js','./voice.js','./assets/unified-engine/manifest.js','./assets/unified-engine/runtime.js',...Object.values(unifiedVoiceManifest.files).flatMap(file=>file.chunks.map(name=>'./assets/unified-engine/'+name)),'./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png',...voicePacks];
 self.addEventListener('install',event=>{
   // Fetch the new release together even when the previous HTML and scripts are still fresh in the HTTP cache.
   const files=SHELL.map(file=>new Request(file,{cache:'reload'}));
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(files)));
+  event.waitUntil(caches.open(CACHE).then(async cache=>{
+    for(let offset=0;offset<files.length;offset+=3)await cache.addAll(files.slice(offset,offset+3));
+  }));
 });
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('spektrum-a1-shell-')&&key!==CACHE).map(key=>caches.delete(key))))));
 self.addEventListener('fetch',event=>{
