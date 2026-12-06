@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.14';
+const APP_VERSION='v2.11.15';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -1159,7 +1159,7 @@ function renderVocabulary(){
       const dictForm=disc&&(v.article||v.lemma&&norm(v.lemma)!==norm(v.term))?`<div class="context"><small class="muted">Dictionary form: ${esc([v.article,v.lemma||v.term].filter(Boolean).join(' '))}</small></div>`:'';const discoveryMeta=disc?`<div class="context"><small class="muted">${discLabel}${v.occurrences?` · ${v.occurrences} occurrence${v.occurrences===1?'':'s'}`:''}${excluded?' · excluded':inTest?' · added to test':' · candidate'}</small></div>`:'';
       const optActions=excluded?`<button class="secondary discovery-action" data-id="${v.id}" data-action="restore">${optional?'Restore candidate':'Restore to test'}</button>`:optional?`<button class="${inTest?'secondary':'primary'} discovery-action" data-id="${v.id}" data-action="${included?'remove':'include'}">${inTest?'Remove from test':'Add to test'}</button>${disc&&!v.manualDiscovery?`<button class="ghost discovery-action" data-id="${v.id}" data-action="exclude">Exclude</button>`:''}`:inTest?`<button class="ghost discovery-action" data-id="${v.id}" data-action="exclude">Exclude from test</button>`:'';
       const manualDelete=v.manualDiscovery?`<button class="ghost delete-manual-word" data-id="${v.id}">Delete</button>`:'';
-      return `<article class="word-card"><div style="display:flex;justify-content:space-between;gap:10px"><div><h3>${esc(v.term)}</h3><small class="muted">${unit} · Kapitel ${v.chapter}${page} · ${source}</small></div><span class="status-chip status-${st}">${statusLabel(st)}</span></div>${v.context&&norm(v.context)!==norm(v.term)?`<div class="context">${esc(v.context)}${v.contextMeaning&&!v.en?`<br><small class="muted">Context meaning: ${esc(v.contextMeaning)}</small>`:''}</div>`:''}${meaning}${dictForm}${discoveryMeta}<div class="word-actions"><button class="ghost hear-word" data-id="${v.id}">🔊 Listen</button><button class="ghost edit-meaning" data-id="${v.id}">Meaning</button>${optActions}${manualDelete}</div></article>`;
+      return `<article class="word-card"><div style="display:flex;justify-content:space-between;gap:10px"><div><h3>${esc(v.term)}</h3><small class="muted">${unit} · Kapitel ${v.chapter}${page} · ${source}</small></div><span class="status-chip status-${st}">${statusLabel(st)}</span></div>${v.context&&norm(v.context)!==norm(v.term)?`<div class="context">${esc(v.context)}${v.contextMeaning&&!v.en?`<br><small class="muted">Context meaning: ${esc(v.contextMeaning)}</small>`:''}</div>`:''}${meaning}${dictForm}${discoveryMeta}<div class="word-actions"><button class="ghost hear-word" data-id="${v.id}">🔊 Listen</button>${googleTranslateLink(v.term)}<button class="ghost edit-meaning" data-id="${v.id}">Meaning</button>${optActions}${manualDelete}</div></article>`;
     }).join('')||'<p class="muted">No matching entries.</p>';
     $('#bankMoreWrap').innerHTML=arr.length>shown.length?`<button class="secondary" id="showMoreWords" type="button">Show ${Math.min(600,arr.length-shown.length)} more</button>`:'';
     if($('#showMoreWords'))$('#showMoreWords').onclick=()=>{visibleLimit+=600;redraw(false)};
@@ -1271,30 +1271,11 @@ async function commonsSpeakerRecording(text,signal){
   if(new URL(info.url).origin!=='https://upload.wikimedia.org')return null;
   return {url:info.url,credit:artist+' · '+license,source:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(title)};
 }
-// Personal Azure credentials and recent audio live only in the current page.
-let azureSpeech=null;
-const azureClips=new Map();
-async function azurePronunciation(text,signal){
-  const {region,voice,secret}=azureSpeech;
-  const cacheKey=voice+'\n'+text;
-  if(azureClips.has(cacheKey))return azureClips.get(cacheKey);
-  const escaped=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const response=await fetch('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1',{
-    method:'POST',signal,credentials:'omit',redirect:'error',cache:'no-store',
-    headers:{'Content-Type':'application/ssml+xml','Ocp-Apim-Subscription-Key':secret,
-      'X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},
-    body:'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="de-DE"><voice name="'+voice+'">'+escaped+'</voice></speak>'
-  });
-  if(response.status===401||response.status===403)throw new Error('Azure rejected the key or region. Check Online German voice in Settings.');
-  if(response.status===429)throw new Error('Azure reached its request or quota limit. Try again later.');
-  if(!response.ok)throw new Error('Azure could not generate audio. Check your region or try again.');
-  const clip=await response.blob();
-  if(!clip.size)throw new Error('Azure returned no audio.');
-  if(!signal.aborted){
-    azureClips.set(cacheKey,clip);
-    if(azureClips.size>24)azureClips.delete(azureClips.keys().next().value);
-  }
-  return clip;
+function googleTranslateURL(text){
+  return 'https://translate.google.com/?'+new URLSearchParams({sl:'de',tl:'en',text,op:'translate'});
+}
+function googleTranslateLink(text){
+  return '<a class="translate-link secondary" target="_blank" rel="noopener noreferrer" href="'+esc(googleTranslateURL(text))+'">Google Translate &#8599;</a>';
 }
 function speakGerman(text,button,rate=.9,importedFile=null,online=false){
   const key=text.trim().toLocaleLowerCase('de').normalize('NFC').replace(/[.!?]+$/,'');
@@ -1312,10 +1293,6 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
     notice.id='pronunciationNotice';notice.className='muted';notice.setAttribute('role','status');
     notice.textContent=message;button.after(notice);
     if(!allowImport)return;
-    const translate=document.createElement('a');
-    translate.textContent='Open in Google Translate ↗';translate.target='_blank';translate.rel='noopener noreferrer';
-    translate.href='https://translate.google.com/?'+new URLSearchParams({sl:'de',tl:'en',text,op:'translate'});
-    notice.append(' ',translate,' ');
     const find=document.createElement('button');find.type='button';find.className='secondary';
     find.textContent='Find a speaker recording on Commons';
     find.onclick=()=>speakGerman(text,button,rate,null,true);
@@ -1334,7 +1311,7 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
   }
   async function play(){
     let src;
-    if(online!=='azure'&&!importedFile&&germanClipIds.has(key)){
+    if(!importedFile&&germanClipIds.has(key)){
       const id=germanClipIds.get(key);
       playback.loadingTimer=setTimeout(()=>{
         if(activePronunciation!==playback||!button?.isConnected)return;
@@ -1344,7 +1321,7 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
       const clips=await loadVoicePack(Math.floor(id/64));
       if(!clips[id%64])throw new Error('Missing recording');
       src='data:audio/mpeg;base64,'+clips[id%64];
-    }else if(online===true){
+    }else if(online){
       playback.controller=new AbortController();
       playback.loadingTimer=setTimeout(()=>playback.controller.abort(),8000);
       let item;
@@ -1356,23 +1333,9 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
       credit.textContent=item.credit;credit.target='_blank';credit.rel='noopener noreferrer';button.after(credit);
       src=item.url;
     }else{
-      let file=importedFile||(online==='azure'?null:await personalPronunciation(key).catch(()=>null));
+      const file=importedFile||await personalPronunciation(key).catch(()=>null);
       if(activePronunciation!==playback)return;
-      if(!file&&azureSpeech){
-        playback.controller=new AbortController();
-        playback.loadingTimer=setTimeout(()=>playback.controller.abort(),20000);
-        const status=document.createElement('span');status.className='muted';status.setAttribute('role','status');
-        status.textContent='Loading online German voice…';button.after(status);playback.loadingNotice=status;
-        try{file=await azurePronunciation(text,playback.controller.signal)}
-        catch(error){
-          if(activePronunciation!==playback)return;
-          if(online==='azure'&&$('#azureStatus'))$('#azureStatus').textContent='Voice test failed.';
-          notify(error instanceof TypeError||error.name==='AbortError'?'Azure Speech could not be reached. Check your connection and region.':error.message,online!=='azure');
-          return
-        }
-        if(activePronunciation!==playback)return;
-      }
-      if(!file){notify('No speaker recording is saved. For online speech, enable Online German voice in Settings or open Google Translate.',true);return}
+      if(!file){notify('No speaker recording is saved for this text.',true);return}
       src=playback.objectURL=URL.createObjectURL(file);
     }
     if(activePronunciation!==playback)return;
@@ -1382,7 +1345,6 @@ function speakGerman(text,button,rate=.9,importedFile=null,online=false){
     audio.onended=()=>{if(activePronunciation===playback)stopPronunciation()};
     audio.onerror=()=>notify('Could not play this recording. You can retry.',!germanClipIds.has(key));
     await audio.play();
-    if(online==='azure'&&activePronunciation===playback&&$('#azureStatus'))$('#azureStatus').textContent='Online voice ready for this page.';
     if(importedFile){
       try{await personalPronunciation(key,importedFile)}
       catch{if(button.isConnected&&activePronunciation===playback)notify('The recording played, but could not be saved on this device.',true)}
@@ -1394,7 +1356,7 @@ function reviewMeaning(v){const r=vocabRec(v),en=r.en||v.en||'',ar=r.ar||v.ar||'
 function reviewArabic(v){const r=vocabRec(v);return r.ar||v.ar||''}
 function clearReviewAutoFlip(){if(reviewAutoFlipTimer){clearTimeout(reviewAutoFlipTimer);reviewAutoFlipTimer=null}}
 function scheduleReviewAutoFlip(){/* Stage 1: intentionally disabled. Review cards flip only on user action. */}
-function renderReview(){stopStudyAudio();clearReviewAutoFlip();setTitle('Word Review & Shadowing','Spaced repetition flashcards & pronunciation lab');const ch=activeReviewChapter(),wantedSet=activeReviewSet(ch),info=(!reviewQueue.length||reviewChapter!==ch||reviewQueueInfo?.set!==wantedSet||reviewQueueInfo?.mode!==reviewPoolMode||reviewQueueInfo?.chMode!==reviewSelectedChapter)?buildReviewQueue():(reviewQueueInfo||{ch,set:1,due:0,newCount:0});if(!reviewQueue.length){$('#pageHost').innerHTML='<section class="panel review-card"><h2>No words in this selection.</h2><p class="muted">Save a word from Study text, or return to all review words.</p><button type="button" class="secondary" id="reviewAllWords">All review words</button></section>';$('#reviewAllWords').onclick=()=>{reviewPoolMode='words';reviewSelectedChapter='auto';reviewQueue=[];renderReview()};return}const item=reviewQueue[cardIndex%reviewQueue.length],v={...item,context:state.vocab[item.id]?.studyContext||item.context},r=vocabRec(v),meaning=reviewMeaning(v),arabic=reviewArabic(v);markVocabularySeen(v,'review');markVocabularySeen(relatedWordsForCard(v),'review-word');$('#pageHost').innerHTML=`<article class="panel flashcard-panel" style="margin-top:0"><div class="panel-head"><div><h2>Word Review & Shadowing</h2><p class="muted">Flip the card, listen, practise pronunciation in the Shadowing Lab, then rate recall.</p></div><span id="cardCounter">${cardIndex+1} / ${reviewQueue.length}</span></div><div class="word-toolbar" style="margin-bottom:10px"><select class="select-input" id="reviewPoolSelect"><option value="words" ${reviewPoolMode==='words'?'selected':''}>Words (${wordReviewPool().length})</option><option value="saved" ${reviewPoolMode==='saved'?'selected':''}>Saved from texts (${savedStudyWords().length})</option><option value="phrases" ${reviewPoolMode==='phrases'?'selected':''}>Phrases & sentences (${V.length})</option></select><select class="select-input" id="reviewChapterSelect"><option value="auto" ${reviewSelectedChapter==='auto'?'selected':''}>${reviewPoolMode==='saved'?'All chapters':`Aligned chapter (Kapitel ${ch})`}</option>${D.chapters.map(c=>`<option value="${c.id}" ${String(reviewSelectedChapter)===String(c.id)?'selected':''}>Kapitel ${c.id} · ${esc(c.title)}</option>`).join('')}</select><button class="secondary" id="goToWordTestBtn" type="button">Go to Vocabulary Testing →</button></div><div class="review-summary"><span>${info.due} due</span>${reviewPoolMode==='saved'?`<span>${reviewQueue.length} saved words</span>`:`<span>${info.newCount} new in active set</span><span>Kapitel ${info.ch} · set ${info.set}</span>`}<span>Next review: ${esc(r.due)}</span></div><div class="flashcard" id="flashcard" tabindex="0"><div class="card-face front"><span class="card-label">GERMAN</span><h2>${esc(v.term)} <button class="link-button" id="speakCard" aria-label="Listen">🔊</button></h2><p>${esc(v.hint||`Kapitel ${v.chapter}`)}</p><small>Click or press Space to flip</small></div><div class="card-face back"><span class="card-label">MEANING (ENGLISH)</span><h2>${esc(meaning)}</h2>${state.settings.arabicHelp&&arabic?`<p class="card-arabic" dir="rtl">${esc(arabic)}</p>`:''}<p>${esc(v.context||v.hint||'')}</p><small>Memory tip: ${esc(v.tip||'Say it aloud once before rating.')} · Status: ${esc(r.status)} · Next review: ${esc(r.due)}</small></div></div><div class="rating-row"><button class="danger-soft" data-rating="again">Again (1d)</button><button class="warning-soft" data-rating="hard">Hard</button><button class="success-soft" data-rating="good">Good</button></div><div class="shadowing-lab"><div class="shadowing-head"><div><b>Vocabulary audio & shadowing</b><small>Practise the German item aloud and compare your recording.</small></div><span class="sequence-status">Ready</span></div><div class="shadowing-target" id="reviewShadowTarget">${esc(v.term)}</div><div class="shadowing-actions"><select id="reviewShadowMode"><option value="word">Practise item</option>${v.context?'<option value="example">Practise example</option>':''}</select><button class="primary" id="reviewPlay">🔊 Play</button><button class="secondary" id="reviewSlow">🐢 Slow</button><button class="record-button" id="reviewRecord">🎙️ Record</button><button class="secondary hidden" id="reviewStop">■ Stop</button><audio id="reviewPlayback" controls class="hidden"></audio></div></div></article>`;$('#reviewPoolSelect').onchange=e=>{reviewPoolMode=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#reviewChapterSelect').onchange=e=>{reviewSelectedChapter=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#goToWordTestBtn').onclick=()=>showPage('wordtest');$('#flashcard').onclick=e=>{if(e.target.closest('button'))return;clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')};$('#flashcard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')}};$('#speakCard').onclick=e=>{e.stopPropagation();speakGerman(v.term,e.currentTarget)};const target=()=>$('#reviewShadowMode').value==='example'?(v.context||v.term):v.term;const syncTarget=()=>$('#reviewShadowTarget').textContent=target();$('#reviewShadowMode').onchange=()=>{stopStudyAudio();syncTarget()};$('#reviewPlay').onclick=e=>speakGerman(target(),e.currentTarget);$('#reviewSlow').onclick=e=>speakGerman(target(),e.currentTarget,.68);wireReviewRecorder(v,target);$$('[data-rating]').forEach(b=>b.onclick=()=>rateCard(v,b.dataset.rating))}
+function renderReview(){stopStudyAudio();clearReviewAutoFlip();setTitle('Word Review & Shadowing','Spaced repetition flashcards & pronunciation lab');const ch=activeReviewChapter(),wantedSet=activeReviewSet(ch),info=(!reviewQueue.length||reviewChapter!==ch||reviewQueueInfo?.set!==wantedSet||reviewQueueInfo?.mode!==reviewPoolMode||reviewQueueInfo?.chMode!==reviewSelectedChapter)?buildReviewQueue():(reviewQueueInfo||{ch,set:1,due:0,newCount:0});if(!reviewQueue.length){$('#pageHost').innerHTML='<section class="panel review-card"><h2>No words in this selection.</h2><p class="muted">Save a word from Study text, or return to all review words.</p><button type="button" class="secondary" id="reviewAllWords">All review words</button></section>';$('#reviewAllWords').onclick=()=>{reviewPoolMode='words';reviewSelectedChapter='auto';reviewQueue=[];renderReview()};return}const item=reviewQueue[cardIndex%reviewQueue.length],v={...item,context:state.vocab[item.id]?.studyContext||item.context},r=vocabRec(v),meaning=reviewMeaning(v),arabic=reviewArabic(v);markVocabularySeen(v,'review');markVocabularySeen(relatedWordsForCard(v),'review-word');$('#pageHost').innerHTML=`<article class="panel flashcard-panel" style="margin-top:0"><div class="panel-head"><div><h2>Word Review & Shadowing</h2><p class="muted">Flip the card, listen, practise pronunciation in the Shadowing Lab, then rate recall.</p></div><span id="cardCounter">${cardIndex+1} / ${reviewQueue.length}</span></div><div class="word-toolbar" style="margin-bottom:10px"><select class="select-input" id="reviewPoolSelect"><option value="words" ${reviewPoolMode==='words'?'selected':''}>Words (${wordReviewPool().length})</option><option value="saved" ${reviewPoolMode==='saved'?'selected':''}>Saved from texts (${savedStudyWords().length})</option><option value="phrases" ${reviewPoolMode==='phrases'?'selected':''}>Phrases & sentences (${V.length})</option></select><select class="select-input" id="reviewChapterSelect"><option value="auto" ${reviewSelectedChapter==='auto'?'selected':''}>${reviewPoolMode==='saved'?'All chapters':`Aligned chapter (Kapitel ${ch})`}</option>${D.chapters.map(c=>`<option value="${c.id}" ${String(reviewSelectedChapter)===String(c.id)?'selected':''}>Kapitel ${c.id} · ${esc(c.title)}</option>`).join('')}</select><button class="secondary" id="goToWordTestBtn" type="button">Go to Vocabulary Testing →</button></div><div class="review-summary"><span>${info.due} due</span>${reviewPoolMode==='saved'?`<span>${reviewQueue.length} saved words</span>`:`<span>${info.newCount} new in active set</span><span>Kapitel ${info.ch} · set ${info.set}</span>`}<span>Next review: ${esc(r.due)}</span></div><div class="flashcard" id="flashcard" tabindex="0"><div class="card-face front"><span class="card-label">GERMAN</span><h2>${esc(v.term)} <button class="link-button" id="speakCard" aria-label="Listen">🔊</button></h2>${googleTranslateLink(v.term)}<p>${esc(v.hint||`Kapitel ${v.chapter}`)}</p><small>Click or press Space to flip</small></div><div class="card-face back"><span class="card-label">MEANING (ENGLISH)</span><h2>${esc(meaning)}</h2>${state.settings.arabicHelp&&arabic?`<p class="card-arabic" dir="rtl">${esc(arabic)}</p>`:''}<p>${esc(v.context||v.hint||'')}</p><small>Memory tip: ${esc(v.tip||'Say it aloud once before rating.')} · Status: ${esc(r.status)} · Next review: ${esc(r.due)}</small></div></div><div class="rating-row"><button class="danger-soft" data-rating="again">Again (1d)</button><button class="warning-soft" data-rating="hard">Hard</button><button class="success-soft" data-rating="good">Good</button></div><div class="shadowing-lab"><div class="shadowing-head"><div><b>Vocabulary audio & shadowing</b><small>Practise the German item aloud and compare your recording.</small></div><span class="sequence-status">Ready</span></div><div class="shadowing-target" id="reviewShadowTarget">${esc(v.term)}</div><div class="shadowing-actions"><select id="reviewShadowMode"><option value="word">Practise item</option>${v.context?'<option value="example">Practise example</option>':''}</select><button class="primary" id="reviewPlay">🔊 Play</button><button class="secondary" id="reviewSlow">🐢 Slow</button>${googleTranslateLink(v.term)}<button class="record-button" id="reviewRecord">🎙️ Record</button><button class="secondary hidden" id="reviewStop">■ Stop</button><audio id="reviewPlayback" controls class="hidden"></audio></div></div></article>`;$('#reviewPoolSelect').onchange=e=>{reviewPoolMode=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#reviewChapterSelect').onchange=e=>{reviewSelectedChapter=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#goToWordTestBtn').onclick=()=>showPage('wordtest');$('#flashcard').onclick=e=>{if(e.target.closest('button,a'))return;clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')};$('#flashcard').onkeydown=e=>{if(e.target.closest('button,a,input'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')}};$('#speakCard').onclick=e=>{e.stopPropagation();speakGerman(v.term,e.currentTarget)};const target=()=>$('#reviewShadowMode').value==='example'?(v.context||v.term):v.term;const syncTarget=()=>{const text=target();$('#reviewShadowTarget').textContent=text;$('.shadowing-actions .translate-link').href=googleTranslateURL(text)};$('#reviewShadowMode').onchange=()=>{stopStudyAudio();syncTarget()};$('#reviewPlay').onclick=e=>speakGerman(target(),e.currentTarget);$('#reviewSlow').onclick=e=>speakGerman(target(),e.currentTarget,.68);wireReviewRecorder(v,target);$$('[data-rating]').forEach(b=>b.onclick=()=>rateCard(v,b.dataset.rating))}
 function rateCard(v,rating){clearReviewAutoFlip();scheduleWord(v,rating);event('Vocabulary',v.id);cardIndex=(cardIndex+1)%Math.max(1,reviewQueue.length);renderReview()}
 function wireReviewRecorder(v,target){const start=$('#reviewRecord'),stop=$('#reviewStop'),play=$('#reviewPlayback');if(!start)return;loadRecording(`review-${v.id}`,blob=>{if(blob){play.src=URL.createObjectURL(blob);play.classList.remove('hidden')}});start.onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>e.data.size&&recordChunks.push(e.data);mediaRecorder.onstop=()=>{const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});saveRecording(`review-${v.id}`,blob);play.src=URL.createObjectURL(blob);play.classList.remove('hidden');stream.getTracks().forEach(t=>t.stop());event('Vocabulary',v.id)};mediaRecorder.start();start.classList.add('hidden');stop.classList.remove('hidden')}catch(e){alert('Microphone recording is unavailable in this browser/context.')}};stop.onclick=()=>{if(mediaRecorder?.state==='recording')mediaRecorder.stop();stop.classList.add('hidden');start.classList.remove('hidden')}}
 
@@ -1630,10 +1592,11 @@ function submitWordTest(skip){
   fb.className=`feedback ${correct?'good':'bad'}`;
   fb.innerHTML=correct?`<div class="answer-study-card"><b>Correct ✓</b><span>${esc(answer)}</span>${!exact?`<small>Preferred spelling: <b>${esc(expected)}</b></small>`:''}</div>`:skip?`<div class="answer-study-card"><b>Study this ${wordTestSession.contentType==='words'?'word':'item'}</b><span>Answer:</span><b>${esc(expected)}</b></div>`:`<div class="answer-study-card"><b>Not quite ✕</b><span>Answer:</span><b>${esc(expected)}</b></div>`;
   disableWordTestInputs();$('#wordTestCheck').disabled=true;$('#wordTestSkip').disabled=true;
-  fb.insertAdjacentHTML('beforeend','<div class="button-row" style="justify-content:center;margin-top:12px"><button class="secondary" id="hearWordAnswer">🔊 Listen</button><button class="primary" id="nextWordNow">Next</button><span class="muted" id="wordAnswerCountdown"></span></div>');
+  fb.insertAdjacentHTML('beforeend','<div class="button-row" style="justify-content:center;margin-top:12px"><button class="secondary" id="hearWordAnswer">🔊 Listen</button>'+googleTranslateLink(expected)+'<button class="primary" id="nextWordNow">Next</button><span class="muted" id="wordAnswerCountdown"></span></div>');
+  const pauseAdvance=()=>{clearWordAdvanceTimer();$('#wordAnswerCountdown').textContent='Select Next when you are ready.'};
+  $('.translate-link',fb).onclick=pauseAdvance;
   $('#hearWordAnswer').onclick=e=>{
-    clearWordAdvanceTimer();
-    $('#wordAnswerCountdown').textContent='Select Next when you are ready.';
+    pauseAdvance();
     speakGerman(expected,e.currentTarget);
   };
   $('#nextWordNow').onclick=advanceWordTest;const normalInput=$('#wordTestInput');if(normalInput)normalInput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();advanceWordTest()}};$$('.missing-letter-input').forEach(input=>input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();advanceWordTest()}});
@@ -1763,36 +1726,8 @@ function renderSettings(){
   </section>
 
   <section class="panel"><h2>Study display</h2><div class="settings-row study-word-setting"><div><label for="clickToReviewSetting"><b>Click words to add to review</b></label><p class="muted">Open Study text below the book image to click a word, add its meaning and save it for review. Images stay visible.</p></div><select id="clickToReviewSetting"><option value="off">Off</option><option value="on">On</option></select></div><div class="settings-row"><div><b>Exercise study layout</b><p class="muted">Keep the book visual and answer inputs visible at the same time without scrolling up and down.</p></div><select id="studyLayoutSetting"><option value="split">Side-by-side Split (Recommended)</option><option value="pinned">Pinned Top</option><option value="stacked">Classic Stacked</option></select></div><div class="settings-row"><div><b>Appearance</b></div><select id="themeSetting"><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="settings-row"><div><b>Desktop sidebar</b><p class="muted">The hamburger button is always visible on laptop/desktop and toggles the sidebar.</p></div><select id="sidebarSetting"><option value="open">Open</option><option value="collapsed">Collapsed</option></select></div><div class="settings-row"><div><b>Arabic help</b><p class="muted">English interface is primary; optional Arabic instructions appear only when enabled.</p></div><select id="arabicSetting"><option value="on">On</option><option value="off">Off</option></select></div></section>
-  <section class="panel"><h2>Online German voice</h2>
-    <p class="muted">When a recording is missing, Listen can send the selected German text to Microsoft Azure Speech. Usage is charged to your Azure resource according to its plan. Your key stays in this page until you disconnect or reload.</p>
-    <form id="azureSpeechForm">
-      <label class="field-label" for="azureRegion">Speech resource region</label>
-      <input class="answer-input" id="azureRegion" required pattern="[a-z][a-z0-9]{1,31}" placeholder="e.g. westeurope" value="${azureSpeech?.region||''}">
-      <label class="field-label" for="azureKey">Personal Azure Speech key</label>
-      <input class="answer-input" type="password" id="azureKey" autocomplete="off" ${azureSpeech?'':'required'}>
-      <label class="field-label" for="azureVoice">German neural voice</label>
-      <select id="azureVoice"><option value="de-DE-KatjaNeural">Katja</option><option value="de-DE-ConradNeural">Conrad</option></select>
-      <div class="button-row"><button class="primary" type="submit">Enable and test voice</button><button class="secondary" id="azureDisconnect" type="button" ${azureSpeech?'':'disabled'}>Disconnect</button></div>
-      <p class="muted" role="status" id="azureStatus">${azureSpeech?'Enabled for this page.':'Off'}</p>
-    </form></section>
+  <section class="panel"><div class="settings-row"><div><b>German pronunciation</b><p class="muted">Open Google Translate from a word or quiz answer, then use the speaker under the German text.</p></div>${googleTranslateLink('')}</div></section>
   <section class="panel"><div class="settings-row"><div><b>App version</b><p class="muted">Spektrum A1+ · <a href="./assets/speakers/credits.txt" target="_blank" rel="noopener">Pronunciation recording credits</a></p></div><span class="badge">${esc(APP_VERSION)}</span></div></section>`;
-
-  $('#azureVoice').value=azureSpeech?.voice||'de-DE-KatjaNeural';
-  $('#azureSpeechForm').onsubmit=e=>{
-    e.preventDefault();
-    const region=$('#azureRegion').value.trim(),voice=$('#azureVoice').value;
-    const secret=$('#azureKey').value.trim()||azureSpeech?.secret;
-    if(!secret||!/^[a-z][a-z0-9]{1,31}$/.test(region)||!['de-DE-KatjaNeural','de-DE-ConradNeural'].includes(voice))return;
-    stopStudyAudio();azureClips.clear();azureSpeech={region,voice,secret};
-    $('#azureKey').value='';$('#azureKey').required=false;$('#azureDisconnect').disabled=false;
-    $('#azureStatus').textContent='Enabled for this page.';
-    speakGerman('Guten Tag! Wie geht es Ihnen?',e.currentTarget.querySelector('[type=submit]'),.9,null,'azure');
-  };
-  $('#azureDisconnect').onclick=()=>{
-    stopStudyAudio();azureClips.clear();azureSpeech=null;
-    $('#pronunciationNotice')?.remove();$('#azureKey').value='';$('#azureKey').required=true;
-    $('#azureDisconnect').disabled=true;$('#azureStatus').textContent='Off';
-  };
 
   $('#clickToReviewSetting').value=state.settings.clickToReview?'on':'off';
   $('#clickToReviewSetting').onchange=event=>{state.settings.clickToReview=event.target.value==='on';save()};
