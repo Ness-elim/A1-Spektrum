@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.21';
+const APP_VERSION='v2.11.22';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -337,12 +337,18 @@ function saveSnapshot(reason='Auto-backup',customState=null){
     const list=loadSnapshots();
     if(list.length&&list[0].richness?.score===r.score&&Date.now()-list[0].createdAt<60000)return false;
     const entry={id:'snap-'+Date.now().toString(36),createdAt:Date.now(),reason,richness:r,state:JSON.parse(JSON.stringify(target))};
+    // Reserve local storage for current progress and sync settings.
     const next=[entry,...list].slice(0,12);
-    localStorage.setItem(snapshotsKey,JSON.stringify(next));
+    let serialized=JSON.stringify(next);
+    while(serialized.length>512*1024&&next.length>1){
+      next.pop();serialized=JSON.stringify(next);
+    }
+    if(serialized.length>512*1024)return false;
+    localStorage.setItem(snapshotsKey,serialized);
     return true;
   }catch{return false}
 }
-let storageError=null,unreadableStoredState=null;
+let storageError=null,storageQuotaExceeded=false,unreadableStoredState=null;
 let state=loadState();
 let progressBaseline=Sync.capture(state); let reviewQueue=[],cardIndex=0,reviewChapter=null,reviewQueueInfo=null,reviewAutoFlipTimer=null,wordTestSession=null,wordAdvanceTimer=null,wordCountdownTimer=null,vocabularyBankMode='words'; let current={page:'home',chapter:1,section:'Main course',activity:null};
 let syncConfig=loadSyncConfig(),syncMeta=loadSyncMeta(),syncSaveTimer=null,syncBusy=false,cloudBootstrapping=true,lastCloudCheck=0,syncPending=false,syncEpoch=0;
@@ -653,6 +659,19 @@ function downloadProgressBackup(){
   const a=document.createElement('a');a.href=url;a.download='spektrum-a1-progress-backup.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
+function freeSnapshotSpaceAndRetry(){
+  if(!storageQuotaExceeded||unreadableStoredState!==null)return;
+  if(!confirm('Delete the automatic local safety snapshots to free space and save your current progress? These older recovery copies will be removed.'))return;
+  try{
+    localStorage.removeItem(snapshotsKey);
+    const saved=persistState();
+    if(current.page==='settings')renderSettings();
+    return saved;
+  }catch{
+    storageError='Browser storage could not be accessed. Download a backup of your current progress before closing this page.';
+    showStorageStatus();return false;
+  }
+}
 function showStorageStatus(){
   let notice=document.getElementById('storageNotice');
   if(!storageError){notice?.remove();return}
@@ -661,17 +680,22 @@ function showStorageStatus(){
     const message=document.createElement('span');message.className='storage-message';notice.appendChild(message);
     const download=document.createElement('button');download.type='button';download.className='secondary';download.textContent='Download backup';download.onclick=downloadProgressBackup;notice.appendChild(download);
     const retry=document.createElement('button');retry.type='button';retry.className='secondary';retry.textContent='Retry saving';retry.onclick=()=>persistState();notice.appendChild(retry);
+    const free=document.createElement('button');free.type='button';free.className='secondary storage-free';free.textContent='Free snapshot space & retry';free.onclick=freeSnapshotSpaceAndRetry;notice.appendChild(free);
     document.body.appendChild(notice);
   }
   notice.querySelector('.storage-message').textContent=storageError;
+  notice.querySelector('.storage-free').hidden=!storageQuotaExceeded||!loadSnapshots().length||unreadableStoredState!==null;
 }
 function persistState(){
   if(unreadableStoredState!==null){showStorageStatus();return false}
   try{
     localStorage.setItem(storageKey,JSON.stringify(state));
-    storageError=null;showStorageStatus();return true;
+    storageError=null;storageQuotaExceeded=false;showStorageStatus();return true;
   }catch(error){
-    storageError='Your latest progress could not be saved on this device. Keep this page open and download a backup, or free browser storage and retry.';
+    storageQuotaExceeded=error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'||error?.code===22||error?.code===1014;
+    storageError=storageQuotaExceeded
+      ? 'Your latest progress could not be saved because browser storage is full. Keep this page open and download a backup. Free snapshot space, then retry saving.'
+      : 'Your latest progress could not be saved on this device. Keep this page open and download a backup. Check that the browser allows this site to save data, then retry saving.';
     showStorageStatus();return false;
   }
 }
