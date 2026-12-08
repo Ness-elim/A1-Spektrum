@@ -1,5 +1,5 @@
 importScripts('./data/unified-voice-index.js','./assets/unified-engine/manifest.js');
-const CACHE='spektrum-a1-shell-2-11-16';
+const CACHE='spektrum-a1-shell-2-11-21';
 // Keep every book clip and the same voice for new text available after installation.
 const voicePacks=Array.from({length:Math.ceil(germanClipIds.size/64)},(_,i)=>'./assets/unified-voice/de-'+i+'.js');
 const SHELL=['./','./index.html','./styles.css','./app.js','./state-sync.js','./data/content.js','./data/study-banks.js','./data/unified-voice-index.js','./voice.js','./assets/unified-engine/manifest.js','./assets/unified-engine/runtime.js',...Object.values(unifiedVoiceManifest.files).flatMap(file=>file.chunks.map(name=>'./assets/unified-engine/'+name)),'./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png',...voicePacks];
@@ -14,7 +14,7 @@ self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=
 self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);
   // Progress requests and external sync APIs must always reach the network.
-  if(request.method!=='GET'||url.origin!==location.origin||url.search||url.pathname.endsWith('/data/user-progress.json'))return;
+  if(request.method!=='GET'||url.origin!==location.origin||url.search)return;
   event.respondWith(caches.open(CACHE).then(async cache=>{
     const cached=await cache.match(request);
     if(cached)return cached;

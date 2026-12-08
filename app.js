@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.16';
+const APP_VERSION='v2.11.21';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -675,41 +675,27 @@ function persistState(){
     showStorageStatus();return false;
   }
 }
-function defaultUseStaticSeed(){try{const v=localStorage.getItem('spektrum-a1-use-seed');return v===null?true:v==='1'}catch{return true}}
-function setUseStaticSeed(on){try{localStorage.setItem('spektrum-a1-use-seed',on?'1':'0')}catch{}}
-function detectGithubRepoFromLocation(){
-  try{
-    const host=String(location.hostname||'').toLowerCase(),path=String(location.pathname||'').replace(/^\/+|\/+$/g,'').split('/');
-    if(host.endsWith('.github.io')){
-      const owner=host.replace(/\.github\.io$/,''),repo=path[0]&&!path[0].endsWith('.html')?path[0]:`${owner}.github.io`;
-      if(owner&&repo)return `${owner}/${repo}`;
-    }
-  }catch{}
-  return '';
-}
 function loadSyncConfig(){
   try{
-    const s=JSON.parse(localStorage.getItem(syncConfigKey)||'null')||{};
-    return {
-      provider:String(s.provider||(s.ghToken?'github':'gas')),
-      url:String(s.url||''),
-      key:String(s.key||''),
-      ghRepo:String(s.ghRepo||detectGithubRepoFromLocation()||''),
-      ghBranch:String(s.ghBranch||'main'),
-      ghPath:String(s.ghPath||'data/user-progress.json'),
-      ghToken:String(s.ghToken||'')
-    };
-  }catch{
-    return {provider:'github',url:'',key:'',ghRepo:detectGithubRepoFromLocation(),ghBranch:'main',ghPath:'data/user-progress.json',ghToken:''};
-  }
+    const saved=JSON.parse(localStorage.getItem(syncConfigKey)||'null')||{};
+    const config={url:String(saved.url||''),key:String(saved.key||'')};
+    try{localStorage.setItem(syncConfigKey,JSON.stringify(config))}catch{}
+    return config;
+  }catch{return {url:'',key:''}}
 }
-function loadSyncMeta(){try{return {...{localUpdatedAt:0,lastPullAt:0,lastPushAt:0,lastError:'',ghSha:''},...(JSON.parse(localStorage.getItem(syncMetaKey)||'null')||{})}}catch{return {localUpdatedAt:0,lastPullAt:0,lastPushAt:0,lastError:'',ghSha:''}}}
+function loadSyncMeta(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(syncMetaKey)||'null')||{};
+    const meta={localUpdatedAt:Number(saved.localUpdatedAt)||0,lastPullAt:Number(saved.lastPullAt)||0,lastPushAt:Number(saved.lastPushAt)||0,lastError:String(saved.lastError||'')};
+    try{localStorage.setItem(syncMetaKey,JSON.stringify(meta))}catch{}
+    return meta;
+  }catch{return {localUpdatedAt:0,lastPullAt:0,lastPushAt:0,lastError:''}}
+}
 function saveSyncConfig(){try{localStorage.setItem(syncConfigKey,JSON.stringify(syncConfig))}catch{}}
 function saveSyncMeta(){try{localStorage.setItem(syncMetaKey,JSON.stringify(syncMeta))}catch{}}
 function cleanSyncUrl(url){return String(url||'').trim().replace(/\?.*$/,'').replace(/\/$/,'')}
 function gasReady(){return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(syncConfig.url||'')&&String(syncConfig.key||'').length>=16}
-function githubReady(){return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(String(syncConfig.ghRepo||'').trim())&&String(syncConfig.ghToken||'').trim().length>=10}
-function cloudReady(){return syncConfig.provider==='github'?githubReady():(gasReady()||githubReady())}
+function cloudReady(){return gasReady()}
 function generateSyncKey(){const bytes=new Uint8Array(18);if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}
 function syncTime(ts){if(!ts)return'Never';try{return new Date(ts).toLocaleString()}catch{return'Unknown'}}
 function setCloudStatus(message,type=''){const el=$('#cloudSyncStatus');if(!el)return;el.textContent=message;el.dataset.state=type}
@@ -735,14 +721,14 @@ function save(){
 }
 function backgroundRefreshAllowed(){
   if(current.page==='mistakes')return !$('#mistakeAnswerForm');
-  return !['chapter','exam','wordtest','review'].includes(current.page);
+  return !['chapter','exam','wordtest','review','settings'].includes(current.page);
 }
 function applyMergedStateToUI(nextState,remoteAt,{render=true}={}){
   const prevBoot=cloudBootstrapping;cloudBootstrapping=true;
   try{
     state=normalizeLoadedState(nextState);
     progressBaseline=Sync.capture(state);
-    setUseStaticSeed(true);persistState();
+    persistState();
     syncMeta.localUpdatedAt=Math.max(Number(remoteAt)||0,Number(syncMeta.localUpdatedAt)||0);syncMeta.lastPullAt=Date.now();syncMeta.lastError='';saveSyncMeta();
     applyThemeWithoutSave(state.settings.theme||'light');applySidebar();updateStreakUI();updateStartDeutschNavIcon();
     if(render){
@@ -752,59 +738,23 @@ function applyMergedStateToUI(nextState,remoteAt,{render=true}={}){
     }
   }finally{cloudBootstrapping=prevBoot}
 }
-function utf8ToBase64(str){const bytes=new TextEncoder().encode(str);let bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin)}
-function base64ToUtf8(b64){const bin=atob(String(b64||'').replace(/\s+/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
-async function githubFetchRecord(){
-  const repo=String(syncConfig.ghRepo||'').trim(),branch=String(syncConfig.ghBranch||'main').trim()||'main',path=String(syncConfig.ghPath||'data/user-progress.json').trim().replace(/^\/+/,'');
-  const res=await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}&_=${Date.now()}`,{
-    headers:{'Accept':'application/vnd.github+json','Authorization':`Bearer ${syncConfig.ghToken.trim()}`}
-  });
-  if(res.status===404)return {found:false};
-  if(!res.ok){const err=await res.json().catch(()=>({}));throw new Error(err.message||`GitHub API error (${res.status})`)}
-  const info=await res.json();
-  syncMeta.ghSha=info.sha||'';saveSyncMeta();
-  const raw=JSON.parse(base64ToUtf8(info.content||''));
-  const record=raw&&raw.state?raw:{updatedAt:Date.now(),state:raw};
-  return {found:true,sha:info.sha,updatedAt:Number(record.updatedAt||Date.now()),state:record.state};
-}
-async function githubPushRecord(stateToPush,updatedAt){
-  const repo=String(syncConfig.ghRepo||'').trim(),branch=String(syncConfig.ghBranch||'main').trim()||'main',path=String(syncConfig.ghPath||'data/user-progress.json').trim().replace(/^\/+/,'');
-  let sha=syncMeta.ghSha||'';
-  if(!sha){try{const cur=await githubFetchRecord();if(cur.found)sha=cur.sha||''}catch{}}
-  const payload={updatedAt:updatedAt||Date.now(),appVersion:APP_VERSION,richness:stateRichness(stateToPush),state:stateToPush};
-  const body={message:`Sync study progress (${stateRichness(stateToPush).completed} exercises, ${stateRichness(stateToPush).vocab} words)`,content:utf8ToBase64(JSON.stringify(payload,null,2)),branch};
-  if(sha)body.sha=sha;
-  const res=await fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{
-    method:'PUT',
-    headers:{'Accept':'application/vnd.github+json','Authorization':`Bearer ${syncConfig.ghToken.trim()}`,'Content-Type':'application/json'},
-    body:JSON.stringify(body)
-  });
-  if(!res.ok){const err=await res.json().catch(()=>({}));throw new Error(err.message||`GitHub push failed (${res.status})`)}
-  const out=await res.json();
-  syncMeta.ghSha=out?.content?.sha||sha;syncMeta.lastPushAt=Date.now();syncMeta.lastError='';saveSyncMeta();
-  return out;
-}
 function cloudJsonp(action,timeout=12000){return new Promise((resolve,reject)=>{if(!gasReady())return reject(new Error('Google Apps Script sync is not configured.'));const callback='__spektrumCloud_'+Date.now()+'_'+Math.random().toString(36).slice(2),script=document.createElement('script'),timer=setTimeout(()=>finish(new Error('Cloud request timed out.')),timeout);function finish(err,data){clearTimeout(timer);try{delete window[callback]}catch{}script.remove();err?reject(err):resolve(data)}window[callback]=data=>finish(null,data);script.onerror=()=>finish(new Error('Could not reach the cloud sync service.'));const sep=syncConfig.url.includes('?')?'&':'?';script.src=`${syncConfig.url}${sep}action=${encodeURIComponent(action)}&key=${encodeURIComponent(syncConfig.key)}&callback=${encodeURIComponent(callback)}&_=${Date.now()}`;document.head.appendChild(script)})}
 async function fetchRemoteRecord(){
-  if(syncConfig.provider==='github'&&githubReady())return await githubFetchRecord();
   if(gasReady()){
     const data=await cloudJsonp('pull');
     if(!data?.ok)throw new Error(data?.error||'Cloud pull failed.');
     if(!data.found||!data.record)return {found:false};
     return {found:true,updatedAt:Number(data.record.updatedAt||0),state:data.record.state};
   }
-  if(githubReady())return await githubFetchRecord();
-  throw new Error('Configure GitHub Sync or Google Apps Script URL first.');
+  throw new Error('Configure your Google Apps Script URL and sync key first.');
 }
 async function pushRemoteRecord(stateToPush,updatedAt){
-  if(syncConfig.provider==='github'&&githubReady())return await githubPushRecord(stateToPush,updatedAt);
   if(gasReady()){
     await fetch(syncConfig.url,{method:'POST',mode:'no-cors',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'push',key:syncConfig.key,updatedAt,state:stateToPush})});
     syncMeta.lastPushAt=Date.now();syncMeta.lastError='';saveSyncMeta();
     return true;
   }
-  if(githubReady())return await githubPushRecord(stateToPush,updatedAt);
-  throw new Error('Configure GitHub Sync or Google Apps Script URL first.');
+  throw new Error('Configure your Google Apps Script URL and sync key first.');
 }
 async function cloudPull({apply=true,silent=false,merge=true}={}){
   if(!apply)return fetchRemoteRecord();
@@ -835,8 +785,12 @@ async function cloudSyncNow({silent=false,prefer=null,upload=true}={}){
     if(epoch!==syncEpoch)return false;
     syncMeta.lastPullAt=Date.now();
     if(!remote.found||!remote.state){
-      if(upload&&stateRichness(state).score>0)await pushRemoteRecord(JSON.parse(JSON.stringify(state)),syncMeta.localUpdatedAt||Date.now());
-      if(!silent)setCloudStatus('Connected · '+(stateRichness(state).score?'Progress saved.':'Waiting for study activity before first upload.'),'ok');
+      const records=[...Object.values(Sync.capture(state)),...Object.values(state.revisions||{}),state.events,...Object.values(state.vocabExposure)];
+      const hasProgress=records.some(group=>Object.keys(group||{}).length>0);
+      if(upload&&hasProgress)await pushRemoteRecord(JSON.parse(JSON.stringify(state)),syncMeta.localUpdatedAt||Date.now());
+      if(epoch!==syncEpoch)return false;
+      syncMeta.lastError='';saveSyncMeta();
+      if(!silent)setCloudStatus(upload&&hasProgress?'Progress uploaded.':'No progress has been uploaded to this destination yet.','ok');
       return true;
     }
     const normalizedRemote=normalizeLoadedState(remote.state);
@@ -852,48 +806,17 @@ async function cloudSyncNow({silent=false,prefer=null,upload=true}={}){
     }
     if(epoch!==syncEpoch)return false;
     syncMeta.lastError='';saveSyncMeta();
-    if(!silent)setCloudStatus('Synced ('+stateRichness(state).completed+' exercises) · '+syncTime(Date.now()),'ok');
+    if(!silent||current.page==='settings')setCloudStatus('Synced ('+stateRichness(state).completed+' completed exercises) · '+syncTime(Date.now()),'ok');
     return true;
   }catch(error){
     syncMeta.lastError=String(error?.message||error);saveSyncMeta();
-    if(!silent)setCloudStatus('Sync error: '+syncMeta.lastError,'error');
+    if(!silent||current.page==='settings')setCloudStatus('Sync error: '+syncMeta.lastError,'error');
     return false;
   }finally{finishSync()}
 }
 function applyThemeWithoutSave(t){state.settings.theme=t;document.documentElement.dataset.theme=t}
-async function tryLoadRepoProgressSeed(){
-  const epoch=syncEpoch;
-  if(!defaultUseStaticSeed())return false;
-  try{
-    if(window.SPEKTRUM_USER_PROGRESS&&typeof window.SPEKTRUM_USER_PROGRESS==='object'){
-      const seedState=window.SPEKTRUM_USER_PROGRESS.state||window.SPEKTRUM_USER_PROGRESS;
-      if(Sync.signature(mergeStudyStates(state,seedState))!==Sync.signature(state)){
-        saveSnapshot('Before repo seed merge');
-        applyMergedStateToUI(mergeStudyStates(state,seedState,'remote'),Date.now());
-        return true;
-      }
-    }
-    if(/^https?:$/i.test(location.protocol)){
-      const res=await fetch(`./data/user-progress.json?_=${Date.now()}`,{cache:'no-store'});
-      if(res.ok){
-        const raw=await res.json();
-        if(epoch!==syncEpoch||!defaultUseStaticSeed())return false;
-        const seedState=raw&&raw.state?raw.state:raw;
-        if(seedState&&typeof seedState==='object'){
-          const merged=mergeStudyStates(state,seedState,'auto');
-          if(Sync.signature(merged)!==Sync.signature(state)){
-            saveSnapshot('Before repo user-progress.json merge');
-            applyMergedStateToUI(merged,Number(raw?.updatedAt||Date.now()),{render:backgroundRefreshAllowed()});
-            return true;
-          }
-        }
-      }
-    }
-  }catch{}
-  return false;
-}
-async function cloudStartupSync(){cloudBootstrapping=false;await tryLoadRepoProgressSeed();if(!cloudReady())return;await cloudSyncNow({silent:true});lastCloudCheck=Date.now()}
-function maybeCheckCloud(){if(!cloudReady()||document.hidden||Date.now()-lastCloudCheck<30000)return;lastCloudCheck=Date.now();cloudSyncNow({silent:true})}
+async function cloudStartupSync(){cloudBootstrapping=false;if(!cloudReady())return;await cloudSyncNow({silent:true});lastCloudCheck=Date.now()}
+function maybeCheckCloud(){if(!cloudReady()||syncBusy||document.hidden||navigator.onLine===false||Date.now()-lastCloudCheck<30000)return;lastCloudCheck=Date.now();return cloudSyncNow({silent:true})}
 function handleCloudOnline(){if(!cloudReady())return;clearTimeout(syncSaveTimer);lastCloudCheck=Date.now();cloudSyncNow({silent:true})}
 function event(kind,id){const section=normalizeContributionKind(kind);if(!section)return;const d=today();const e=state.events[d]||{sections:[],items:[]};e.sections=unique([...(e.sections||[]),section]);if(id)e.items=unique([...(e.items||[]),id]);state.events[d]=e;save()}
 function contributionSections(d){const e=state.events[d];return e?unique((e.sections||[]).map(normalizeContributionKind)):[]}
@@ -1514,7 +1437,18 @@ function testAnswerCorrect(v,mode,answer){if(mode==='article')return strictSpell
 function clearWordAdvanceTimer(){if(wordAdvanceTimer){clearTimeout(wordAdvanceTimer);wordAdvanceTimer=null}if(wordCountdownTimer){clearInterval(wordCountdownTimer);wordCountdownTimer=null}}
 function appendWordTestCycle(){if(!wordTestSession||wordTestSession.chapter)return false;const livePool=wordTestSession.source==='unlearned'?wordTestEligible(wordTestSession.requested,'unlearned',wordTestSession.contentType):wordTestSession.pool;if(!livePool?.length)return false;wordTestSession.pool=[...livePool];let cycle=shuffledWordPool(livePool),previous=wordTestSession.queue[wordTestSession.queue.length-1];if(cycle.length>1&&previous&&cycle[0].id===previous.id){const swap=cycle.findIndex(v=>v.id!==previous.id);if(swap>0)[cycle[0],cycle[swap]]=[cycle[swap],cycle[0]]}wordTestSession.queue.push(...cycle);return true}
 function advanceWordTest(){if(!wordTestSession)return;clearWordAdvanceTimer();wordTestSession.index++;if(wordTestSession.index>=wordTestSession.queue.length&&!appendWordTestCycle()){finishWordTest();return}renderWordTestQuestion()}
-function scheduleWordAdvance(delayMs){clearWordAdvanceTimer();const countdown=$('#wordAnswerCountdown'),started=Date.now();const update=()=>{const remaining=Math.max(0,Math.ceil((delayMs-(Date.now()-started))/1000));if(countdown)countdown.textContent=`Next item automatically in ${remaining}s`};update();wordCountdownTimer=setInterval(update,250);wordAdvanceTimer=setTimeout(advanceWordTest,delayMs)}
+function scheduleWordAdvance(delayMs){
+  clearWordAdvanceTimer();
+  wordAdvanceTimer=setTimeout(advanceWordTest,delayMs);
+  if(delayMs<=1000)return;
+  const countdown=$('#wordAnswerCountdown'),started=Date.now();
+  const update=()=>{
+    const remaining=Math.max(0,Math.ceil((delayMs-(Date.now()-started))/1000));
+    if(countdown)countdown.textContent=`Next item automatically in ${remaining}s`;
+  };
+  update();
+  wordCountdownTimer=setInterval(update,250);
+}
 function returnToWordTestSetup(mode,source,contentType){clearWordAdvanceTimer();const keepMode=mode||wordTestSession?.requested||'full',keepSource=source||wordTestSession?.source||'seen',keepContent=contentType||wordTestSession?.contentType||'words';renderWordTest();if($('#wordTestMode'))$('#wordTestMode').value=keepMode;if($('#wordTestSource'))$('#wordTestSource').value=keepSource;if($('#wordTestContent'))$('#wordTestContent').value=keepContent;$('#wordTestMode')?.dispatchEvent(new Event('change'));setTimeout(()=>$('#wordTestMode')?.focus(),0)}
 function changeWordTestMode(){clearWordAdvanceTimer();if(!wordTestSession){returnToWordTestSetup();return}const {requested:mode,source,contentType}=wordTestSession;returnToWordTestSetup(mode,source,contentType)}
 function endWordTest(){clearWordAdvanceTimer();if(!wordTestSession){returnToWordTestSetup();return}finishWordTest(true)}
@@ -1532,7 +1466,7 @@ function submitWordTest(skip){
     speakGerman(expected,e.currentTarget);
   };
   $('#nextWordNow').onclick=advanceWordTest;const normalInput=$('#wordTestInput');if(normalInput)normalInput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();advanceWordTest()}};$$('.missing-letter-input').forEach(input=>input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();advanceWordTest()}});
-  scheduleWordAdvance(skip?9000:correct?1800:5000);
+  scheduleWordAdvance(skip?9000:correct?1000:5000);
 }
 function finishWordTest(manual=false){stopPronunciation();if(!wordTestSession)return;clearWordAdvanceTimer();$('#wordTestQuestion').classList.add('hidden');$('#wordTestResult').classList.remove('hidden');if(wordTestSession.chapter)return showChapterQuizResult(manual);const attempts=wordTestSession.attempts,summary=!attempts?'No answers submitted in this session.':wordTestSession.score>=Math.ceil(attempts*.8)?'Strong session.':'Missed items stay available for review.';$('#wordTestResult').innerHTML=`<div class="test-result"><strong>${wordTestSession.score} / ${attempts}</strong><p>${summary}</p><div class="button-row" style="justify-content:center"><button class="secondary" id="changeTestMode">Change test mode</button><button class="primary" id="testAgain">Repeat this setup</button></div></div>`;$('#wordTestProgress').textContent=manual?'Ended':'Completed';const {requested:mode,source,contentType}=wordTestSession;$('#changeTestMode').onclick=()=>returnToWordTestSetup(mode,source,contentType);$('#testAgain').onclick=()=>{returnToWordTestSetup(mode,source,contentType);$('#startWordTest').click()}}
 function renderAudio(){setTitle('Audio Library','All 126 supplied MP3 files');$('#pageHost').innerHTML=`<section class="panel" style="margin-top:0"><div class="panel-head"><div><h2>Audio by chapter</h2><p class="muted">Every supplied audio file is available here, including files whose original filename did not identify a specific exercise.</p></div></div><div class="chapter-tabs">${D.chapters.map(c=>`<button class="${current.audioCh===c.id?'primary':'ghost'} audio-ch" data-ch="${c.id}">K${c.id}</button>`).join('')}</div><div id="audioList"></div></section>`;if(!current.audioCh)current.audioCh=1;const draw=()=>{stopStudyAudio();const arr=D.audioByChapter[String(current.audioCh)]||[];$('#audioList').innerHTML=`<div class="grid audio-grid" style="margin-top:15px">${arr.map(r=>`<div class="audio-card"><div><b>Track ${r.track??'—'}</b> ${r.label?`· ${esc(r.label)}`:''}</div><small class="muted">${esc(r.original)}</small><audio controls preload="none" src="${esc(r.file)}"></audio></div>`).join('')}</div>`;$$('#audioList audio').forEach(a=>a.onplay=()=>event('Listening','audio-'+current.audioCh,1))};$$('.audio-ch').forEach(b=>b.onclick=()=>{current.audioCh=+b.dataset.ch;renderAudio()});draw()}
@@ -1588,32 +1522,17 @@ function bulkRecoverChapterProgress(chId,secScope,fillAnswers=true){
     markStudyVocabulary(a);
   });
   if(count>0)event('Practice',`recover-k${chId}`);
-  setUseStaticSeed(true);
+  
   save();
   return count;
 }
 function renderSettings(){
   setTitle('Settings','Sync, Recovery & Preferences');
-  const connected=cloudReady(),prov=syncConfig.provider||'github',snaps=loadSnapshots(),rich=stateRichness(state);
+  const connected=cloudReady(),snaps=loadSnapshots(),rich=stateRichness(state);
   $('#pageHost').innerHTML=`
-  <section class="panel" style="margin-top:0">
-    <div class="panel-head"><div><h2>Multi-Device Sync (GitHub & Cloud)</h2><p class="muted"><b>Anti-Wipe Protection Active:</b> Opening the app on a second empty device will never overwrite your saved progress. Progress from both devices is automatically merged.</p></div><span class="badge">${connected?'Connected':'Not connected'}</span></div>
-    <label class="field-label" for="syncProvider">Sync Method</label>
-    <select class="wide-select" id="syncProvider">
-      <option value="github" ${prov==='github'?'selected':''}>GitHub Repository Sync (Recommended for GitHub Pages)</option>
-      <option value="gas" ${prov==='gas'?'selected':''}>Google Drive (via Google Apps Script Web App)</option>
-    </select>
-    <div id="githubSyncBox" class="${prov==='github'?'':'hidden'}" style="margin-top:12px">
-      <div class="notice" style="margin-bottom:12px"><b>How GitHub Sync works:</b> Static websites on GitHub Pages cannot save browser data to your repository automatically unless connected to the GitHub API or saved as <code>data/user-progress.json</code>. Enter your repository name and a GitHub Personal Access Token (with <code>Contents: Read & write</code> permission on your repo), or click <b>Download data/user-progress.json</b> below and place it inside your repo's <code>data/</code> folder so every device loads your progress automatically!</div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
-        <div><label class="field-label" for="ghRepo">GitHub Repository (owner/repo)</label><input class="answer-input" style="width:100%" id="ghRepo" placeholder="e.g. username/spektrum-a1" value="${esc(syncConfig.ghRepo||detectGithubRepoFromLocation()||'')}"></div>
-        <div><label class="field-label" for="ghBranch">Branch</label><input class="answer-input" style="width:100%" id="ghBranch" placeholder="main" value="${esc(syncConfig.ghBranch||'main')}"></div>
-        <div><label class="field-label" for="ghPath">Progress File Path in Repo</label><input class="answer-input" style="width:100%" id="ghPath" placeholder="data/user-progress.json" value="${esc(syncConfig.ghPath||'data/user-progress.json')}"></div>
-      </div>
-      <label class="field-label" for="ghToken" style="margin-top:10px">GitHub Personal Access Token (Fine-grained or Classic)</label>
-      <input class="answer-input" style="width:100%" id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_... or ghp_..." value="${esc(syncConfig.ghToken||'')}">
-    </div>
-    <div id="gasSyncBox" class="${prov==='gas'?'':'hidden'}" style="margin-top:12px">
+  <section class="panel">
+    <div class="panel-head"><div><h2>Automatic device sync · Apps Script</h2><p class="muted">Use the same Apps Script Web App URL and sync key on each device. Connect the device with your progress first, then your phone. Each device uploads study changes and checks for new progress while the app is open.</p></div><span class="badge">${connected?'Connected':'Not connected'}</span></div>
+    <div id="gasSyncBox" style="margin-top:12px">
       <label class="field-label" for="cloudUrl">Apps Script Web App URL</label>
       <input class="answer-input" style="width:100%" id="cloudUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(syncConfig.url||'')}">
       <label class="field-label" for="cloudKey" style="margin-top:12px">Sync key</label>
@@ -1625,9 +1544,19 @@ function renderSettings(){
       <button class="secondary" id="pushCloud" ${connected?'':'disabled'}>Force upload this device</button>
       <button class="ghost" id="disconnectCloud" ${connected?'':'disabled'}>Disconnect</button>
     </div>
-    <div class="notice" id="cloudSyncStatus" style="margin-top:12px" data-state="${syncMeta.lastError?'error':connected?'ok':''}">${syncMeta.lastError?`Last error: ${esc(syncMeta.lastError)}`:connected?`Smart Sync is active · last check ${syncTime(syncMeta.lastPullAt)} · last upload ${syncTime(syncMeta.lastPushAt)}`:'Choose GitHub Repository Sync or Google Apps Script above, then click Save & Smart Sync.'}</div>
+    <div class="notice" id="cloudSyncStatus" style="margin-top:12px" data-state="${syncMeta.lastError?'error':connected?'ok':''}">${syncMeta.lastError?`Last error: ${esc(syncMeta.lastError)}`:connected?`Smart Sync is active · last check ${syncTime(syncMeta.lastPullAt)} · last upload ${syncTime(syncMeta.lastPushAt)}`:'Enter your Apps Script Web App URL and sync key, then click Save & Smart Sync.'}</div>
   </section>
 
+  <section class="panel">
+    <h2>Manual backup</h2>
+    <p class="muted">On the device that has your progress, export a backup and send the JSON file to your other device. On the receiving device, import that file to merge your exercises, answers and vocabulary.</p>
+    <div class="button-row">
+      <button class="secondary" id="exportBtn" type="button">Export backup JSON</button>
+      <button class="primary" id="chooseBackup" type="button">Import &amp; Merge backup</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="muted" id="transferStatus" role="status"></p>
+  </section>
   <section class="panel">
     <div class="panel-head"><div><h2>Quick Progress Recovery & Chapter Restore</h2><p class="muted">Lost progress after switching devices? Instantly restore completed status, verified model answers, and seen vocabulary for any chapters you already finished.</p></div><span class="badge">${rich.completed} exercises done</span></div>
     <div class="word-toolbar" style="margin-bottom:10px">
@@ -1647,14 +1576,11 @@ function renderSettings(){
   </section>
 
   <section class="panel">
-    <div class="panel-head"><div><h2>Backup & GitHub Repo File (<code>user-progress.json</code>)</h2><p class="muted">You can download <code>user-progress.json</code> and commit it inside your GitHub repository’s <code>data/</code> folder (<code>a1/data/user-progress.json</code>). Every device that opens your GitHub Pages link will automatically load and merge it on startup!</p></div></div>
+    <h2>Local recovery</h2>
     <div class="button-row">
-      <button class="primary" id="exportRepoSeedBtn" type="button">⬇ Download user-progress.json (for GitHub data/ folder)</button>
-      <button class="secondary" id="exportBtn" type="button">Export backup JSON</button>
-      <label class="secondary" style="cursor:pointer">Import & Merge backup<input id="importFile" type="file" accept="application/json" hidden></label>
       <button class="danger" id="resetBtn" type="button">Reset progress</button>
     </div>
-    ${snaps.length?`<div style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px"><h3>Automatic Local Safety Snapshots (${snaps.length})</h3><p class="muted">Saved automatically before syncs, imports, and resets on this browser.</p><div class="answer-grid">${snaps.map(s=>`<div class="settings-row" style="padding:8px 0"><div><b>${esc(s.reason||'Snapshot')}</b> · <small class="muted">${syncTime(s.createdAt)}</small><div class="muted" style="font-size:12px">${s.richness?.completed||0} exercises · ${s.richness?.answers||0} answers · ${s.richness?.vocab||0} words</div></div><button class="secondary restore-snap-btn" data-snap-id="${esc(s.id)}" type="button">Restore & Merge</button></div>`).join('')}</div></div>`:''}
+    ${snaps.length?`<div style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px"><h3>Snapshots on this device (${snaps.length})</h3><p class="muted">Each snapshot contains progress previously saved in this browser. To bring in progress from another device, use the file transfer above.</p><div class="answer-grid">${snaps.map(s=>`<div class="settings-row" style="padding:8px 0"><div><b>${esc(s.reason||'Snapshot')}</b> · <small class="muted">${syncTime(s.createdAt)}</small><div class="muted" style="font-size:12px">${s.richness?.completed||0} exercises · ${s.richness?.answers||0} answers · ${s.richness?.vocab||0} words</div></div><button class="secondary restore-snap-btn" data-snap-id="${esc(s.id)}" type="button">Merge this local snapshot</button></div>`).join('')}</div></div>`:''}
   </section>
 
   <section class="panel"><h2>Study display</h2><div class="settings-row study-word-setting"><div><label for="clickToReviewSetting"><b>Click words to add to review</b></label><p class="muted">Open Study text below the book image to click a word, add its meaning and save it for review. Images stay visible.</p></div><select id="clickToReviewSetting"><option value="off">Off</option><option value="on">On</option></select></div><div class="settings-row"><div><b>Exercise study layout</b><p class="muted">Keep the book visual and answer inputs visible at the same time without scrolling up and down.</p></div><select id="studyLayoutSetting"><option value="split">Side-by-side Split (Recommended)</option><option value="pinned">Pinned Top</option><option value="stacked">Classic Stacked</option></select></div><div class="settings-row"><div><b>Appearance</b></div><select id="themeSetting"><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="settings-row"><div><b>Desktop sidebar</b><p class="muted">The hamburger button is always visible on laptop/desktop and toggles the sidebar.</p></div><select id="sidebarSetting"><option value="open">Open</option><option value="collapsed">Collapsed</option></select></div><div class="settings-row"><div><b>Arabic help</b><p class="muted">English interface is primary; optional Arabic instructions appear only when enabled.</p></div><select id="arabicSetting"><option value="on">On</option><option value="off">Off</option></select></div></section>
@@ -1670,36 +1596,18 @@ function renderSettings(){
   $('#arabicSetting').onchange=e=>{state.settings.arabicHelp=e.target.value==='on';save()};
   $('#themeSetting').onchange=e=>applyTheme(e.target.value);
   $('#sidebarSetting').onchange=e=>{state.settings.sidebarCollapsed=e.target.value==='collapsed';applySidebar();save()};
-  $('#syncProvider').onchange=e=>{
-    syncConfig.provider=e.target.value;
-    $('#githubSyncBox').classList.toggle('hidden',syncConfig.provider!=='github');
-    $('#gasSyncBox').classList.toggle('hidden',syncConfig.provider!=='gas');
-  };
   if($('#generateCloudKey'))$('#generateCloudKey').onclick=()=>{$('#cloudKey').value=generateSyncKey()};
   $('#saveCloudSync').onclick=async()=>{
-    const provider=$('#syncProvider').value;
-    if(provider==='github'){
-      const ghRepo=String($('#ghRepo').value||'').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/^\/+|\/+$/g,'');
-      const ghBranch=String($('#ghBranch').value||'main').trim()||'main';
-      const ghPath=String($('#ghPath').value||'data/user-progress.json').trim()||'data/user-progress.json';
-      const ghToken=String($('#ghToken').value||'').trim();
-      if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ghRepo)){setCloudStatus('Enter your GitHub repository in owner/repo format (e.g. username/spektrum-a1).','error');return}
-      if(ghToken.length<10){setCloudStatus('Enter a valid GitHub Personal Access Token with Contents Read & Write permission.','error');return}
-      syncEpoch++;syncMeta.ghSha='';syncConfig={...syncConfig,provider:'github',ghRepo,ghBranch,ghPath,ghToken};
-      saveSyncConfig();setCloudStatus('Connecting to GitHub repository…','busy');
-      await cloudSyncNow({silent:false});renderSettings();
-    }else{
-      const url=cleanSyncUrl($('#cloudUrl').value),key=String($('#cloudKey').value||'').trim();
-      if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(url)){setCloudStatus('Use the deployed Apps Script Web App URL ending in /exec.','error');return}
-      if(key.length<16){setCloudStatus('The sync key must be at least 16 characters.','error');return}
-      syncEpoch++;syncConfig={...syncConfig,provider:'gas',url,key};
-      saveSyncConfig();setCloudStatus('Connecting to Google Apps Script…','busy');
-      await cloudSyncNow({silent:false});renderSettings();
-    }
+    const url=cleanSyncUrl($('#cloudUrl').value),key=String($('#cloudKey').value||'').trim();
+    if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(url)){setCloudStatus('Use the deployed Apps Script Web App URL ending in /exec.','error');return}
+    if(key.length<16){setCloudStatus('The sync key must be at least 16 characters.','error');return}
+    syncEpoch++;syncConfig={url,key};
+    saveSyncConfig();setCloudStatus('Connecting to Google Apps Script…','busy');
+    await cloudSyncNow({silent:false});renderSettings();
   };
   $('#pullCloud').onclick=async()=>{await cloudPull({apply:true,silent:false,merge:true});renderSettings()};
   $('#pushCloud').onclick=async()=>{if(stateRichness(state).score===0&&!confirm('This device currently has 0 completed exercises. Are you sure you want to force-upload an empty state?'))return;syncMeta.localUpdatedAt=Date.now();saveSyncMeta();await cloudPush({silent:false,force:true});renderSettings()};
-  $('#disconnectCloud').onclick=()=>{if(!confirm('Disconnect remote sync on this device? Your local progress and remote copy will both remain safe.'))return;syncEpoch++;syncPending=false;syncConfig={...syncConfig,url:'',key:'',ghToken:''};saveSyncConfig();clearTimeout(syncSaveTimer);renderSettings()};
+  $('#disconnectCloud').onclick=()=>{if(!confirm('Disconnect remote sync on this device? Your local progress and remote copy will both remain safe.'))return;syncEpoch++;syncPending=false;syncConfig={url:'',key:''};saveSyncConfig();clearTimeout(syncSaveTimer);renderSettings()};
   $('#runQuickRecover').onclick=()=>{
     const ch=$('#recoverChapterSelect').value,sec=$('#recoverSectionSelect').value,fill=$('#recoverFillAnswers').checked;
     const n=bulkRecoverChapterProgress(ch,sec,fill);
@@ -1713,19 +1621,40 @@ function renderSettings(){
     state=mergeStudyStates(state,snap.state,'remote');
     save();renderSettings();
   });
-  $('#exportRepoSeedBtn').onclick=()=>{
-    const payload={updatedAt:Date.now(),appVersion:APP_VERSION,richness:stateRichness(state),state};
-    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);a.download='user-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
-  };
   $('#exportBtn').onclick=downloadProgressBackup;
-  $('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result),incoming=parsed?.state&&typeof parsed.state==='object'?parsed.state:parsed;saveSnapshot('Before JSON import');state=mergeStudyStates(state,incoming,'remote');unreadableStoredState=null;setUseStaticSeed(true);save();applyThemeWithoutSave(state.settings.theme);applySidebar();alert(`Progress imported and merged (${stateRichness(state).completed} completed exercises).`);renderSettings()}catch{alert('This backup could not be imported.')}};r.readAsText(f)};
+  $('#chooseBackup').onclick=()=>$('#importFile').click();
+  $('#importFile').onchange=async event=>{
+    const input=event.currentTarget,file=input.files[0];
+    if(!file)return;
+    input.value='';
+    const status=$('#transferStatus');
+    try{
+      const parsed=JSON.parse(await file.text());
+      const incoming=parsed?.state??parsed?.currentState??parsed;
+      const groups=['completed','answers','vocab','events','learningDB','vocabDiscovery','vocabExposure','answerVariants'];
+      if(!groups.some(key=>incoming?.[key]&&typeof incoming[key]==='object'&&!Array.isArray(incoming[key]))){
+        status.textContent='Choose a progress JSON file exported from the device where you study.';return;
+      }
+      const merged=mergeStudyStates(state,incoming,'remote');
+      saveSnapshot('Before JSON import');
+      state=merged;unreadableStoredState=null;
+      const saved=save();
+      applyThemeWithoutSave(state.settings.theme);applySidebar();
+      if(current.page==='settings'){
+        renderSettings();
+        const totals=stateRichness(state);
+        $('#transferStatus').textContent=saved
+          ? 'Backup merged and saved on this device. Current totals: '+totals.completed+' completed exercises, '+totals.answers+' answer records and '+totals.vocab+' vocabulary items with progress.'
+          : 'Backup merged in memory. Keep this page open and use Retry saving in the storage notice.';
+      }
+    }catch{status.textContent='Could not read this backup. Select the exported JSON file and try again.'}
+  };
   $('#resetBtn').onclick=()=>{
     if(!confirm('Reset study progress on this device and disconnect cloud sync? A local snapshot will be saved first. Your remote backup will remain unchanged.'))return;
     saveSnapshot('Before manual reset');syncEpoch++;syncPending=false;clearTimeout(syncSaveTimer);
-    syncConfig={...syncConfig,url:'',key:'',ghToken:''};saveSyncConfig();
-    setUseStaticSeed(false);unreadableStoredState=null;state=baseState();progressBaseline=Sync.capture(state);persistState();
-    syncMeta.localUpdatedAt=0;syncMeta.ghSha='';saveSyncMeta();applyThemeWithoutSave('light');applySidebar();showPage('home');
+    syncConfig={url:'',key:''};saveSyncConfig();
+    unreadableStoredState=null;state=baseState();progressBaseline=Sync.capture(state);persistState();
+    syncMeta.localUpdatedAt=0;saveSyncMeta();applyThemeWithoutSave('light');applySidebar();showPage('home');
   };
 
 }
@@ -1828,5 +1757,6 @@ removeLegacyWordReviewUI();applyLevelBranding();wireStudyAudio();$$('.nav-item')
 applyThemeWithoutSave(state.settings.theme||'light');applySidebar();injectStreakStyles();injectStartDeutschStyles();updateStreakUI();updateStartDeutschNavIcon();initGermanKeyboard();initStudyWordPicker();injectCorrectionStyles();injectWordTestStyles();
 if(state.last?.page==='chapter')openChapter(state.last.chapter||1,state.last.section||'Main course',state.last.activity||null);else showPage(state.last?.page||'home');
 showStorageStatus();
+setInterval(maybeCheckCloud,30000);
 cloudStartupSync();
 })();
