@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.22';
+const APP_VERSION='v2.11.23';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -349,8 +349,9 @@ function saveSnapshot(reason='Auto-backup',customState=null){
   }catch{return false}
 }
 let storageError=null,storageQuotaExceeded=false,unreadableStoredState=null;
+let progressDatabaseActive=false,progressDatabasePending=null,progressDatabaseSaving=false,progressDatabaseSaveTask=null;
 let state=loadState();
-let progressBaseline=Sync.capture(state); let reviewQueue=[],cardIndex=0,reviewChapter=null,reviewQueueInfo=null,reviewAutoFlipTimer=null,wordTestSession=null,wordAdvanceTimer=null,wordCountdownTimer=null,vocabularyBankMode='words'; let current={page:'home',chapter:1,section:'Main course',activity:null};
+let progressBaseline=Sync.capture(state); let reviewQueue=[],cardIndex=0,reviewQueueInfo=null,reviewAutoFlipTimer=null,wordTestSession=null,wordAdvanceTimer=null,wordCountdownTimer=null,vocabularyBankMode='words'; let current={page:'home',chapter:1,section:'Main course',activity:null};
 let syncConfig=loadSyncConfig(),syncMeta=loadSyncMeta(),syncSaveTimer=null,syncBusy=false,cloudBootstrapping=true,lastCloudCheck=0,syncPending=false,syncEpoch=0;
 if(!syncMeta.localUpdatedAt&&stateRichness(state).score>0){syncMeta.localUpdatedAt=Date.now();saveSyncMeta()}
 function discoverySearchText(text){return ` ${norm(text).replace(/[^a-z0-9äöüß-]+/gi,' ').replace(/\s+/g,' ').trim()} `}
@@ -576,7 +577,7 @@ function initStudyWordPicker(){
       dialog.close();showStudyWordToast(result.word.term+(result.reused?' saved for review. Existing word reused.':' added to review.')+(result.persisted?'':' Saving on this device failed — download a backup.'));
     }catch(error){$('#studyWordError').textContent=error.message}
   };
-  $('#reviewSavedStudyWords').onclick=()=>{toast.hidden=true;closeViewer();reviewPoolMode='saved';reviewSelectedChapter='auto';reviewQueue=[];cardIndex=0;showPage('review')};
+  $('#reviewSavedStudyWords').onclick=()=>{toast.hidden=true;closeViewer();reviewPoolMode='saved';reviewSelectedChapter='';reviewQueue=[];cardIndex=0;showPage('review')};
   $('#closeStudyWordToast').onclick=()=>{toast.hidden=true};
   document.addEventListener('click',event=>{
     const word=event.target.closest('[data-study-word]');if(word)openStudyWordDialog(word);
@@ -659,6 +660,66 @@ function downloadProgressBackup(){
   const a=document.createElement('a');a.href=url;a.download='spektrum-a1-progress-backup.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
+function progressDatabaseAccess(value){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB){reject(new Error('Browser database unavailable'));return}
+    let db,transaction,finished=false;
+    const finish=(error,result)=>{
+      if(finished)return;
+      finished=true;clearTimeout(timeout);
+      if(error&&transaction){try{transaction.abort()}catch{}}
+      db?.close();
+      if(error)reject(error);else resolve(result);
+    };
+    const timeout=setTimeout(()=>finish(new Error('Browser database timed out')),15000);
+    try{
+      const request=indexedDB.open('spektrum-a1-progress',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('progress');
+      request.onerror=()=>finish(request.error);
+      request.onblocked=()=>finish(new Error('Close other app tabs and retry saving.'));
+      request.onsuccess=()=>{
+        db=request.result;
+        if(finished){db.close();return}
+        try{
+          const tx=transaction=db.transaction('progress',value===undefined?'readonly':'readwrite');
+          const store=tx.objectStore('progress');
+          const operation=value===undefined?store.get('current'):store.put(value,'current');
+          tx.oncomplete=()=>finish(null,operation.result);
+          tx.onabort=()=>finish(tx.error||new Error('Browser database write failed'));
+        }catch(error){finish(error)}
+      };
+    }catch(error){finish(error)}
+  });
+}
+function saveProgressInDatabase(serialized){
+  progressDatabasePending=serialized;
+  if(progressDatabaseSaving)return progressDatabaseSaveTask;
+  progressDatabaseSaving=true;
+  progressDatabaseSaveTask=(async()=>{
+    try{
+      while(progressDatabasePending!==null){
+        const next=progressDatabasePending;progressDatabasePending=null;
+        await progressDatabaseAccess(next);
+        progressDatabaseActive=true;
+      }
+      storageError=null;storageQuotaExceeded=false;showStorageStatus();
+      return true;
+    }catch{
+      storageError='Your latest progress could not be saved in browser storage. Keep this page open and download a backup, then retry saving.';
+      showStorageStatus();return false;
+    }finally{progressDatabaseSaving=false}
+  })();
+  return progressDatabaseSaveTask;
+}
+async function restoreProgressDatabase(){
+  try{
+    const saved=await progressDatabaseAccess();
+    if(typeof saved!=='string')return;
+    state=normalizeLoadedState(JSON.parse(saved));
+    progressBaseline=Sync.capture(state);
+    progressDatabaseActive=true;unreadableStoredState=null;storageError=null;
+  }catch{}
+}
 function freeSnapshotSpaceAndRetry(){
   if(!storageQuotaExceeded||unreadableStoredState!==null)return;
   if(!confirm('Delete the automatic local safety snapshots to free space and save your current progress? These older recovery copies will be removed.'))return;
@@ -681,6 +742,13 @@ function showStorageStatus(){
     const download=document.createElement('button');download.type='button';download.className='secondary';download.textContent='Download backup';download.onclick=downloadProgressBackup;notice.appendChild(download);
     const retry=document.createElement('button');retry.type='button';retry.className='secondary';retry.textContent='Retry saving';retry.onclick=()=>persistState();notice.appendChild(retry);
     const free=document.createElement('button');free.type='button';free.className='secondary storage-free';free.textContent='Free snapshot space & retry';free.onclick=freeSnapshotSpaceAndRetry;notice.appendChild(free);
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='secondary storage-toggle';toggle.textContent='Minimize';toggle.setAttribute('aria-expanded','true');
+    toggle.onclick=()=>{
+      const collapsed=notice.classList.toggle('collapsed');
+      toggle.textContent=collapsed?'Progress not saved · Details':'Minimize';
+      toggle.setAttribute('aria-expanded',String(!collapsed));
+    };
+    notice.appendChild(toggle);
     document.body.appendChild(notice);
   }
   notice.querySelector('.storage-message').textContent=storageError;
@@ -689,14 +757,18 @@ function showStorageStatus(){
 function persistState(){
   if(unreadableStoredState!==null){showStorageStatus();return false}
   try{
-    localStorage.setItem(storageKey,JSON.stringify(state));
+    const serialized=JSON.stringify(state);
+    if(progressDatabaseActive||progressDatabaseSaving){saveProgressInDatabase(serialized);return false}
+    localStorage.setItem(storageKey,serialized);
     storageError=null;storageQuotaExceeded=false;showStorageStatus();return true;
   }catch(error){
     storageQuotaExceeded=error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'||error?.code===22||error?.code===1014;
     storageError=storageQuotaExceeded
       ? 'Your latest progress could not be saved because browser storage is full. Keep this page open and download a backup. Free snapshot space, then retry saving.'
       : 'Your latest progress could not be saved on this device. Keep this page open and download a backup. Check that the browser allows this site to save data, then retry saving.';
-    showStorageStatus();return false;
+    showStorageStatus();
+    if(window.indexedDB)saveProgressInDatabase(JSON.stringify(state));
+    return false;
   }
 }
 function loadSyncConfig(){
@@ -983,8 +1055,9 @@ function renderChapters(){setTitle('Chapters','12 chapters · complete book flow
 function openChapter(ch,section='Main course',aid=null){current={page:'chapter',chapter:ch,section,activity:aid};state.last={page:'chapter',chapter:ch,section,activity:aid};saveViewOnly();navActive('chapters');renderChapter()}
 function openActivity(id){const a=D.activities.find(x=>x.id===id);if(!a)return;openChapter(a.chapter,a.section,id)}
 function renderChapter(){stopStudyAudio();clearWordAdvanceTimer();wordTestSession=null;const ch=D.chapters.find(x=>x.id===current.chapter);setTitle(`Kapitel ${ch.id}: ${ch.title}`,`Book pages ${ch.bookPages}`);let sec=current.section||'Main course';const secNames=['Main course','Vertiefung','Übersichten','Abschlusstest','Book pages'];let acts=sec==='Book pages'?[]:chapterActivities(ch.id).filter(a=>a.section===sec);if(sec==='Main course')acts=[...chapterActivities(ch.id).filter(a=>a.section==='Overview'),...acts];let a=current.activity?acts.find(x=>x.id===current.activity):null;if(!a&&acts.length)a=acts.find(x=>!completed(x.id))||acts[0];if(a)current.activity=a.id;state.last={...current};saveViewOnly();
-$('#pageHost').innerHTML=`<div class="chapter-top"><div><span class="badge">KAPITEL ${ch.id}</span><h2 style="margin:8px 0 4px">${esc(ch.title)}</h2><span class="muted">${esc(ch.summary)}</span></div><div><strong>${chapterProgress(ch.id).pct}%</strong> complete</div><button type="button" class="secondary" id="chapterQuizOpen">Quiz this chapter</button></div><section class="panel hidden" id="chapterQuizPanel" aria-label="Chapter vocabulary quiz"></section><div class="chapter-tabs">${secNames.map(s=>`<button class="${s===sec?'primary':'ghost'}" data-sec="${s}">${s}</button>`).join('')}</div><div id="chapterBody"></div>`;
+$('#pageHost').innerHTML=`<div class="chapter-top"><div><span class="badge">KAPITEL ${ch.id}</span><h2 style="margin:8px 0 4px">${esc(ch.title)}</h2><span class="muted">${esc(ch.summary)}</span></div><div><strong>${chapterProgress(ch.id).pct}%</strong> complete</div><button type="button" class="secondary" id="chapterReviewOpen">Review words</button><button type="button" class="secondary" id="chapterQuizOpen">Quiz this chapter</button></div><section class="panel hidden" id="chapterQuizPanel" aria-label="Chapter vocabulary quiz"></section><div class="chapter-tabs">${secNames.map(s=>`<button class="${s===sec?'primary':'ghost'}" data-sec="${s}">${s}</button>`).join('')}</div><div id="chapterBody"></div>`;
 $('#chapterQuizOpen').onclick=()=>openChapterQuiz(ch.id);
+$('#chapterReviewOpen').onclick=()=>{reviewPoolMode='words';reviewSelectedChapter=String(ch.id);reviewQueue=[];cardIndex=0;showPage('review')};
 $$('[data-sec]').forEach(b=>b.onclick=()=>{current.section=b.dataset.sec;current.activity=null;renderChapter()});if(sec==='Book pages'){renderBookPages(ch.id);return}$('#chapterBody').innerHTML=`<div class="chapter-layout ${isActivityListCollapsed()?'list-collapsed':''}"><aside class="activity-list">${acts.map(x=>`<button class="activity-link ${x.id===a?.id?'active':''} ${completed(x.id)?'done':''}" data-aid="${x.id}"><span><b>${esc(x.label)}</b> ${esc(x.title)}<small>p. ${x.page} · ${x.tags.slice(0,2).join(' / ')}</small><small class="mistake-count" data-mistakes-for="${esc(x.id)}">${mistakeCountLabel(x)}</small></span></button>`).join('')}</aside><div id="activityHost"></div></div>`;$$('[data-aid]').forEach(b=>b.onclick=()=>{current.activity=b.dataset.aid;renderChapter()});if(a)renderActivity(a,acts)}
 function renderBookPages(ch){const pages=chapterPages(ch);$('#chapterBody').innerHTML=`<section class="panel"><div class="panel-head"><div><h2>Complete source pages</h2><p class="muted">This tab guarantees that every diagram, table, reading passage and exercise remains available exactly as supplied, even when the text extraction is imperfect.</p></div></div><div class="page-browser">${pages.map(p=>`<div class="page-thumb" data-page-img="${p.page}"><img loading="lazy" src="${pageImage(p.page)}"><div><b>Page ${p.page}</b><small class="muted"> · ${esc(p.section)}</small></div></div>`).join('')}</div></section>`;$$('[data-page-img]').forEach(e=>e.onclick=()=>showViewer(+e.dataset.pageImg))}
 function arabicHelp(kind){const m={fill:'املأ الفراغات كما في التمرين الأصلي. استخدم الصورة الأصلية أعلاه لمعرفة موضع كل فراغ.',truefalse:'اختر صحيح أو خطأ لكل بند كما في الكتاب.',abc:'اختر A أو B أو C لكل سؤال.',choice:'اختر الإجابات بحسب التمرين ثم سجّلها هنا.',match:'طابق العناصر كما في الكتاب وسجّل أزواج الإجابات.',writing:'اكتب إجابتك كاملة هنا. ستبقى محفوظة على هذا الجهاز.',speaking:'نفّذ تمرين المحادثة كما هو في الكتاب. يمكنك تسجيل صوتك أو كتابة ملاحظاتك.',listening:'استمع إلى التسجيل ثم نفّذ المطلوب في التمرين الأصلي.',reading:'اقرأ النص كاملًا ثم أجب عن الأسئلة كما في الكتاب.',reference:'هذه صفحة مرجعية للمراجعة؛ لا تحتاج إلى إجابة إلزامية.',practice:'نفّذ المطلوب كما يظهر في التمرين الأصلي ثم احفظ إجابتك.'};return state.settings.arabicHelp?`<div class="arabic-help">${m[kind]||m.practice}</div>`:''}
@@ -1118,18 +1191,19 @@ function renderVocabulary(){
   $('#addMissingWord').onclick=()=>{if(addManualBookWord())redraw(true)};
   $('#bankContent').onchange=()=>redraw(true);$('#wordSearch').oninput=()=>redraw(true);$('#wordChapter').onchange=()=>redraw(true);$('#wordOrigin').onchange=()=>redraw(true);$('#wordTestStatus').onchange=()=>redraw(true);$('#wordFilter').onchange=()=>redraw(true);redraw(true);
 }
-let reviewPoolMode='words',reviewSelectedChapter='auto';
+let reviewPoolMode='words',reviewSelectedChapter='';
 function currentReviewPool(){return reviewPoolMode==='phrases'?V:reviewPoolMode==='saved'?savedStudyWords():wordReviewPool()}
-function activeReviewChapter(){if(reviewSelectedChapter!=='auto')return +reviewSelectedChapter||1;if(current.page==='chapter'&&current.chapter)return current.chapter;if(state.last?.chapter)return state.last.chapter;return nextIncomplete()?.chapter||1}
-function activeReviewSet(ch){const pool=currentReviewPool(),words=pool.filter(v=>v.chapter===ch),maxSet=Math.max(1,...words.map(v=>+v.set||1)),pct=chapterProgress(ch).pct;let set=Math.min(maxSet,Math.floor((pct/100)*maxSet)+1);const seen=new Set(encounteredVocabularyIds());if(!words.some(v=>(+v.set||1)===set&&!seen.has(v.id))){const next=Array.from({length:maxSet},(_,i)=>i+1).find(n=>words.some(v=>(+v.set||1)===n&&!seen.has(v.id)));if(next)set=next}return set}
 function buildReviewQueue(){
-  if(reviewPoolMode==='saved'){
-    const pool=savedStudyWords().filter(v=>reviewSelectedChapter==='auto'||v.chapter===Number(reviewSelectedChapter));
-    reviewQueue=[...pool].sort((a,b)=>Number(isDue(b))-Number(isDue(a))||String(vocabRec(a).due).localeCompare(String(vocabRec(b).due))||a.term.localeCompare(b.term,'de'));
-    reviewChapter=activeReviewChapter();reviewQueueInfo={ch:reviewChapter,set:activeReviewSet(reviewChapter),due:pool.filter(isDue).length,newCount:0,mode:'saved',chMode:reviewSelectedChapter};
-    cardIndex=Math.min(cardIndex,Math.max(0,reviewQueue.length-1));return reviewQueueInfo;
-  }
-  const pool=currentReviewPool(),ch=activeReviewChapter(),set=activeReviewSet(ch),seen=new Set(encounteredVocabularyIds()),chapterWords=pool.filter(v=>v.chapter===ch),activeWords=chapterWords.filter(v=>(+v.set||1)===set),previouslyStudied=pool.filter(v=>seen.has(v.id)),due=previouslyStudied.filter(isDue),newActive=activeWords.filter(v=>!seen.has(v.id)),target=Math.max(12,due.length+newActive.length),tiers=reviewSelectedChapter!=='auto'?[due.filter(v=>v.chapter===ch),newActive,chapterWords.filter(v=>!seen.has(v.id)),chapterWords]:[due.filter(v=>v.chapter===ch&&(+v.set||1)===set),newActive,due.filter(v=>!(v.chapter===ch&&(+v.set||1)===set)),previouslyStudied.filter(v=>v.chapter===ch&&(+v.set||1)===set&&!due.includes(v)),previouslyStudied.filter(v=>!(v.chapter===ch&&(+v.set||1)===set)&&!due.includes(v))],queue=[],used=new Set();tiers.forEach(tier=>[...tier].sort(()=>Math.random()-.5).forEach(v=>{if(queue.length<target&&!used.has(v.id)){queue.push(v);used.add(v.id)}}));if(!queue.length)chapterWords.forEach(v=>{if(!used.has(v.id)){queue.push(v);used.add(v.id)}});reviewQueue=queue;reviewChapter=ch;reviewQueueInfo={ch,set,due:due.length,newCount:newActive.length,mode:reviewPoolMode,chMode:reviewSelectedChapter};cardIndex=Math.min(cardIndex,Math.max(0,queue.length-1));return reviewQueueInfo}
+  const pool=currentReviewPool().filter(word=>!reviewSelectedChapter||String(word.chapter)===reviewSelectedChapter);
+  const seen=new Set(encounteredVocabularyIds());
+  const priority=word=>seen.has(word.id)?(isDue(word)?0:2):1;
+  reviewQueue=[...new Map(pool.map(word=>[word.id,word])).values()].sort((a,b)=>
+    priority(a)-priority(b)||a.chapter-b.chapter||(+a.set||1)-(+b.set||1)||a.term.localeCompare(b.term,'de'));
+  reviewQueueInfo={due:pool.filter(word=>seen.has(word.id)&&isDue(word)).length,
+    newCount:pool.filter(word=>!seen.has(word.id)).length,mode:reviewPoolMode,chMode:reviewSelectedChapter};
+  cardIndex=Math.min(cardIndex,Math.max(0,reviewQueue.length-1));
+  return reviewQueueInfo;
+}
 let activePronunciation=null,playingStudyTrack=null;
 let recordedVoicePlayer=null;
 const readyVoicePacks=new Map(),loadingVoicePacks=new Map();
@@ -1236,7 +1310,9 @@ function reviewMeaning(v){const r=vocabRec(v),en=r.en||v.en||'',ar=r.ar||v.ar||'
 function reviewArabic(v){const r=vocabRec(v);return r.ar||v.ar||''}
 function clearReviewAutoFlip(){if(reviewAutoFlipTimer){clearTimeout(reviewAutoFlipTimer);reviewAutoFlipTimer=null}}
 function scheduleReviewAutoFlip(){/* Stage 1: intentionally disabled. Review cards flip only on user action. */}
-function renderReview(){stopStudyAudio();clearReviewAutoFlip();setTitle('Word Review & Shadowing','Spaced repetition flashcards & pronunciation lab');const ch=activeReviewChapter(),wantedSet=activeReviewSet(ch),info=(!reviewQueue.length||reviewChapter!==ch||reviewQueueInfo?.set!==wantedSet||reviewQueueInfo?.mode!==reviewPoolMode||reviewQueueInfo?.chMode!==reviewSelectedChapter)?buildReviewQueue():(reviewQueueInfo||{ch,set:1,due:0,newCount:0});if(!reviewQueue.length){$('#pageHost').innerHTML='<section class="panel review-card"><h2>No words in this selection.</h2><p class="muted">Save a word from Study text, or return to all review words.</p><button type="button" class="secondary" id="reviewAllWords">All review words</button></section>';$('#reviewAllWords').onclick=()=>{reviewPoolMode='words';reviewSelectedChapter='auto';reviewQueue=[];renderReview()};return}const item=reviewQueue[cardIndex%reviewQueue.length],v={...item,context:state.vocab[item.id]?.studyContext||item.context},r=vocabRec(v),meaning=reviewMeaning(v),arabic=reviewArabic(v);markVocabularySeen(v,'review');markVocabularySeen(relatedWordsForCard(v),'review-word');$('#pageHost').innerHTML=`<article class="panel flashcard-panel" style="margin-top:0"><div class="panel-head"><div><h2>Word Review & Shadowing</h2><p class="muted">Flip the card, listen, practise pronunciation in the Shadowing Lab, then rate recall.</p></div><span id="cardCounter">${cardIndex+1} / ${reviewQueue.length}</span></div><div class="word-toolbar" style="margin-bottom:10px"><select class="select-input" id="reviewPoolSelect"><option value="words" ${reviewPoolMode==='words'?'selected':''}>Words (${wordReviewPool().length})</option><option value="saved" ${reviewPoolMode==='saved'?'selected':''}>Saved from texts (${savedStudyWords().length})</option><option value="phrases" ${reviewPoolMode==='phrases'?'selected':''}>Phrases & sentences (${V.length})</option></select><select class="select-input" id="reviewChapterSelect"><option value="auto" ${reviewSelectedChapter==='auto'?'selected':''}>${reviewPoolMode==='saved'?'All chapters':`Aligned chapter (Kapitel ${ch})`}</option>${D.chapters.map(c=>`<option value="${c.id}" ${String(reviewSelectedChapter)===String(c.id)?'selected':''}>Kapitel ${c.id} · ${esc(c.title)}</option>`).join('')}</select><button class="secondary" id="goToWordTestBtn" type="button">Go to Vocabulary Testing →</button></div><div class="review-summary"><span>${info.due} due</span>${reviewPoolMode==='saved'?`<span>${reviewQueue.length} saved words</span>`:`<span>${info.newCount} new in active set</span><span>Kapitel ${info.ch} · set ${info.set}</span>`}<span>Next review: ${esc(r.due)}</span></div><div class="flashcard" id="flashcard" tabindex="0"><div class="card-face front"><span class="card-label">GERMAN</span><h2>${esc(v.term)} <button class="link-button" id="speakCard" aria-label="Listen">🔊</button></h2><p>${esc(v.hint||`Kapitel ${v.chapter}`)}</p><small>Click or press Space to flip</small></div><div class="card-face back"><span class="card-label">MEANING (ENGLISH)</span><h2>${esc(meaning)}</h2>${state.settings.arabicHelp&&arabic?`<p class="card-arabic" dir="rtl">${esc(arabic)}</p>`:''}<p>${esc(v.context||v.hint||'')}</p><small>Memory tip: ${esc(v.tip||'Say it aloud once before rating.')} · Status: ${esc(r.status)} · Next review: ${esc(r.due)}</small></div></div><div class="rating-row"><button class="danger-soft" data-rating="again">Again (1d)</button><button class="warning-soft" data-rating="hard">Hard</button><button class="success-soft" data-rating="good">Good</button></div><div class="shadowing-lab"><div class="shadowing-head"><div><b>Vocabulary audio & shadowing</b><small>Practise the German item aloud and compare your recording.</small></div><span class="sequence-status">Ready</span></div><div class="shadowing-target" id="reviewShadowTarget">${esc(v.term)}</div><div class="shadowing-actions"><select id="reviewShadowMode"><option value="word">Practise item</option>${v.context?'<option value="example">Practise example</option>':''}</select><button class="primary" id="reviewPlay">🔊 Play</button><button class="secondary" id="reviewSlow">🐢 Slow</button><button class="record-button" id="reviewRecord">🎙️ Record</button><button class="secondary hidden" id="reviewStop">■ Stop</button><audio id="reviewPlayback" controls class="hidden"></audio></div></div></article>`;$('#reviewPoolSelect').onchange=e=>{reviewPoolMode=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#reviewChapterSelect').onchange=e=>{reviewSelectedChapter=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#goToWordTestBtn').onclick=()=>showPage('wordtest');$('#flashcard').onclick=e=>{if(e.target.closest('button,a'))return;clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')};$('#flashcard').onkeydown=e=>{if(e.target.closest('button,a,input'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')}};$('#speakCard').onclick=e=>{e.stopPropagation();speakGerman(v.term,e.currentTarget)};const target=()=>$('#reviewShadowMode').value==='example'?(v.context||v.term):v.term;const syncTarget=()=>{const text=target();$('#reviewShadowTarget').textContent=text};$('#reviewShadowMode').onchange=()=>{stopStudyAudio();syncTarget()};$('#reviewPlay').onclick=e=>speakGerman(target(),e.currentTarget);$('#reviewSlow').onclick=e=>speakGerman(target(),e.currentTarget,.68);wireReviewRecorder(v,target);$$('[data-rating]').forEach(b=>b.onclick=()=>rateCard(v,b.dataset.rating))}
+function reviewFilters(){return `<div class="word-toolbar" style="margin-bottom:10px"><select class="select-input" id="reviewPoolSelect" aria-label="Review content"><option value="words" ${reviewPoolMode==='words'?'selected':''}>Words (${wordReviewPool().length})</option><option value="saved" ${reviewPoolMode==='saved'?'selected':''}>Saved from texts (${savedStudyWords().length})</option><option value="phrases" ${reviewPoolMode==='phrases'?'selected':''}>Phrases & sentences (${V.length})</option></select><select class="select-input" id="reviewChapterSelect" aria-label="Chapter to review"><option value="" ${!reviewSelectedChapter?'selected':''}>All chapters</option>${D.chapters.map(c=>`<option value="${c.id}" ${String(reviewSelectedChapter)===String(c.id)?'selected':''}>Kapitel ${c.id} · ${esc(c.title)}</option>`).join('')}</select><button class="secondary" id="goToWordTestBtn" type="button">Go to Vocabulary Testing →</button></div>`}
+function wireReviewFilters(){$('#reviewPoolSelect').onchange=e=>{reviewPoolMode=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#reviewChapterSelect').onchange=e=>{reviewSelectedChapter=e.target.value;cardIndex=0;buildReviewQueue();renderReview()};$('#goToWordTestBtn').onclick=()=>showPage('wordtest');}
+function renderReview(){stopStudyAudio();clearReviewAutoFlip();setTitle('Word Review & Shadowing','Spaced repetition flashcards & pronunciation lab');const info=(!reviewQueue.length||reviewQueueInfo?.mode!==reviewPoolMode||reviewQueueInfo?.chMode!==reviewSelectedChapter)?buildReviewQueue():reviewQueueInfo;if(!reviewQueue.length){$('#pageHost').innerHTML='<section class="panel review-card">'+reviewFilters()+'<h2>No words in this selection.</h2><p class="muted">Save a word from Study text, or return to all review words.</p><button type="button" class="secondary" id="reviewAllWords">All review words</button></section>';wireReviewFilters();$('#reviewAllWords').onclick=()=>{reviewPoolMode='words';reviewSelectedChapter='';reviewQueue=[];renderReview()};return}const item=reviewQueue[cardIndex%reviewQueue.length],v={...item,context:state.vocab[item.id]?.studyContext||item.context},r=vocabRec(v),meaning=reviewMeaning(v),arabic=reviewArabic(v);markVocabularySeen(v,'review');markVocabularySeen(relatedWordsForCard(v),'review-word');$('#pageHost').innerHTML=`<article class="panel flashcard-panel" style="margin-top:0"><div class="panel-head"><div><h2>Word Review & Shadowing</h2><p class="muted">Flip the card, listen, practise pronunciation in the Shadowing Lab, then rate recall.</p></div><span id="cardCounter">${cardIndex+1} / ${reviewQueue.length}</span></div>${reviewFilters()}<div class="review-summary"><span>${info.due} due</span>${reviewPoolMode==='saved'?`<span>${reviewQueue.length} saved words</span>`:`<span>${info.newCount} new words</span>`}<span>Next review: ${esc(r.due)}</span></div><div class="flashcard" id="flashcard" tabindex="0"><div class="card-face front"><span class="card-label">GERMAN</span><h2>${esc(v.term)} <button class="link-button" id="speakCard" aria-label="Listen">🔊</button></h2><p>${esc(v.hint||`Kapitel ${v.chapter}`)}</p><small>Click or press Space to flip</small></div><div class="card-face back"><span class="card-label">MEANING (ENGLISH)</span><h2>${esc(meaning)}</h2>${state.settings.arabicHelp&&arabic?`<p class="card-arabic" dir="rtl">${esc(arabic)}</p>`:''}<p>${esc(v.context||v.hint||'')}</p><small>Memory tip: ${esc(v.tip||'Say it aloud once before rating.')} · Status: ${esc(r.status)} · Next review: ${esc(r.due)}</small></div></div><div class="rating-row"><button class="danger-soft" data-rating="again">Again (1d)</button><button class="warning-soft" data-rating="hard">Hard</button><button class="success-soft" data-rating="good">Good</button></div><div class="shadowing-lab"><div class="shadowing-head"><div><b>Vocabulary audio & shadowing</b><small>Practise the German item aloud and compare your recording.</small></div><span class="sequence-status">Ready</span></div><div class="shadowing-target" id="reviewShadowTarget">${esc(v.term)}</div><div class="shadowing-actions"><select id="reviewShadowMode"><option value="word">Practise item</option>${v.context?'<option value="example">Practise example</option>':''}</select><button class="primary" id="reviewPlay">🔊 Play</button><button class="secondary" id="reviewSlow">🐢 Slow</button><button class="record-button" id="reviewRecord">🎙️ Record</button><button class="secondary hidden" id="reviewStop">■ Stop</button><audio id="reviewPlayback" controls class="hidden"></audio></div></div></article>`;wireReviewFilters();$('#flashcard').onclick=e=>{if(e.target.closest('button,a'))return;clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')};$('#flashcard').onkeydown=e=>{if(e.target.closest('button,a,input'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();clearReviewAutoFlip();$('#flashcard').classList.toggle('flipped')}};$('#speakCard').onclick=e=>{e.stopPropagation();speakGerman(v.term,e.currentTarget)};const target=()=>$('#reviewShadowMode').value==='example'?(v.context||v.term):v.term;const syncTarget=()=>{const text=target();$('#reviewShadowTarget').textContent=text};$('#reviewShadowMode').onchange=()=>{stopStudyAudio();syncTarget()};$('#reviewPlay').onclick=e=>speakGerman(target(),e.currentTarget);$('#reviewSlow').onclick=e=>speakGerman(target(),e.currentTarget,.68);wireReviewRecorder(v,target);$$('[data-rating]').forEach(b=>b.onclick=()=>rateCard(v,b.dataset.rating))}
 function rateCard(v,rating){clearReviewAutoFlip();scheduleWord(v,rating);event('Vocabulary',v.id);cardIndex=(cardIndex+1)%Math.max(1,reviewQueue.length);renderReview()}
 function wireReviewRecorder(v,target){const start=$('#reviewRecord'),stop=$('#reviewStop'),play=$('#reviewPlayback');if(!start)return;loadRecording(`review-${v.id}`,blob=>{if(blob){play.src=URL.createObjectURL(blob);play.classList.remove('hidden')}});start.onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>e.data.size&&recordChunks.push(e.data);mediaRecorder.onstop=()=>{const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});saveRecording(`review-${v.id}`,blob);play.src=URL.createObjectURL(blob);play.classList.remove('hidden');stream.getTracks().forEach(t=>t.stop());event('Vocabulary',v.id)};mediaRecorder.start();start.classList.add('hidden');stop.classList.remove('hidden')}catch(e){alert('Microphone recording is unavailable in this browser/context.')}};stop.onclick=()=>{if(mediaRecorder?.state==='recording')mediaRecorder.stop();stop.classList.add('hidden');start.classList.remove('hidden')}}
 
@@ -1662,7 +1738,8 @@ function renderSettings(){
       const merged=mergeStudyStates(state,incoming,'remote');
       saveSnapshot('Before JSON import');
       state=merged;unreadableStoredState=null;
-      const saved=save();
+      let saved=save();
+      if(progressDatabaseSaving)saved=await progressDatabaseSaveTask;
       applyThemeWithoutSave(state.settings.theme);applySidebar();
       if(current.page==='settings'){
         renderSettings();
@@ -1777,10 +1854,13 @@ function initGermanKeyboard() {
 }
 
 function applyLevelBranding(){const mark=$('.brand-mark');if(mark){mark.textContent='A1+';mark.setAttribute('aria-label','A1+ level');mark.title='Spektrum A1+'}}
+const startApplication=()=>{
 removeLegacyWordReviewUI();applyLevelBranding();wireStudyAudio();$$('.nav-item').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$('#menuBtn').onclick=toggleMenu;$('#backdrop').onclick=closeMenu;$('#themeBtn').onclick=()=>applyTheme(state.settings.theme==='dark'?'light':'dark');$('#streakPill').onclick=()=>showPage('progress');$('#searchQuick').onclick=()=>showPage('search');$('#viewerClose').onclick=closeViewer;$('#viewer').onclick=e=>{if(e.target===$('#viewer'))closeViewer()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#studyWordDialog')?.open)closeViewer()});window.addEventListener('resize',applySidebar);window.addEventListener('focus',maybeCheckCloud);document.addEventListener('visibilitychange',maybeCheckCloud);window.addEventListener('online',handleCloudOnline);
 applyThemeWithoutSave(state.settings.theme||'light');applySidebar();injectStreakStyles();injectStartDeutschStyles();updateStreakUI();updateStartDeutschNavIcon();initGermanKeyboard();initStudyWordPicker();injectCorrectionStyles();injectWordTestStyles();
 if(state.last?.page==='chapter')openChapter(state.last.chapter||1,state.last.section||'Main course',state.last.activity||null);else showPage(state.last?.page||'home');
 showStorageStatus();
 setInterval(maybeCheckCloud,30000);
 cloudStartupSync();
+};
+restoreProgressDatabase().then(startApplication);
 })();
