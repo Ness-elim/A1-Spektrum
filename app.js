@@ -1,7 +1,7 @@
 // Spektrum A1+ — study interface and persistence.
 (()=>{
 'use strict';
-const APP_VERSION='v2.11.24';
+const APP_VERSION='v2.11.25';
 const Sync=window.SpektrumSync;
 // Spektrum A1+ patch v2.0 — cumulative v1.9 base; Word Review removed from UI; Vocabulary Bank split into words vs sentences/phrases
 const D=window.SPEKTRUM_DATA;
@@ -937,7 +937,9 @@ function renderHeatmap(){const cells=[],end=new Date();end.setHours(12,0,0,0);co
 function nextIncomplete(){return D.activities.find(a=>a.chapter&&a.section==='Main course'&&!completed(a.id))||D.activities.find(a=>a.chapter&&!completed(a.id))}
 function dailyPlan(){const types=['Listening','Reading','Grammar','Speaking','Writing','Vocabulary','Practice'];const result=[];for(const t of types){const a=D.activities.find(x=>x.chapter&&x.tags.includes(t)&&!completed(x.id));if(a)result.push(a);if(result.length>=4)break}if(result.length<4){for(const a of D.activities){if(a.chapter&&!completed(a.id)&&!result.some(r=>r.id===a.id))result.push(a);if(result.length>=4)break}}return result}
 function renderHome(){setTitle('Home');const p=overallProgress(),next=nextIncomplete(),plan=dailyPlan();$('#pageHost').innerHTML=`
-<section class="hero"><div><span class="badge">SPEKTRUM DEUTSCH A1+</span><h2>Your book, rebuilt as a study app.</h2><p>All twelve chapters, reading, listening, pronunciation, Vertiefung, chapter tests, the Start Deutsch 1 practice section and the final structure reference are available without opening the PDF.</p><div class="button-row"><button class="primary" id="continueBtn">${next?'Continue studying':'Open chapters'}</button><button class="ghost" id="openChapters">All chapters</button></div></div><div class="progress-ring" style="--pct:${p.pct}%"><strong>${p.pct}%</strong></div></section>
+<section class="hero"><div class="home-heading"><span class="badge">SPEKTRUM DEUTSCH A1+</span><h2>Your book, rebuilt as a study app.</h2></div>
+<div class="home-progress" style="--pct:${p.pct}%"><span>Overall progress</span> <strong>${p.pct}%</strong></div>
+<div class="button-row"><button class="primary" id="continueBtn">${next?'Continue studying':'Open chapters'}</button><button class="ghost" id="openChapters">All chapters</button></div></section>
 <div class="grid stats-grid"><div class="stat"><small>Completed activities</small><strong>${p.done}</strong><span class="muted">of ${p.total}</span></div><div class="stat"><small>Audio tracks</small><strong>126</strong><span class="muted">supplied recordings</span></div><div class="stat"><small>Vocabulary bank</small><strong>${bankWordPool().filter(v=>!discoveryExcluded(v)).length} / ${PHRASE_TESTS.length}</strong><span class="muted">words / sentences & phrases</span></div><div class="stat"><small>Streak</small><strong>🔥 ${streak()}</strong><span class="muted">active study days</span></div></div>
 <section class="panel"><div class="panel-head"><div><h2>Today's adaptive plan</h2><p class="muted">The plan follows unfinished material and mixes skills.</p></div></div><div class="grid daily-grid">${plan.map(a=>`<div class="daily-item ${completed(a.id)?'done':''}" data-open-activity="${a.id}"><b>Kapitel ${a.chapter} · ${esc(a.label)}</b><span>${esc(a.title)}</span><small class="muted">${a.tags.slice(0,2).join(' · ')}</small></div>`).join('')}</div></section>
 <section class="panel"><div class="panel-head"><div><h2>Contribution</h2><p class="muted">Each of the 8 study sections adds at most one level per day. Repeating the same section never inflates the square, and unmarking an exercise never adds activity.</p></div><span class="badge">Today ${contributionLevel(today())}/8</span></div>${renderHeatmap()}</section>
